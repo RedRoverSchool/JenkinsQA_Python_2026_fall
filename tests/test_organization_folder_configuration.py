@@ -57,3 +57,28 @@ def test_organization_folder_description_preview(browser):
 
     assert configuration_page.get_description_preview() == "Preview Test Description"
 
+@pytest.mark.dependency(
+    name="organization_folder_saved",
+    depends=["organization_folder_description_preview"]
+)
+def test_verify_organization_folder_description_is_saved_and_displayed(browser):
+    folder_configuration_page = (
+        HomePage(browser)
+        .click_job(ORGANIZATION_FOLDER_NAME)
+        .click_configure(FolderConfigurationPage)
+    )
+
+    folder_configuration_page.set_display_name(DISPLAY_NAME)
+    folder_configuration_page.replace_description(DESCRIPTION_TEXT)
+
+    folder_configuration_page.click_save_organization_folder()
+
+    home_page = HomePage(browser).goto_home_page()
+    folder_page = home_page.click_job(DISPLAY_NAME)
+
+    displayed_name = folder_page.get_item_name()
+    displayed_description = folder_page.get_configuration_description()
+
+    assert displayed_name == DISPLAY_NAME
+    assert displayed_description == DESCRIPTION_TEXT
+

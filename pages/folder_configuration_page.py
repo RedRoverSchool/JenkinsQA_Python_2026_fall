@@ -46,3 +46,25 @@ class FolderConfigurationPage(BasePage):
 
     def get_description_preview(self) -> str:
         return self.get_element_text(self.DESCRIPTION_PREVIEW)
+
+    def click_save_organization_folder(self) -> 'FolderPage':
+        from pages.folder_page import FolderPage
+
+        description_field = self.driver.find_element(*self.DESCRIPTION)
+
+        self.wait10.until(
+            EC.element_to_be_clickable(
+                (By.CSS_SELECTOR, "button[name='Submit'][value='Save']")
+            )
+        ).click()
+
+        self.wait10.until(EC.staleness_of(description_field))
+
+        return FolderPage(self.driver)
+
+    def replace_description(self, description: str) -> Self:
+        description_field = self.driver.find_element(*self.DESCRIPTION)
+        description_field.clear()
+        description_field.send_keys(description)
+
+        return self
