@@ -19,6 +19,12 @@ class BasePage(BaseModel):
     CONFIRM_DELETE_BTN = (By.XPATH, ".//button[@data-id='ok']")
     CANCEL_DELETE_BTN = (By.CSS_SELECTOR, "button[data-id='cancel']")
     BODY = (By.TAG_NAME, "body")
+    PAGE_HEADER = (By.TAG_NAME, "h1")
+
+    def get_header_text(self) -> str:
+        return self.wait5.until(
+            EC.visibility_of_element_located(self.PAGE_HEADER)
+        ).text.strip()
 
     def goto_home_page(self) -> HomePage:
         from pages.home_page import HomePage
