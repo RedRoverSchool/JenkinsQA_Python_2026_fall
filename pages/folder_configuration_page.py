@@ -3,11 +3,16 @@ from typing import Self
 from selenium.webdriver.common.by import By
 
 from pages.base_page import BasePage
-from pages.folder_page import FolderPage
 
 from selenium.webdriver.support import expected_conditions as EC
 
 class FolderConfigurationPage(BasePage):
+    DISPLAY_NAME = (By.NAME, "_.displayNameOrNull")
+    DESCRIPTION = (By.NAME, "_.description")
+    DESCRIPTION_PREVIEW_BTN = (By.CLASS_NAME, "textarea-show-preview")
+    DESCRIPTION_PREVIEW = (By.CLASS_NAME, "textarea-preview")
+
+
     def set_display_name(self, display_name: str) -> Self:
         self.driver.find_element(By.NAME, "_.displayNameOrNull").send_keys(display_name)
 
@@ -23,16 +28,43 @@ class FolderConfigurationPage(BasePage):
         self.wait10.until(EC.visibility_of_element_located((By.NAME, "Submit"))).click()
         return FolderPage(self.driver)
 
-
     def set_dicription(self, dicription: str) -> Self:
         self.driver.find_element(By.NAME,"_.description").send_keys(dicription)
 
         return self
 
-    def helth_metrics_with_given_name(self) -> Self:
-        self.driver.find_element(By.XPATH, "//button[@class='jenkins-button advanced-button advancedButton']").click()
-        self.driver.find_element(By.XPATH,"//button[text()='Add metric']").click()
-        self.driver.find_element(By.XPATH,"(//button[@class='jenkins-dropdown__item'])[1]").click()
-        self.driver.find_element(By.NAME,"_.childName").send_keys("Metrics")
+    def get_display_name(self) -> str:
+        return self.driver.find_element(By.NAME, "_.displayNameOrNull").get_attribute("value")
+
+    def get_description(self) -> str:
+        return self.driver.find_element(By.NAME, "_.description").get_attribute("value")
+
+    def click_preview(self) -> Self:
+        self.click_btn(self.DESCRIPTION_PREVIEW_BTN)
+
+        return self
+
+    def get_description_preview(self) -> str:
+        return self.get_element_text(self.DESCRIPTION_PREVIEW)
+
+    def click_save_organization_folder(self) -> 'FolderPage':
+        from pages.folder_page import FolderPage
+
+        description_field = self.driver.find_element(*self.DESCRIPTION)
+
+        self.wait10.until(
+            EC.element_to_be_clickable(
+                (By.CSS_SELECTOR, "button[name='Submit'][value='Save']")
+            )
+        ).click()
+
+        self.wait10.until(EC.staleness_of(description_field))
+
+        return FolderPage(self.driver)
+
+    def replace_description(self, description: str) -> Self:
+        description_field = self.driver.find_element(*self.DESCRIPTION)
+        description_field.clear()
+        description_field.send_keys(description)
 
         return self
