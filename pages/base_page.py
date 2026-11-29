@@ -8,6 +8,7 @@ from selenium.webdriver.common.action_chains import ActionChains
 from selenium.webdriver.common.keys import Keys
 from common.base_model import BaseModel
 
+
 if TYPE_CHECKING:
     from pages.home_page import HomePage
 
@@ -19,6 +20,7 @@ class BasePage(BaseModel):
     CONFIRM_DELETE_BTN = (By.XPATH, ".//button[@data-id='ok']")
     CANCEL_DELETE_BTN = (By.CSS_SELECTOR, "button[data-id='cancel']")
     BODY = (By.TAG_NAME, "body")
+
 
     def goto_home_page(self) -> HomePage:
         from pages.home_page import HomePage
@@ -99,3 +101,5 @@ class BasePage(BaseModel):
         element.clear()
         element.send_keys(text)
         return self
+
+

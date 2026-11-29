@@ -34,6 +34,7 @@ class HomePage(BasePage):
     DROPDOWN_RENAME = (By.XPATH, "//div[starts-with(@id,'tippy')]//a[contains(@href,'confirm-rename')]")
     DROPDOWN_DELETE = (By.XPATH, "//div[starts-with(@id,'tippy')]//button[contains(.,'Delete')]")
 
+
     def get_welcome_title(self) -> str:
         return self.wait5.until(
             EC.visibility_of_element_located(self.WELCOME_TITLE)
@@ -198,3 +199,6 @@ class HomePage(BasePage):
         self.wait10.until(EC.element_to_be_clickable(self.DROPDOWN_CONFIGURE)).click()
         self.wait10.until(EC.url_contains("configure"))
         return PipelineConfigurationPage(self.driver)
+
+
+
