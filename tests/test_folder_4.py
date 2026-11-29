@@ -37,6 +37,14 @@ def test_create_folder_with_invalid_characters_name(browser, invalid_characters)
         .is_ok_button_enabled()
 
     )
-
     assert not invalid_name
 
+def test_create_job(browser,wait5,wait10):
+    new_job = (
+        HomePage(browser)
+        .click_new_item()
+        .set_item_name(ITEM_NAME)
+        .select_folder_and_click_ok()
+        .click_submit()
+    )
+    assert browser.find_element(By.XPATH, "//h1[@class='job-index-headline page-headline']").is_displayed()
