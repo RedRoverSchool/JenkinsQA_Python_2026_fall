@@ -21,7 +21,7 @@ class MulticonfigurationProjectPage(BasePage):
     def is_enable_button_displayed(self) -> bool:
         return self.driver.find_element(By.XPATH, "//button[@value='Enable']").is_displayed()
 
-    def click_enable_project_button(self) -> MulticonfigurationProjectPage:
+    def click_enable_project_button(self) -> "MulticonfigurationProjectPage":
         self.driver.find_element(By.XPATH, "//button[@value='Enable']").click()
         self.wait2.until(
             EC.invisibility_of_element_located((By.XPATH, "//button[@value='Enable']"))
