@@ -130,3 +130,9 @@ class MulticonfigurationConfigurationPage(BasePage):
 
     def is_this_project_is_parameterised_help_description_displayed(self) -> bool:
         return self.driver.find_element(By.XPATH, "//div[@class='help-area tr' and contains(.,'Parameters allow')]").is_displayed()
+
+    def toggle_disable_switch(self) -> MulticonfigurationConfigurationPage:
+        self.driver.find_element(By.XPATH, "//label[@class='jenkins-toggle-switch__label ']").click()
+        return self
+
+
