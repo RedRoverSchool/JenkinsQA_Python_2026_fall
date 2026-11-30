@@ -115,3 +115,18 @@ class MulticonfigurationConfigurationPage(BasePage):
     def is_preview_hidden(self) -> bool:
         return self.driver.find_element(By.XPATH,"//a[text()='Preview']").is_displayed()
 
+    def click_help_icon_discard_old_builds(self) -> MulticonfigurationConfigurationPage:
+        self.driver.find_element(By.XPATH, "//a[@helpurl='/descriptor/jenkins.model.BuildDiscarderProperty/help']").click()
+        return self
+
+    def is_discard_old_builds_help_description_displayed(self) -> bool:
+        return self.driver.find_element(By.XPATH, "//div[@class='help-area tr' and contains(.,'This determines when')]").is_displayed()
+
+    def click_help_icon_this_project_is_parameterised(self) -> MulticonfigurationConfigurationPage:
+        this_project_is_parameterised_help = self.driver.find_element(By.XPATH, "//a[@helpurl='/descriptor/hudson.model.ParametersDefinitionProperty/help']")
+        self.driver.execute_script("arguments[0].scrollIntoView({block: 'center'});", this_project_is_parameterised_help)
+        this_project_is_parameterised_help.click()
+        return self
+
+    def is_this_project_is_parameterised_help_description_displayed(self) -> bool:
+        return self.driver.find_element(By.XPATH, "//div[@class='help-area tr' and contains(.,'Parameters allow')]").is_displayed()
