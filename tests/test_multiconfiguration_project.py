@@ -110,3 +110,27 @@ def test_verify_description_preview_can_be_displayed_and_hidden(browser):
     multiconfiguration_project.click_hide_preview()
 
     assert multiconfiguration_project.is_preview_hidden()
+
+
+@pytest.mark.dependency(depends=["test_add_description_to_multiconfiguration_project"])
+def test_verify_help_icons_for_discard_old_builds_and_parameterised_project_can_expand_and_collapse(browser):
+
+    project_name = "My multi-configuration project"
+
+    multiconfiguration_project = (
+        HomePage(browser)
+        .get_multiconfiguration_project(project_name)
+        .get_configure()
+        .click_help_icon_discard_old_builds()
+    )
+
+    assert multiconfiguration_project.is_discard_old_builds_help_description_displayed()
+    multiconfiguration_project.click_help_icon_discard_old_builds()
+    assert not multiconfiguration_project.is_discard_old_builds_help_description_displayed()
+
+    multiconfiguration_project.click_help_icon_this_project_is_parameterised()
+
+    assert multiconfiguration_project.is_this_project_is_parameterised_help_description_displayed()
+    multiconfiguration_project.click_help_icon_this_project_is_parameterised()
+    assert not multiconfiguration_project.is_this_project_is_parameterised_help_description_displayed()
+
