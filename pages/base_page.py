@@ -105,3 +105,8 @@ class BasePage(BaseModel):
         element.clear()
         element.send_keys(text)
         return self
+
+    def hover_and_click_btn(self, locator):
+        btn = self.wait10.until(EC.element_to_be_clickable(locator))
+        ActionChains(self.driver).move_to_element(btn).click().perform()
+        return self
