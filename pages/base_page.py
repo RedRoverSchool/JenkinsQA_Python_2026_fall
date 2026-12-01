@@ -13,13 +13,25 @@ if TYPE_CHECKING:
 
 
 class BasePage(BaseModel):
+    PAGE_HEADER = (By.TAG_NAME, "h1")
     JENKINS_LOGO = (By.CLASS_NAME, "app-jenkins-logo")
     BREADCRUMBS = (By.CLASS_NAME, "jenkins-breadcrumbs__list")
+
+    BODY = (By.TAG_NAME, "body")
+
     DELETE_MODAL = (By.CSS_SELECTOR, "dialog[open], .jenkins-modal")
     CONFIRM_DELETE_BTN = (By.XPATH, ".//button[@data-id='ok']")
     CANCEL_DELETE_BTN = (By.CSS_SELECTOR, "button[data-id='cancel']")
-    BODY = (By.TAG_NAME, "body")
-    PAGE_HEADER = (By.TAG_NAME, "h1")
+
+    def is_header_displayed(self) -> bool:
+        return self.wait5.until(
+            EC.visibility_of_element_located(self.PAGE_HEADER)
+        ).is_displayed()
+
+    def is_logo_displayed(self) -> bool:
+        return self.wait5.until(
+            EC.visibility_of_element_located(self.JENKINS_LOGO)
+        ).is_displayed()
 
     def get_header_text(self) -> str:
         return self.wait5.until(
