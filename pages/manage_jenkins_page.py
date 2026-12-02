@@ -1,3 +1,5 @@
+from typing import Self
+
 from selenium.webdriver.common.by import By
 from selenium.webdriver.support import expected_conditions as EC
 
@@ -19,3 +21,38 @@ class ManageJenkinsPage(BasePage):
         )
 
         return heading.text
+
+    def get_search_results(self) -> list[str]:
+        return [
+            el.get_attribute("textContent").strip()
+            for el in self.driver.find_elements(
+                By.XPATH,
+                "//a[contains(@class, 'jenkins-dropdown__item')]"
+            )
+        ]
+
+    def is_search_settings_displayed(self) -> bool:
+        return self.wait10.until(
+            EC.visibility_of_element_located(
+                (By.CSS_SELECTOR, "#settings-search-bar")
+            )
+        ).is_displayed()
+
+    def set_search_text(self, text: str) -> Self:
+        self.wait10.until(
+            EC.visibility_of_element_located(
+                (By.ID, "settings-search-bar")
+            )
+        ).send_keys(text)
+
+        return self
+
+    def clear_search(self) -> Self:
+        self.wait2.until(
+            EC.visibility_of_element_located(
+                (By.ID, "settings-search-bar")
+            )
+        ).clear()
+
+        return self
+
