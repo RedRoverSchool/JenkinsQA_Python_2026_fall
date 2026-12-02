@@ -23,3 +23,4 @@ def test_search_settings(browser):
     assert manage_page.is_search_settings_displayed()
     assert search_results == ["System", "System Information"]
     assert restored_results == full_results
+
