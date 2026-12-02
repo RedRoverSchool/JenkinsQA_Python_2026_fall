@@ -116,3 +116,4 @@ def test_verify_scan_organization_folder_trigger_interval_can_be_changed(browser
     selected_interval = configuration_page.get_scan_interval()
 
     assert selected_interval == "5m"
+
