@@ -15,6 +15,7 @@ class FolderConfigurationPage(BasePage):
     ADD_METRIC_BTN = (By.XPATH, "//button[@suffix='healthMetrics']")
     SCAN_ORGANIZATION_FOLDER_TRIGGERS = (By.XPATH, "//button[.//span[normalize-space()='Scan Organization Folder Triggers']]")
     PERIODICALLY_IF_NOT_RUN = ( By.NAME, "com-cloudbees-hudson-plugins-folder-computed-PeriodicFolderTrigger")
+    SCAN_INTERVAL = (By.NAME, "_.interval")
 
     def set_display_name(self, display_name: str) -> Self:
         self.driver.find_element(By.NAME, "_.displayNameOrNull").send_keys(display_name)
@@ -89,4 +90,15 @@ class FolderConfigurationPage(BasePage):
 
     def is_periodically_if_not_run_selected(self) -> bool:
         return self.driver.find_element(*self.PERIODICALLY_IF_NOT_RUN).is_selected()
+
+    def select_scan_interval(self, interval: str) -> Self:
+        from selenium.webdriver.support.ui import Select
+
+        select = Select(self.driver.find_element(*self.SCAN_INTERVAL))
+        select.select_by_value(interval)
+
+        return self
+
+    def get_scan_interval(self) -> str:
+        return self.driver.find_element(*self.SCAN_INTERVAL).get_attribute("value")
 
