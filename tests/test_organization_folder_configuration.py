@@ -82,3 +82,38 @@ def test_verify_organization_folder_description_is_saved_and_displayed(browser):
     assert displayed_name == DISPLAY_NAME
     assert displayed_description == DESCRIPTION_TEXT
 
+@pytest.mark.dependency(
+    name="organization_folder_scan_triggers_default_settings",
+    depends=["organization_folder_saved"]
+)
+def test_verify_scan_organization_folder_triggers_default_settings(browser):
+    configuration_page = (
+        HomePage(browser)
+        .click_job(DISPLAY_NAME)
+        .click_configure(FolderConfigurationPage)
+        .go_to_scan_organization_folder_triggers()
+    )
+
+    periodically_if_not_run_selected = (
+        configuration_page.is_periodically_if_not_run_selected()
+    )
+
+    assert periodically_if_not_run_selected
+
+@pytest.mark.dependency(
+    name="organization_folder_scan_trigger_interval_changed",
+    depends=["organization_folder_scan_organization_folder_triggers_default_settings"]
+)
+def test_verify_scan_organization_folder_trigger_interval_can_be_changed(browser):
+    configuration_page = (
+        HomePage(browser)
+        .click_job(DISPLAY_NAME)
+        .click_configure(FolderConfigurationPage)
+        .go_to_scan_organization_folder_triggers()
+        .select_scan_interval("5m")
+    )
+
+    selected_interval = configuration_page.get_scan_interval()
+
+    assert selected_interval == "5m"
+

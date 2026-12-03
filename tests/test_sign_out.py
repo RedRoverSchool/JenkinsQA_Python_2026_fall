@@ -1,50 +1,43 @@
-from selenium.webdriver.common.by import By
-from selenium.webdriver.support import expected_conditions as EC
-from selenium.webdriver.common.action_chains import ActionChains
-from common.project_utils import get_url
+from pages.home_page import HomePage
+
+def test_redirect_to_login_page_after_logout(browser):
+    login_page = (
+        HomePage(browser)
+        .click_sign_out_via_dropdown()
+    )
+
+    assert not login_page.is_any_error_or_dialog_displayed()
+    assert login_page.get_username_value() == ""
+    assert login_page.get_password_value() == ""
 
 
-def open_user_dropdown_menu(browser, wait2):
+def test_check_no_access_to_protected_page_after_logout(browser):
+    (
+        HomePage(browser)
+        .click_sign_out_via_dropdown()
+        .goto_homepage_by_url()
+    )
 
-    user_menu_btn = browser.find_element(By.ID, "root-action-UserAction")
-    ActionChains(browser).move_to_element(user_menu_btn).perform()
-    wait2.until(EC.visibility_of_element_located((By.CSS_SELECTOR, "[data-tippy-root] .jenkins-dropdown")))
-
-
-def test_redirect_to_login_page_after_logout(browser, wait2):
-
-    open_user_dropdown_menu(browser, wait2)
-    browser.find_element(By.XPATH, '//a[@href="/logout"]').click()
-
-    assert len(browser.find_elements(By.CSS_SELECTOR, ".jenkins-dialog, .modal, .warning, .error")) == 0
-    assert wait2.until(EC.presence_of_element_located((By.ID, "j_username"))).get_attribute("value") == ""
-    assert browser.find_element(By.ID, "j_password").get_attribute("value") == ""
+    assert "/login" in browser.current_url
 
 
-def test_check_no_access_to_protected_page_after_logout(browser, wait2):
+def test_cancel_sign_out_by_closing_menu(browser):
+    home_page = (
+        HomePage(browser)
+        .open_user_action_menu()
+        .close_user_action_menu()
+    )
 
-    open_user_dropdown_menu(browser, wait2)
-    browser.find_element(By.XPATH, '//a[@href="/logout"]').click()
-
-    browser.get(get_url() + "/view/all/builds")
-    wait2.until(EC.invisibility_of_element_located((By.ID, "projectStatus")))
-
-
-def test_cancel_sign_out_by_closing_menu(browser, wait2):
-
-    open_user_dropdown_menu(browser, wait2)
-    body = browser.find_element(By.TAG_NAME, "body")
-    ActionChains(browser).move_to_element_with_offset(body, 10, 10).perform()
-
-    assert wait2.until(EC.invisibility_of_element_located((By.CSS_SELECTOR, "div.jenkins-dropdown")))
-    assert browser.find_element(By.ID, "root-action-UserAction").is_displayed()
+    assert not home_page.is_user_action_menu_displayed()
+    assert home_page.is_logo_displayed()
 
 
-def test_check_access_to_protected_page_after_canceling_logout(browser, wait2):
+def test_check_access_to_protected_page_after_canceling_logout(browser):
+    home_page = (
+        HomePage(browser)
+        .open_user_action_menu()
+        .close_user_action_menu()
+        .goto_homepage_by_url()
+    )
 
-    open_user_dropdown_menu(browser, wait2)
-    body = browser.find_element(By.TAG_NAME, "body")
-    ActionChains(browser).move_to_element_with_offset(body, 10, 10).perform()
-
-    browser.get(get_url() + "/view/all/builds")
-    wait2.until(EC.presence_of_element_located((By.ID, "projectStatus")))
+    assert home_page.is_logo_displayed()

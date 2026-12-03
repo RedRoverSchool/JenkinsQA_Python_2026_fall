@@ -11,90 +11,24 @@ if TYPE_CHECKING:
 
 class MulticonfigurationConfigurationPage(BasePage):
 
+    DAYS_TO_KEEP_FIELD = (By.NAME, "_.daysToKeepStr")
+    GITHUB_PROJECT_URL_FIELD = (By.NAME, "_.projectUrlStr")
+    ADD_PARAMETER_BUTTON = (By.CSS_SELECTOR, '[suffix="parameterDefinitions"]')
+    THROTTLE_BUILDS_FIELD = (By.XPATH, "//input[@name='_.count']")
+    DISCARD_OLD_BUILDS_HELP_TEXT = (By.XPATH, "//div[@class='help-area tr' and contains(.,'This determines when')]")
+    THIS_PROJECT_IS_PARAMETERISED_HELP_TEXT = (By.XPATH, "//div[@class='help-area tr' and contains(.,'Parameters allow')]")
+    THROTTLE_BUILDS_HELP_TEXT = (By.XPATH, "//div[@class='help-area tr' and contains(.,'Enforces a minimum time')]")
+    EXECUTE_BUILDS_HELP_TEXT = (By.XPATH, "//div[@class='help-area tr' and contains(.,'When this option is checked')]")
+
+
     def enter_description(self, description) -> MulticonfigurationConfigurationPage:
         self.driver.find_element(By.NAME, "description").send_keys(description)
         return MulticonfigurationConfigurationPage(self.driver)
 
-    def enable_discard_old_builds(self) -> MulticonfigurationConfigurationPage:
-        self.driver.find_element(By.XPATH, "//label[contains(., 'Discard old builds')]").click()
-        return self
-
-    def set_days_to_keep(self, days_to_keep: int) -> MulticonfigurationConfigurationPage:
-        self.driver.find_element(By.NAME, "_.daysToKeepStr").send_keys(days_to_keep)
-        return self
-
-    def set_builds_to_keep(self, builds_to_keep: int) -> MulticonfigurationConfigurationPage:
-        self.driver.find_element(By.NAME, "_.numToKeepStr").send_keys(builds_to_keep)
-        return self
-
     def click_save(self) -> MulticonfigurationProjectPage:
         from pages.multiconfiguration_project_page import MulticonfigurationProjectPage
         self.driver.find_element(By.NAME, "Submit").click()
-
         return MulticonfigurationProjectPage(self.driver)
-
-    def get_days_to_keep(self) -> str:
-        return self.driver.find_element(By.NAME, "_.daysToKeepStr").get_attribute("value")
-
-    def get_builds_to_keep(self) -> str:
-        return self.driver.find_element(By.NAME, "_.numToKeepStr").get_attribute("value")
-
-    def is_discard_old_builds_enabled(self) -> bool:
-        return self.driver.find_element(By.ID, "cb2").is_selected()
-
-    def enable_github_project(self) -> MulticonfigurationConfigurationPage:
-        github_checkbox = self.driver.find_element(By.XPATH, "//label[contains(., 'GitHub project')]")
-        self.driver.execute_script("arguments[0].scrollIntoView();",github_checkbox)
-        github_checkbox.click()
-        return self
-
-    def enter_project_url(self, project_url: str) -> MulticonfigurationConfigurationPage:
-        self.driver.find_element(By.NAME, "_.projectUrlStr").send_keys(project_url)
-        return self
-
-    def get_project_url(self) -> str:
-        return self.driver.find_element(By.NAME, "_.projectUrlStr").get_attribute("value")
-
-    def is_github_project_enabled(self) -> bool:
-        return self.driver.find_element(By.ID, "cb3").is_selected()
-
-    def enable_this_project_is_parameterised(self) -> MulticonfigurationConfigurationPage:
-        this_project_is_parameterised_checkbox = self.driver.find_element(By.XPATH, "//input[@id='cb4']/following-sibling::label")
-        self.driver.execute_script( "arguments[0].scrollIntoView({block: 'center'});", this_project_is_parameterised_checkbox)
-        this_project_is_parameterised_checkbox.click()
-        return self
-
-    def click_add_parameter(self) -> MulticonfigurationConfigurationPage:
-        self.driver.find_element(By.CSS_SELECTOR, '[suffix="parameterDefinitions"]').click()
-        return self
-
-    def select_string_parameter(self) -> MulticonfigurationConfigurationPage:
-        self.driver.find_element(By.XPATH, "//button[normalize-space()='String Parameter']").click()
-        return self
-
-    def set_parameter_name(self, parameter_name: str) -> MulticonfigurationConfigurationPage:
-        self.driver.find_element(By.NAME, "parameter.name").send_keys(parameter_name)
-        return self
-
-    def set_default_value(self, default_value: str) -> MulticonfigurationConfigurationPage:
-        self.driver.find_element(By.NAME, "parameter.defaultValue").send_keys(default_value)
-        return self
-
-    def set_parameter_description(self, parameter_description: str) -> MulticonfigurationConfigurationPage:
-        self.driver.find_element(By.NAME, "parameter.description").send_keys(parameter_description)
-        return self
-
-    def is_this_project_parameterised_enabled(self) -> bool:
-        return self.driver.find_element(By.ID, "cb4").is_selected()
-
-    def get_parameter_name(self) -> str:
-        return self.driver.find_element(By.NAME, "parameter.name").get_attribute("value")
-
-    def get_default_value(self) -> str:
-        return self.driver.find_element(By.NAME, "parameter.defaultValue").get_attribute("value")
-
-    def get_parameter_description(self) -> str:
-        return self.driver.find_element(By.NAME, "parameter.description").get_attribute("value")
 
     def click_preview(self) -> MulticonfigurationConfigurationPage:
         self.driver.find_element(By.XPATH, "//a[text()='Preview']").click()
@@ -114,4 +48,24 @@ class MulticonfigurationConfigurationPage(BasePage):
 
     def is_preview_hidden(self) -> bool:
         return self.driver.find_element(By.XPATH,"//a[text()='Preview']").is_displayed()
+
+    def toggle_disable_switch(self) -> MulticonfigurationConfigurationPage:
+        self.driver.find_element(By.XPATH, "//label[@class='jenkins-toggle-switch__label ']").click()
+        return self
+
+    def select_configuration_option(self, option_name: str) -> MulticonfigurationConfigurationPage:
+        normalized_option = option_name.replace("z", "s")
+        self.driver.find_element(By.XPATH, f"//label[contains(translate(., 'z', 's'), '{normalized_option}')]").click()
+        return self
+
+    def is_element_displayed(self, locator) -> bool:
+        return self.driver.find_element(*locator).is_displayed()
+
+    def click_help_icon_option(self, option_name: str) -> MulticonfigurationConfigurationPage:
+        normalized_option = option_name.replace("z", "s")
+        self.driver.find_element(By.XPATH, f"//a[translate(@aria-label, 'z', 's')='Help for feature: {normalized_option}']").click()
+        return self
+
+    def is_help_description_displayed(self, locator) -> bool:
+        return self.driver.find_element(*locator).is_displayed()
 

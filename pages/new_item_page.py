@@ -44,10 +44,17 @@ class NewItemPage(BasePage):
         return FreestyleConfigurationPage(self.driver)
 
     def select_folder_and_click_ok(self) -> FolderConfigurationPage:
-        self.driver.find_element(By.CLASS_NAME, "com_cloudbees_hudson_plugins_folder_Folder").click()
-        self.driver.find_element(By.ID, "ok-button").click()
-
-        self.wait10.until(EC.presence_of_element_located((By.ID, "side-panel")))
+        folder_btn = self.wait10.until(
+            EC.element_to_be_clickable((By.CLASS_NAME, "com_cloudbees_hudson_plugins_folder_Folder"))
+        )
+        self.driver.execute_script("arguments[0].scrollIntoView({block: 'center'});", folder_btn)
+        folder_btn.click()
+        ok_btn = self.wait10.until(
+            EC.element_to_be_clickable((By.ID, "ok-button"))
+        )
+        self.driver.execute_script("arguments[0].scrollIntoView({block: 'center'});", ok_btn)
+        ok_btn.click()
+        self.wait10.until(EC.url_contains("configure"))
 
         return FolderConfigurationPage(self.driver)
 
