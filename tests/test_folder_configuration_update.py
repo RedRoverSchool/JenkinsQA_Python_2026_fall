@@ -1,9 +1,6 @@
 import random
 
 from selenium.webdriver.common.by import By
-from selenium.webdriver.support import expected_conditions as EC
-from selenium.webdriver.support.ui import WebDriverWait
-
 from pages.home_page import HomePage
 
 
@@ -20,35 +17,12 @@ def test_update_name_and_description_to_folder(browser, wait10):
         .set_dicription(folder_description)
         .click_submit()
         .goto_home_page()
-        .
-
-
+        .get_folder_page(folder_name)
+        .get_folder_configuration_page(folder_name)
+        .set_display_name(f"Updated {folder_name}")
+        .set_dicription(" + updated")
+        .click_submit()
     )
-
-    #browser.find_element(By.CSS_SELECTOR, "a[href='/view/all/newJob']").click()
-    #browser.find_element(By.NAME, "name").send_keys(folder_name)
-    #browser.find_element(By.CLASS_NAME, "com_cloudbees_hudson_plugins_folder_Folder").click()
-    #browser.find_element(By.ID, "ok-button").click()
-
-    #browser.find_element(By.NAME, "_.description").send_keys(folder_description)
-    #submit = browser.find_element(By.NAME, "Submit")
-    #submit.click()
-    #WebDriverWait(browser, 10).until(EC.url_matches(rf"/job/{folder_name}/$"))
-
-    #browser.find_element(By.ID, "jenkins-head-icon").click()
-
-
-    browser.find_element(By.CSS_SELECTOR, f"#job_{folder_name} a.model-link").click()
-    browser.find_element(By.CSS_SELECTOR, f"a[href='/job/{folder_name}/configure'").click()
-
-    updated_name = browser.find_element(By.NAME, "_.displayNameOrNull")
-    updated_name.send_keys(f"Updated {folder_name}")
-
-
-    browser.find_element(By.NAME, "_.description").send_keys(" + updated")
-    submit = browser.find_element(By.NAME, "Submit")
-    submit.click()
-    WebDriverWait(browser, 10).until(EC.url_matches(rf"/job/{folder_name}/$"))
 
     old_name_view = browser.find_element(By.XPATH, f"//div[@id='main-panel'][contains(text(), 'Folder name: {folder_name}')]")
     assert f"Folder name: {folder_name}" in old_name_view.text
@@ -59,7 +33,7 @@ def test_update_name_and_description_to_folder(browser, wait10):
     updated_name_view = browser.find_element(By.CLASS_NAME, "job-index-headline")
     assert updated_name_view.text.strip() == f"Updated {folder_name}"
 
-    breadcrumbs_updated_name = browser.find_element(By.CLASS_NAME, "jenkins-breadcrumbs__list-item")
-    assert breadcrumbs_updated_name.text == f"Updated {folder_name}"
+    breadcrumbs_text = browser.find_element(By.CLASS_NAME, "jenkins-breadcrumbs__list").text
+    assert f"Updated {folder_name}" in breadcrumbs_text
 
 

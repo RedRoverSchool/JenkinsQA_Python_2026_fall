@@ -29,7 +29,9 @@ class FolderConfigurationPage(BasePage):
 
     def click_submit(self) -> 'FolderPage':
         from pages.folder_page import FolderPage
+        old_url = self.driver.current_url
         self.wait10.until(EC.visibility_of_element_located((By.NAME, "Submit"))).click()
+        self.wait10.until(EC.url_changes(old_url))
         return FolderPage(self.driver)
 
     def set_dicription(self, dicription: str) -> Self:
