@@ -22,8 +22,8 @@ class RenamePage(BasePage):
         self.submit_new_name(new_name)
         if return_page_class:
             return return_page_class(self.driver)
-        from pages.base_item_page import BaseItemPage
-        return BaseItemPage(self.driver)
+        from pages.base_project_page import BaseProjectPage
+        return BaseProjectPage(self.driver)
 
     def try_rename_to(self, invalid_name=""):
         self.submit_new_name(invalid_name)

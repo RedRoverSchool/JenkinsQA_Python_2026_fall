@@ -60,6 +60,12 @@ class MultibranchConfigurationPage(BaseConfigurationPage):
         self.wait5.until(
             EC.element_to_be_clickable(metric_locator)
         ).click()
+
+        added_metric_locator = (By.XPATH, f"//div[contains(@class, 'repeated-chunk')]//*[contains(text(), '{metric_name}')]")
+        self.wait5.until(
+            EC.visibility_of_element_located(added_metric_locator)
+        )
+
         return self
 
     def is_child_name_input_displayed(self) -> bool:

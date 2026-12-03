@@ -30,6 +30,7 @@ class FolderConfigurationPage(BasePage):
     def click_submit(self) -> 'FolderPage':
         from pages.folder_page import FolderPage
         self.wait10.until(EC.visibility_of_element_located((By.NAME, "Submit"))).click()
+        self.wait10.until_not(EC.url_contains("/configure"))
         return FolderPage(self.driver)
 
     def set_dicription(self, dicription: str) -> Self:

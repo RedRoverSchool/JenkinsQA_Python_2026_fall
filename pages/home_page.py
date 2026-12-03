@@ -10,7 +10,7 @@ from pages.manage_jenkins_page import ManageJenkinsPage
 from pages.freestyle_project_page import FreestyleProjectPage
 from pages.pipeline_page import PipelinePage
 from pages.rename_page import RenamePage
-from pages.base_item_page import BaseItemPage
+from pages.base_project_page import BaseProjectPage
 from pages.pipeline_configuration_page import PipelineConfigurationPage
 
 class HomePage(BasePage):
@@ -139,13 +139,13 @@ class HomePage(BasePage):
 
         return FreestyleProjectPage(self.driver)
 
-    def click_job(self, job_name) -> BaseItemPage:
+    def click_job(self, job_name) -> BaseProjectPage:
         job_locator = (By.LINK_TEXT, job_name)
         self.wait5.until(
             EC.element_to_be_clickable(job_locator)
         ).click()
 
-        return BaseItemPage(self.driver)
+        return BaseProjectPage(self.driver)
 
     def click_project_context_menu_and_click_rename(self,project_name):
         chevron_selector = (By.XPATH,f"//table[@id='projectstatus']//button[contains(@class, 'jenkins-menu-dropdown-chevron') "
