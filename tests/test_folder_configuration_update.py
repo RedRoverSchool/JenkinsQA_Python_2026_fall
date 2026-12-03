@@ -4,23 +4,38 @@ from selenium.webdriver.common.by import By
 from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.support.ui import WebDriverWait
 
+from pages.home_page import HomePage
 
-def test_update_name_and_description_to_folder(browser):
+
+def test_update_name_and_description_to_folder(browser, wait10):
 
     folder_name = f"Automation_folder_{random.randint(0, 999999)}"
     folder_description = 'Initial description'
 
-    browser.find_element(By.CSS_SELECTOR, "a[href='/view/all/newJob']").click()
-    browser.find_element(By.NAME, "name").send_keys(folder_name)
-    browser.find_element(By.CLASS_NAME, "com_cloudbees_hudson_plugins_folder_Folder").click()
-    browser.find_element(By.ID, "ok-button").click()
+    project_name = (
+        HomePage(browser)
+        .click_new_item()
+        .set_item_name(folder_name)
+        .select_folder_and_click_ok()
+        .set_dicription(folder_description)
+        .click_submit()
+        .goto_home_page()
+        .
 
-    browser.find_element(By.NAME, "_.description").send_keys(folder_description)
-    submit = browser.find_element(By.NAME, "Submit")
-    submit.click()
-    WebDriverWait(browser, 10).until(EC.url_matches(rf"/job/{folder_name}/$"))
 
-    browser.find_element(By.ID, "jenkins-head-icon").click()
+    )
+
+    #browser.find_element(By.CSS_SELECTOR, "a[href='/view/all/newJob']").click()
+    #browser.find_element(By.NAME, "name").send_keys(folder_name)
+    #browser.find_element(By.CLASS_NAME, "com_cloudbees_hudson_plugins_folder_Folder").click()
+    #browser.find_element(By.ID, "ok-button").click()
+
+    #browser.find_element(By.NAME, "_.description").send_keys(folder_description)
+    #submit = browser.find_element(By.NAME, "Submit")
+    #submit.click()
+    #WebDriverWait(browser, 10).until(EC.url_matches(rf"/job/{folder_name}/$"))
+
+    #browser.find_element(By.ID, "jenkins-head-icon").click()
 
 
     browser.find_element(By.CSS_SELECTOR, f"#job_{folder_name} a.model-link").click()
