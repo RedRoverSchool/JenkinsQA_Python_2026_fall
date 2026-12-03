@@ -7,6 +7,7 @@ from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.common.action_chains import ActionChains
 from selenium.webdriver.common.keys import Keys
 from common.base_model import BaseModel
+from common.project_utils import get_url
 
 if TYPE_CHECKING:
     from pages.home_page import HomePage
@@ -16,6 +17,7 @@ class BasePage(BaseModel):
     PAGE_HEADER = (By.TAG_NAME, "h1")
     JENKINS_LOGO = (By.CLASS_NAME, "app-jenkins-logo")
     BREADCRUMBS = (By.CLASS_NAME, "jenkins-breadcrumbs__list")
+    USER_MENU_DROPDOWN = (By.CSS_SELECTOR, "[data-tippy-root] .jenkins-dropdown")
 
     BODY = (By.TAG_NAME, "body")
 
@@ -90,6 +92,7 @@ class BasePage(BaseModel):
         element.clear()
         element.send_keys(text)
         return self
+
     def click_btn(self, locator):
         btn = self.wait10.until(EC.element_to_be_clickable(locator))
         btn.click()
@@ -122,3 +125,31 @@ class BasePage(BaseModel):
         btn = self.wait10.until(EC.element_to_be_clickable(locator))
         ActionChains(self.driver).move_to_element(btn).click().perform()
         return self
+
+    def goto_homepage_by_url(self):
+        from pages.home_page import HomePage
+        self.driver.get(get_url())
+        return HomePage(self.driver)
+
+    def open_user_action_menu(self):
+        user_menu_button = self.driver.find_element(By.ID, "root-action-UserAction")
+        ActionChains(self.driver).move_to_element(user_menu_button).perform()
+        self.wait5.until(EC.visibility_of_element_located(self.USER_MENU_DROPDOWN))
+        return self
+
+    def is_user_action_menu_displayed(self) -> bool:
+        elements = self.driver.find_elements(*self.USER_MENU_DROPDOWN)
+        return bool(elements) and elements[0].is_displayed()
+
+    def close_user_action_menu(self):
+        body = self.driver.find_element(By.TAG_NAME, "body")
+        ActionChains(self.driver).move_to_element_with_offset(body, 5, 5).perform()
+        self.wait5.until(EC.invisibility_of_element_located(self.USER_MENU_DROPDOWN))
+        return self
+
+    def click_sign_out_via_dropdown(self):
+        self.open_user_action_menu()
+        self.driver.find_element(By.XPATH, '//a[@href="/logout"]').click()
+        self.wait5.until(EC.url_contains("login"))
+        from pages.login_page import LoginPage
+        return LoginPage(self.driver)
