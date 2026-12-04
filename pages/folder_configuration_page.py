@@ -29,9 +29,8 @@ class FolderConfigurationPage(BasePage):
 
     def click_submit(self) -> 'FolderPage':
         from pages.folder_page import FolderPage
-        old_url = self.driver.current_url
         self.wait10.until(EC.visibility_of_element_located((By.NAME, "Submit"))).click()
-        self.wait10.until(EC.url_changes(old_url))
+        self.wait10.until_not(EC.url_contains("/configure"))
         return FolderPage(self.driver)
 
     def set_dicription(self, dicription: str) -> Self:
@@ -92,6 +91,12 @@ class FolderConfigurationPage(BasePage):
 
     def is_periodically_if_not_run_selected(self) -> bool:
         return self.driver.find_element(*self.PERIODICALLY_IF_NOT_RUN).is_selected()
+
+    def enable_periodically_if_not_run(self) -> Self:
+        checkbox = self.driver.find_element(*self.PERIODICALLY_IF_NOT_RUN)
+        if not checkbox.is_selected():
+            checkbox.click()
+        return self
 
     def select_scan_interval(self, interval: str) -> Self:
         from selenium.webdriver.support.ui import Select

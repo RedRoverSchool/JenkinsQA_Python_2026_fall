@@ -7,7 +7,7 @@ FOLDER_NAME = "TestFolder_01"
 FOLDER_NEW_NAME = "Edited Test_Folder"
 
 @pytest.mark.dependency()
-def test_create_folder_from_dashboard(browser, wait10):
+def test_create_folder_from_dashboard(browser):
     folder_name = "TestFolder_01"
 
     project_name = (
@@ -21,8 +21,8 @@ def test_create_folder_from_dashboard(browser, wait10):
 
     assert folder_name in project_name
 
-@pytest.mark.skip
-def test_create_nested_folder(browser, wait10):
+
+def test_create_nested_folder(browser):
     parent_name = "ParentFolder2"
     child_name = "NestedFolder2"
 
@@ -94,7 +94,6 @@ def test_name_is_invalid(browser, symbols):
     assert not item_name_valid
 
 
-@pytest.mark.skip
 @pytest.mark.dependency(depends=["test_create_folder_from_dashboard"])
 def test_rename_folder(browser):
     new_name = (
