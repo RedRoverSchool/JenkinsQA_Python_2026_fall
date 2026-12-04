@@ -10,11 +10,11 @@ if TYPE_CHECKING:
     from pages.rename_page import RenamePage
     from pages.base_configuration_page import BaseConfigurationPage
 
-class BaseItemPage(BasePage):
+class BaseProjectPage(BasePage):
     HEADLINE_NAME = (By.XPATH, "//h1[contains(@class,'job-index-headline')]")
     CONFIGURE_LINK = (By.XPATH, "//a[contains(@href,'/configure') and contains(@class,'task-link')]")
     RENAME_LINK = (By.XPATH, "//a[contains(@href,'/confirm-rename')]")
-    DELETE_LINK = (By.XPATH, "//a[@data-title='Delete Multibranch Pipeline']")
+    DELETE_LINK = (By.XPATH, "//a[contains(@data-url,'doDelete')]")
 
     def get_item_name(self) -> str:
         return self.driver.find_element(*self.HEADLINE_NAME).text

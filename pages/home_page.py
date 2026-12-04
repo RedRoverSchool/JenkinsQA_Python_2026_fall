@@ -10,7 +10,7 @@ from pages.manage_jenkins_page import ManageJenkinsPage
 from pages.freestyle_project_page import FreestyleProjectPage
 from pages.pipeline_page import PipelinePage
 from pages.rename_page import RenamePage
-from pages.base_item_page import BaseItemPage
+from pages.base_project_page import BaseProjectPage
 from pages.pipeline_configuration_page import PipelineConfigurationPage
 
 class HomePage(BasePage):
@@ -18,17 +18,24 @@ class HomePage(BasePage):
     NEW_ITEM_LINK = (By.XPATH, "//a[@href='/view/all/newJob']")
     MANAGE_JENKINS_LINK = (By.XPATH, "//a[contains(@id,'ManageJenkinsAction')]")
     FIRST_PROJECT_NAME = (By.CSS_SELECTOR, ".jenkins-table__link >span:first-child")
+    ADD_DESCRIPTION_LINK = (By.ID, "description-link")
+
+    BUILD_QUEUE = (By.ID, "buildQueue")
+    BUILD_QUEUE_TOGGLE = (By.XPATH, "//a[contains(@href,'buildQueue')]")
+    BUILD_QUEUE_CONTENT = (By.XPATH, "//td[text()='No builds in the queue.']")
+    BUILD_EXECUTOR = (By.ID, "executors")
+
+    MAIN_PANEL = (By.ID, "main-panel")
+    EMPTY_STATE_BLOCK = (By.CLASS_NAME, "empty-state-block")
     CREATE_JOB_LINK = (By.XPATH, "//a[@href='newJob']")
     SETUP_AGENT_LINK = (By.XPATH, "//a[@href='computer/new']")
     CONFIGURE_CLOUD_LINK = (By.XPATH, "//a[@href='cloud/']")
     LEARN_MORE_LINK = (By.XPATH, "//a[contains(@href,'jenkins.io')]")
-    ADD_DESCRIPTION_LINK = (By.ID, "description-link")
-    BUILD_QUEUE = (By.ID, "buildQueue")
-    BUILD_QUEUE_TOGGLE = (By.XPATH, "//a[contains(@href,'buildQueue')]")
-    BUILD_QUEUE_CONTENT = (By.XPATH, "//td[text()='No builds in the queue.']")
-    MAIN_PANEL = (By.ID, "main-panel")
+
+    PROJECT_TABLE = (By.ID, "projectstatus")
     PROJECT_LINKS = (By.XPATH, "//table[@id='projectstatus']//a[contains(@class,'jenkins-table__link')]")
     JOB_NAME = (By.XPATH, "//*[@id='job_random_name']/td[3]/a/span")
+
     DROPDOWN_CHEVRON = (By.XPATH, f"//*[@id='job_random_name']/td[3]/a/button")
     DROPDOWN_CONFIGURE = (By.XPATH, "//*[@id='tippy-4']/div/div/div/a[2]")
     DROPDOWN_RENAME = (By.XPATH, "//div[starts-with(@id,'tippy')]//a[contains(@href,'confirm-rename')]")
@@ -132,13 +139,13 @@ class HomePage(BasePage):
 
         return FreestyleProjectPage(self.driver)
 
-    def click_job(self, job_name) -> BaseItemPage:
+    def click_job(self, job_name) -> BaseProjectPage:
         job_locator = (By.LINK_TEXT, job_name)
         self.wait5.until(
             EC.element_to_be_clickable(job_locator)
         ).click()
 
-        return BaseItemPage(self.driver)
+        return BaseProjectPage(self.driver)
 
     def click_project_context_menu_and_click_rename(self,project_name):
         chevron_selector = (By.XPATH,f"//table[@id='projectstatus']//button[contains(@class, 'jenkins-menu-dropdown-chevron') "
@@ -198,3 +205,21 @@ class HomePage(BasePage):
         self.wait10.until(EC.element_to_be_clickable(self.DROPDOWN_CONFIGURE)).click()
         self.wait10.until(EC.url_contains("configure"))
         return PipelineConfigurationPage(self.driver)
+
+    def is_build_queue_displayed(self) -> bool:
+        return self.wait5.until(
+            EC.visibility_of_element_located(self.BUILD_QUEUE)
+        ).is_displayed()
+
+    def is_build_executor_displayed(self) -> bool:
+        return self.wait5.until(
+            EC.visibility_of_element_located(self.BUILD_EXECUTOR)
+        ).is_displayed()
+
+    def is_jobs_overview_displayed(self) -> bool:
+        main_text = self.wait5.until(
+            EC.visibility_of_element_located(self.MAIN_PANEL)
+        ).text
+        if "Welcome to Jenkins!" in main_text:
+            return self.driver.find_element(*self.EMPTY_STATE_BLOCK).is_displayed()
+        return self.driver.find_element(*self.PROJECT_TABLE).is_displayed()

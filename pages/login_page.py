@@ -1,18 +1,22 @@
 from selenium.webdriver.common.by import By
 from selenium.webdriver.support import expected_conditions as EC
 from pages.base_page import BasePage
-from pages.home_page import HomePage
 
 
 class LoginPage(BasePage):
+    USERNAME_INPUT = (By.ID, "j_username")
+    PASSWORD_INPUT = (By.ID, "j_password")
 
-    def login(self, username: str, password: str) -> HomePage:
-        self.wait10.until(EC.visibility_of_element_located((By.ID, "j_username"))).send_keys(username)
+    def login(self, username: str, password: str):
+        self.wait10.until(
+            EC.visibility_of_element_located((By.ID, "j_username"))
+        ).send_keys(username)
         self.driver.find_element(By.NAME, "j_password").send_keys(password)
         self.driver.find_element(By.NAME, "Submit").click()
 
         self.wait10.until(lambda d: "login" not in d.current_url)
 
+        from pages.home_page import HomePage
         return HomePage(self.driver)
 
     def get_error_message(self) -> str:
@@ -20,3 +24,12 @@ class LoginPage(BasePage):
             EC.visibility_of_element_located((By.XPATH, "//*[contains(text(), 'Invalid username or password')]")))
 
         return error.text
+
+    def get_username_value(self) -> str:
+        return self.driver.find_element(*self.USERNAME_INPUT).get_attribute("value")
+
+    def get_password_value(self) -> str:
+        return self.driver.find_element(*self.PASSWORD_INPUT).get_attribute("value")
+
+    def is_any_error_or_dialog_displayed(self) -> bool:
+        return len(self.driver.find_elements(By.CSS_SELECTOR, ".jenkins-dialog, .modal, .warning, .error")) > 0
