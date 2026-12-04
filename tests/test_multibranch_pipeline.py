@@ -202,7 +202,7 @@ def test_health_metrics_health_of_the_primary_branch(browser, created_multibranc
 
     assert configuration_page.is_primary_branch_metric_displayed()
 
-@pytest.mark.skip
+
 def test_all_health_metrics_are_added(browser, wait5, created_multibranch_pipeline):
     project_name = created_multibranch_pipeline
 

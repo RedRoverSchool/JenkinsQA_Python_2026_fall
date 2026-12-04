@@ -12,8 +12,8 @@ class BaseConfigurationPage(BasePage):
 
     def click_save(self) -> Self:
         self.driver.find_element(*self.SAVE_BTN).click()
-        from pages.base_item_page import BaseItemPage
-        return BaseItemPage(self.driver)
+        from pages.base_project_page import BaseProjectPage
+        return BaseProjectPage(self.driver)
 
     def click_apply(self) -> Self:
         self.driver.find_element(*self.APPLY_BTN).click()
