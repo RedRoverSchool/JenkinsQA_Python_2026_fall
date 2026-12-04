@@ -109,3 +109,23 @@ class FolderConfigurationPage(BasePage):
     def get_scan_interval(self) -> str:
         return self.driver.find_element(*self.SCAN_INTERVAL).get_attribute("value")
 
+    def go_to_orphaned_item_strategy(self) -> Self:
+        section_locator = (
+            By.XPATH,
+            "//button[contains(@class, 'task-link')][.//span[normalize-space()='Orphaned Item Strategy']]"
+        )
+        self.click_btn(section_locator)
+
+        return self
+
+    def is_orphaned_item_strategy_displayed(self) -> bool:
+        section_locator = (
+            By.XPATH,
+            "//div[contains(@class, 'jenkins-section__title') "
+            "and normalize-space()='Orphaned Item Strategy']"
+        )
+
+        return self.wait5.until(
+            EC.visibility_of_element_located(section_locator)
+        ).is_displayed()
+
