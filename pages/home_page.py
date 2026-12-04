@@ -4,6 +4,7 @@ from selenium.common.exceptions import TimeoutException
 from selenium.webdriver.common.action_chains import ActionChains
 
 from pages.base_page import BasePage
+from pages.folder_page import FolderPage
 from pages.multiconfiguration_project_page import MulticonfigurationProjectPage
 from pages.new_item_page import NewItemPage
 from pages.manage_jenkins_page import ManageJenkinsPage
@@ -61,6 +62,11 @@ class HomePage(BasePage):
         self.driver.find_element(By.LINK_TEXT, project_name).click()
 
         return MulticonfigurationProjectPage(self.driver)
+
+    def get_folder_page(self, folder_name: str) -> FolderPage:
+        self.wait5.until(
+             EC.element_to_be_clickable((By.CSS_SELECTOR, f"#job_{folder_name} a.model-link"))).click()
+        return FolderPage(self.driver)
 
     def click_new_item(self) -> NewItemPage:
         self.wait5.until(
