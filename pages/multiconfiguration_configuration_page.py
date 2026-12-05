@@ -66,6 +66,34 @@ class MulticonfigurationConfigurationPage(BasePage):
         self.driver.find_element(By.XPATH, f"//a[translate(@aria-label, 'z', 's')='Help for feature: {normalized_option}']").click()
         return self
 
+    def is_this_project_is_parameterised_help_description_displayed(self) -> bool:
+        return self.driver.find_element(By.XPATH, "//div[@class='help-area tr' and contains(.,'Parameters allow')]").is_displayed()
+
+    def scroll_into_advanced_project_options(self) -> MulticonfigurationConfigurationPage:
+        self.driver.find_element(By.XPATH,
+            "//button[contains(@class,'task-link')]"
+            "[.//span[contains(@class,'task-link-text') and normalize-space()='Advanced Project Options']]").click()
+        return self
+
+    def is_advanced_section_displayed(self) -> bool:
+        advanced_section = self.driver.find_element(By.XPATH,
+            "//div[contains(@class,'jenkins-section__title') and contains(.,'Advanced Project Options')]")
+        return advanced_section.is_displayed()
+
+    def is_advanced_button_displayed(self) -> bool:
+        advanced_button = self.driver.find_element(By.XPATH,
+            "//section[contains(@class,'jenkins-section')]"
+            "[.//div[contains(@class,'jenkins-section__title') and contains(.,'Advanced Project Options')]]"
+            "//button[contains(@class,'advancedButton')]")
+        return advanced_button.is_displayed()
+
+    def is_advanced_options_displayed(self) -> bool:
+        advanced_options = self.driver.find_element(By.XPATH,
+            "//section[contains(@class,'jenkins-section')]"
+            "[.//div[contains(@class,'jenkins-section__title') and contains(.,'Advanced Project Options')]]"
+            "//div[contains(@class,'tbody dropdownList-container')]")
+        return advanced_options.is_displayed()
+      
     def is_help_description_displayed(self, locator) -> bool:
         return self.driver.find_element(*locator).is_displayed()
 

@@ -68,6 +68,8 @@ class NewItemPage(BasePage):
         self.wait5.until(EC.element_to_be_clickable((By.ID, "ok-button")))
         self.driver.find_element(By.ID, "ok-button").click()
 
+        self.wait5.until(EC.presence_of_element_located((By.ID, "side-panel")))
+
         return MulticonfigurationConfigurationPage(self.driver)
 
 

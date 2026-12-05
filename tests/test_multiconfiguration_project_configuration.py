@@ -1,0 +1,25 @@
+from conftest import browser
+from pages.home_page import HomePage
+
+
+
+BASIC_PROJECT_NAME = "MatrixProject"
+
+
+
+def test_advanced_project_options_is_visible(browser):
+    config_page =(
+        HomePage(browser)
+        .click_new_item()
+        .set_item_name(BASIC_PROJECT_NAME)
+        .select_multiconfiguration_and_click_ok()
+        .goto_home_page()
+        .get_multiconfiguration_project(BASIC_PROJECT_NAME)
+        .get_configure()
+        .scroll_into_advanced_project_options()
+    )
+
+    assert config_page.is_advanced_section_displayed(), "Advanced project section not displayed"
+    assert config_page.is_advanced_button_displayed(), "Advanced button not displayed"
+    assert not config_page.is_advanced_options_displayed(), "Advanced project options displayed (should not)"
+
