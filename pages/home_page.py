@@ -223,3 +223,31 @@ class HomePage(BasePage):
         if "Welcome to Jenkins!" in main_text:
             return self.driver.find_element(*self.EMPTY_STATE_BLOCK).is_displayed()
         return self.driver.find_element(*self.PROJECT_TABLE).is_displayed()
+
+    def open_organization_folder_configuration_via_dropdown(
+            self, folder_name: str
+    ) -> 'FolderConfigurationPage':
+        from pages.folder_configuration_page import FolderConfigurationPage
+
+        chevron_locator = (
+            By.XPATH,
+            f"//table[@id='projectstatus']//button[contains(@class, 'jenkins-menu-dropdown-chevron') "
+            f"and contains(@data-href, '{folder_name}')]"
+        )
+
+        self.wait5.until(
+            EC.element_to_be_clickable(chevron_locator)
+        ).click()
+
+        configure_locator = (
+            By.XPATH,
+            f"//div[starts-with(@id, 'tippy')]//a[contains(@href, '/job/{folder_name}/configure')]"
+        )
+
+        self.wait10.until(
+            EC.element_to_be_clickable(configure_locator)
+        ).click()
+
+        self.wait10.until(EC.url_contains("/configure"))
+
+        return FolderConfigurationPage(self.driver)

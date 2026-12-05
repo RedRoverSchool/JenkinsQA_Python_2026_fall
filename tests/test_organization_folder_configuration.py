@@ -149,3 +149,18 @@ def test_verify_scan_organization_folder_trigger_settings_are_saved(browser):
     assert periodically_if_not_run_selected
     assert selected_interval == "5m"
 
+@pytest.mark.dependency(
+    name="organization_folder_orphaned_item_strategy_access",
+    depends=["organization_folder_scan_trigger_settings_saved"]
+)
+def test_verify_orphaned_item_strategy_can_be_accessed_through_job_dropdown(browser):
+    configuration_page = (
+        HomePage(browser)
+        .open_organization_folder_configuration_via_dropdown(
+            ORGANIZATION_FOLDER_NAME
+        )
+        .go_to_orphaned_item_strategy()
+    )
+
+    assert configuration_page.is_orphaned_item_strategy_displayed()
+
