@@ -9,7 +9,7 @@ def test_duplicate_option_reveals_copy_from_field(browser):
         .set_item_name(item_name)
         .select_freestyle_and_click_ok()
         .click_save()
-        .goto_home_page()
+        .header.goto_home_page()
         .click_new_item()
     )
 
@@ -28,7 +28,7 @@ def test_created_item_visible_on_dashboard(browser):
         .set_item_name(item_name)
         .select_freestyle_and_click_ok()
         .click_save()
-        .goto_home_page()
+        .header.goto_home_page()
     )
 
     assert home_page.is_project_displayed(item_name)
@@ -41,7 +41,7 @@ def test_item_visible_after_skipping_save(browser):
         .click_new_item()
         .set_item_name(item_name)
         .select_freestyle_and_click_ok()
-        .goto_home_page()
+        .header.goto_home_page()
     )
     assert home_page.is_project_displayed(item_name)
 
@@ -61,7 +61,7 @@ def test_successful_item_duplication(browser):
 
     new_project_config_page = (
         source_project_page
-        .goto_home_page()
+        .header.goto_home_page()
         .click_new_item()
         .set_item_name(new_name)
         .click_duplicate_option()
