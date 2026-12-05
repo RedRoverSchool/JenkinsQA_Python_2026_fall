@@ -17,7 +17,7 @@ def test_create_organization_folder_and_access_general_settings(browser):
 
     first_general_displayed = configuration_page.is_general_section_displayed()
 
-    home_page = configuration_page.goto_home_page()
+    home_page = configuration_page.header.goto_home_page()
     item_page = home_page.click_job(ORGANIZATION_FOLDER_NAME)
     configuration_page = item_page.click_configure()
 
@@ -73,7 +73,7 @@ def test_verify_organization_folder_description_is_saved_and_displayed(browser):
 
     folder_configuration_page.click_save_organization_folder()
 
-    home_page = HomePage(browser).goto_home_page()
+    home_page = HomePage(browser).header.goto_home_page()
     folder_page = home_page.click_job(DISPLAY_NAME)
 
     displayed_name = folder_page.get_item_name()
@@ -135,7 +135,7 @@ def test_verify_scan_organization_folder_trigger_settings_are_saved(browser):
 
     configuration_page = (
         HomePage(browser)
-        .goto_home_page()
+        .header.goto_home_page()
         .click_job(DISPLAY_NAME)
         .click_configure(FolderConfigurationPage)
         .go_to_scan_organization_folder_triggers()

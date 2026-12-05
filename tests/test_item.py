@@ -60,7 +60,7 @@ def test_validate_existing_name(browser):
         .click_new_item()
         .set_item_name(item_name)
         .select_pipeline_and_click_ok()
-        .goto_home_page()
+        .header.goto_home_page()
     )
 
     new_item_page = (
@@ -78,6 +78,6 @@ def test_validate_existing_name(browser):
 def test_item_appears_on_dashboard(browser):
     item_name = "TestJob"
 
-    dashboard = PipelineConfigurationPage(browser).goto_home_page()
+    dashboard = PipelineConfigurationPage(browser).header.goto_home_page()
 
     assert dashboard.is_project_displayed(item_name)

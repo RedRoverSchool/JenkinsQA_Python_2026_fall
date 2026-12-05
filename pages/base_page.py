@@ -1,57 +1,32 @@
 from __future__ import annotations
+from functools import cached_property
 
 from typing import TYPE_CHECKING
 
 from selenium.webdriver.common.by import By
 from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.common.action_chains import ActionChains
-from selenium.common.exceptions import StaleElementReferenceException
 from selenium.webdriver.common.keys import Keys
 from common.base_model import BaseModel
 from common.project_utils import get_url
 
 if TYPE_CHECKING:
     from pages.home_page import HomePage
+    from pages.components.header import HeaderComponent
 
 
 class BasePage(BaseModel):
-    PAGE_HEADER = (By.TAG_NAME, "h1")
-    JENKINS_LOGO = (By.CLASS_NAME, "app-jenkins-logo")
     BREADCRUMBS = (By.CLASS_NAME, "jenkins-breadcrumbs__list")
     USER_MENU_DROPDOWN = (By.CSS_SELECTOR, "[data-tippy-root] .jenkins-dropdown")
-
     BODY = (By.TAG_NAME, "body")
-
     DELETE_MODAL = (By.CSS_SELECTOR, "dialog[open], .jenkins-modal")
     CONFIRM_DELETE_BTN = (By.XPATH, ".//button[@data-id='ok']")
     CANCEL_DELETE_BTN = (By.CSS_SELECTOR, "button[data-id='cancel']")
 
-    def is_header_displayed(self) -> bool:
-        try:
-            header = self.wait5.until(
-                EC.visibility_of_element_located(self.PAGE_HEADER)
-            )
-            return bool(header)
-        except StaleElementReferenceException:
-            header = self.wait5.until(
-                EC.visibility_of_element_located(self.PAGE_HEADER)
-            )
-            return bool(header)
-
-    def is_logo_displayed(self) -> bool:
-        return self.wait5.until(
-            EC.visibility_of_element_located(self.JENKINS_LOGO)
-        ).is_displayed()
-
-    def get_header_text(self) -> str:
-        return self.wait5.until(
-            EC.visibility_of_element_located(self.PAGE_HEADER)
-        ).text.strip()
-
-    def goto_home_page(self) -> HomePage:
-        from pages.home_page import HomePage
-        self.driver.find_element(*self.JENKINS_LOGO).click()
-        return HomePage(self.driver)
+    @cached_property
+    def header(self) -> HeaderComponent:
+        from pages.components.header import HeaderComponent
+        return HeaderComponent(self.driver)
 
     def refresh_page(self):
         self.driver.refresh()
