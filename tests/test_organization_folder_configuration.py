@@ -171,11 +171,27 @@ def test_verify_orphaned_item_strategy_can_be_accessed_through_job_dropdown(brow
 def test_verify_orphaned_item_strategy_can_be_accessed_through_project_page(browser):
     configuration_page = (
         HomePage(browser)
-        .goto_home_page()
+        .header.goto_home_page()
         .click_job(DISPLAY_NAME)
         .click_configure(FolderConfigurationPage)
         .go_to_orphaned_item_strategy()
     )
 
     assert configuration_page.is_orphaned_item_strategy_displayed()
+
+@pytest.mark.dependency(
+    name="organization_folder_abort_builds_selected",
+    depends=["organization_folder_scan_trigger_settings_saved"]
+)
+def test_verify_abort_builds_option_can_be_selected(browser):
+    configuration_page = (
+        HomePage(browser)
+        .header.goto_home_page()
+        .click_job(DISPLAY_NAME)
+        .click_configure(FolderConfigurationPage)
+        .go_to_orphaned_item_strategy()
+        .select_abort_builds()
+    )
+
+    assert configuration_page.is_abort_builds_selected()
 
