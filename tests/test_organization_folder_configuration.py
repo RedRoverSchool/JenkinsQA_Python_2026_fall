@@ -194,3 +194,4 @@ def test_verify_abort_builds_option_can_be_selected(browser):
     )
 
     assert configuration_page.is_abort_builds_selected()
+
