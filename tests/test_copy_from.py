@@ -10,7 +10,7 @@ def test_dropdown_shows_matching_existing_items(browser):
         .set_item_name(main_freestyle_project_name)
         .select_freestyle_and_click_ok()
         .click_save()
-        .goto_home_page()
+        .header.goto_home_page()
         .click_new_item()
         .click_duplicate_option()
         .set_duplicate_item_name(main_freestyle_project_name)
@@ -30,7 +30,7 @@ def test_dropdown_shows_no_items_for_non_matching_value(browser):
         .set_item_name(main_freestyle_project_name)
         .select_freestyle_and_click_ok()
         .click_save()
-        .goto_home_page()
+        .header.goto_home_page()
         .click_new_item()
         .click_duplicate_option()
         .set_duplicate_item_name(non_existing_name)
@@ -50,7 +50,7 @@ def test_error_on_non_existed_item(browser):
         .set_item_name(main_freestyle_project_name)
         .select_freestyle_and_click_ok()
         .click_save()
-        .goto_home_page()
+        .header.goto_home_page()
         .click_new_item()
         .set_item_name(non_existing_name)
         .click_duplicate_option()
@@ -61,7 +61,7 @@ def test_error_on_non_existed_item(browser):
     assert error_page.get_error_header() == "Error"
     assert error_page.get_error_message() == f"No such job: {non_existing_name}"
 
-    home_page = error_page.goto_home_page()
+    home_page = error_page.header.goto_home_page()
 
     assert home_page.is_project_displayed(main_freestyle_project_name)
     assert home_page.is_project_absent(non_existing_name)

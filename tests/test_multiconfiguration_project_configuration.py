@@ -13,7 +13,7 @@ def test_advanced_project_options_is_visible(browser):
         .click_new_item()
         .set_item_name(BASIC_PROJECT_NAME)
         .select_multiconfiguration_and_click_ok()
-        .goto_home_page()
+        .header.goto_home_page()
         .get_multiconfiguration_project(BASIC_PROJECT_NAME)
         .get_configure()
         .scroll_into_advanced_project_options()

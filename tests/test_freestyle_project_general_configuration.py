@@ -37,7 +37,7 @@ def test_discard_old_builds_saves_days_and_max_builds(browser):
 
     reopened_configuration_page = (
         configuration_page
-        .goto_home_page()
+        .header.goto_home_page()
         .click_project(item_name)
         .click_configuration()
     )
