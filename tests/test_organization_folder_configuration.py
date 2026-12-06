@@ -164,3 +164,18 @@ def test_verify_orphaned_item_strategy_can_be_accessed_through_job_dropdown(brow
 
     assert configuration_page.is_orphaned_item_strategy_displayed()
 
+@pytest.mark.dependency(
+    name="organization_folder_orphaned_item_strategy_project_page_access",
+    depends=["organization_folder_scan_trigger_settings_saved"]
+)
+def test_verify_orphaned_item_strategy_can_be_accessed_through_project_page(browser):
+    configuration_page = (
+        HomePage(browser)
+        .goto_home_page()
+        .click_job(DISPLAY_NAME)
+        .click_configure(FolderConfigurationPage)
+        .go_to_orphaned_item_strategy()
+    )
+
+    assert configuration_page.is_orphaned_item_strategy_displayed()
+
