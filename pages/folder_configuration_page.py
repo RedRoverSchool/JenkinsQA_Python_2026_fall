@@ -129,3 +129,17 @@ class FolderConfigurationPage(BasePage):
             EC.visibility_of_element_located(section_locator)
         ).is_displayed()
 
+    def select_abort_builds(self) -> Self:
+        abort_builds_checkbox = (By.NAME, "_.abortBuilds")
+        checkbox = self.driver.find_element(*abort_builds_checkbox)
+
+        if not checkbox.is_selected():
+            self.driver.execute_script("arguments[0].click();", checkbox)
+
+        return self
+
+    def is_abort_builds_selected(self) -> bool:
+        abort_builds_checkbox = (By.NAME, "_.abortBuilds")
+
+        return self.driver.find_element(*abort_builds_checkbox).is_selected()
+
