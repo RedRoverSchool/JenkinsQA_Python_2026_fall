@@ -110,3 +110,35 @@ def test_verify_help_icon_displays_description(browser, option_name, description
     multiconfiguration_project.click_help_icon_option(option_name)
     assert not multiconfiguration_project.is_help_description_displayed(description_text)
 
+
+@pytest.mark.dependency(depends=["test_add_description_to_multiconfiguration_project"])
+def test_verify_build_triggers_section_displays_all_available_options(browser):
+    multiconfiguration_project = (
+        HomePage(browser)
+        .get_multiconfiguration_project(PROJECT_NAME)
+        .get_configure()
+        .get_triggers()
+    )
+
+    assert multiconfiguration_project.is_triggers_displayed()
+
+
+@pytest.mark.dependency(depends=["test_verify_build_triggers_section_displays_all_available_options"])
+@pytest.mark.parametrize(
+        "trigger_name",[
+        "Trigger builds remotely (e.g., from scripts)",
+        "Build after other projects are built",
+        "Build periodically",
+        "Poll SCM",
+        ],)
+def test_verify_field_displayed_for_trigger_options(browser, trigger_name):
+    multiconfiguration_project = (
+        HomePage(browser)
+        .get_multiconfiguration_project(PROJECT_NAME)
+        .get_configure()
+        .get_triggers()
+        .select_trigger(trigger_name)
+    )
+
+    assert multiconfiguration_project.is_trigger_field_displayed(trigger_name)
+    multiconfiguration_project.select_trigger(trigger_name)

@@ -19,7 +19,16 @@ class MulticonfigurationConfigurationPage(BasePage):
     THIS_PROJECT_IS_PARAMETERISED_HELP_TEXT = (By.XPATH, "//div[@class='help-area tr' and contains(.,'Parameters allow')]")
     THROTTLE_BUILDS_HELP_TEXT = (By.XPATH, "//div[@class='help-area tr' and contains(.,'Enforces a minimum time')]")
     EXECUTE_BUILDS_HELP_TEXT = (By.XPATH, "//div[@class='help-area tr' and contains(.,'When this option is checked')]")
-
+    BUILD_REMOTELY_FIELD = (By.NAME, "authToken")
+    BUILD_AFTER_PROJECTS_FIELD = (By.NAME, "_.upstreamProjects")
+    BUILD_PERIODICALLY_FIELD = (By.NAME, "_.spec")
+    POLL_SCM_FIELD = (By.NAME, "_.scmpoll_spec")
+    TRIGGER_OPTIONS = {
+        "Trigger builds remotely (e.g., from scripts)": BUILD_REMOTELY_FIELD,
+        "Build after other projects are built": BUILD_AFTER_PROJECTS_FIELD,
+        "Build periodically": BUILD_PERIODICALLY_FIELD,
+        "Poll SCM": POLL_SCM_FIELD,
+    }
 
     def enter_description(self, description) -> MulticonfigurationConfigurationPage:
         self.driver.find_element(By.NAME, "description").send_keys(description)
@@ -118,3 +127,32 @@ class MulticonfigurationConfigurationPage(BasePage):
             )
         )
         return [option.text.splitlines()[0] for option in options]
+      
+    def get_triggers(self) -> MulticonfigurationConfigurationPage:
+        self.driver.find_element(By.XPATH, "//button[@data-section-id='54-72-69-67-67-65-72-73']").click()
+        return self
+
+    def is_triggers_displayed(self) -> bool:
+        trigger_options = [
+            "Trigger builds remotely (e.g., from scripts)",
+            "Build after other projects are built",
+            "Build periodically",
+            "GitHub hook trigger for GITScm polling",
+            "Poll SCM",]
+        return all(
+            self.driver.find_element(
+                By.XPATH,
+                f"//label[contains(., '{trigger_name}')]"
+            ).is_displayed()
+            for trigger_name in trigger_options)
+
+    def select_trigger(self, trigger_name: str) -> MulticonfigurationConfigurationPage:
+        element = self.driver.find_element(By.XPATH, f"//label[contains(., '{trigger_name}')]")
+        self.driver.execute_script(
+            "arguments[0].scrollIntoView({block: 'center'});", element)
+        element.click()
+        return self
+
+    def is_trigger_field_displayed(self, trigger_name: str) -> bool:
+        locator = self.TRIGGER_OPTIONS[trigger_name]
+        return self.driver.find_element(*locator).is_displayed()

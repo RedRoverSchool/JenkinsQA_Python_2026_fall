@@ -171,11 +171,56 @@ def test_verify_orphaned_item_strategy_can_be_accessed_through_job_dropdown(brow
 def test_verify_orphaned_item_strategy_can_be_accessed_through_project_page(browser):
     configuration_page = (
         HomePage(browser)
-        .goto_home_page()
+        .header.goto_home_page()
         .click_job(DISPLAY_NAME)
         .click_configure(FolderConfigurationPage)
         .go_to_orphaned_item_strategy()
     )
 
     assert configuration_page.is_orphaned_item_strategy_displayed()
+
+@pytest.mark.dependency(
+    name="organization_folder_abort_builds_selected",
+    depends=["organization_folder_scan_trigger_settings_saved"]
+)
+def test_verify_abort_builds_option_can_be_selected(browser):
+    configuration_page = (
+        HomePage(browser)
+        .header.goto_home_page()
+        .click_job(DISPLAY_NAME)
+        .click_configure(FolderConfigurationPage)
+        .go_to_orphaned_item_strategy()
+        .select_abort_builds()
+    )
+
+    assert configuration_page.is_abort_builds_selected()
+
+@pytest.mark.dependency(
+    name="organization_folder_discard_old_items_functionality",
+    depends=["organization_folder_scan_trigger_settings_saved"]
+)
+def test_verify_discard_old_items_option_functionality(browser):
+    configuration_page = (
+        HomePage(browser)
+        .header.goto_home_page()
+        .click_job(DISPLAY_NAME)
+        .click_configure(FolderConfigurationPage)
+        .go_to_orphaned_item_strategy()
+    )
+
+    discard_old_items_selected = configuration_page.is_discard_old_items_selected()
+
+    configuration_page.toggle_discard_old_items()
+    days_to_keep_hidden = not configuration_page.is_days_to_keep_field_displayed()
+    num_to_keep_hidden = not configuration_page.is_num_to_keep_field_displayed()
+
+    configuration_page.toggle_discard_old_items()
+    days_to_keep_displayed = configuration_page.is_days_to_keep_field_displayed()
+    num_to_keep_displayed = configuration_page.is_num_to_keep_field_displayed()
+
+    assert discard_old_items_selected
+    assert days_to_keep_hidden
+    assert num_to_keep_hidden
+    assert days_to_keep_displayed
+    assert num_to_keep_displayed
 
