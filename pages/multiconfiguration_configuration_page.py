@@ -93,7 +93,28 @@ class MulticonfigurationConfigurationPage(BasePage):
             "[.//div[contains(@class,'jenkins-section__title') and contains(.,'Advanced Project Options')]]"
             "//div[contains(@class,'tbody dropdownList-container')]")
         return advanced_options.is_displayed()
-      
+
     def is_help_description_displayed(self, locator) -> bool:
         return self.driver.find_element(*locator).is_displayed()
 
+    def click_advanced_button_(self) -> MulticonfigurationConfigurationPage:
+        advanced_button = self.driver.find_element(By.XPATH,
+                                                   "//section[contains(@class,'jenkins-section')]"
+                                                   "[.//div[contains(@class,'jenkins-section__title') and contains(.,'Advanced Project Options')]]"
+                                                   "//button[contains(@class,'advancedButton')]").click()
+        return self
+
+    def get_each_advanced_option(self) -> list:
+        options = self.wait5.until(
+            EC.visibility_of_all_elements_located(
+                (By.XPATH,
+                 "//section[contains(@class,'jenkins-section')]"
+                 "[.//div[contains(@class,'jenkins-section__title') and contains(.,'Advanced Project Options')]]"
+                 "//span[contains(@class,'jenkins-checkbox')]/label"
+                 " | "
+                 "//section[contains(@class,'jenkins-section')]"
+                 "[.//div[contains(@class,'jenkins-section__title') and contains(.,'Advanced Project Options')]]"
+                 "//div[contains(@class,'jenkins-form-label')][text()[normalize-space()='Display Name']]")
+            )
+        )
+        return [option.text.splitlines()[0] for option in options]
