@@ -1,18 +1,16 @@
-import time
-
-from pages.footer_page import Footer
+from pages.home_page import HomePage
 
 
 def test_jenkins_version(browser):
-    footer = Footer(browser)
+    page = HomePage(browser)
 
-    assert footer.is_footer_displayed()
-    assert footer.get_jenkins_version() == "Jenkins 2.580.1"
+    assert page.footer.is_footer_displayed()
+    assert page.footer.get_jenkins_version() == "Jenkins 2.580.1"
 
 
 def test_version_dropdown_items(browser):
     items = (
-        Footer(browser)
+        HomePage(browser).footer
         .click_jenkins_version()
         .get_version_dropdown_items()
     )
@@ -22,7 +20,7 @@ def test_version_dropdown_items(browser):
 
 def test_about_jenkins(browser):
     about_page = (
-        Footer(browser)
+        HomePage(browser).footer
         .click_about_jenkins()
     )
 
@@ -32,7 +30,7 @@ def test_about_jenkins(browser):
 
 def test_get_involved_link(browser):
     external_page = (
-        Footer(browser)
+        HomePage(browser).footer
         .click_get_involved()
     )
 
@@ -42,7 +40,7 @@ def test_get_involved_link(browser):
 
 def test_website_link(browser):
     external_page = (
-        Footer(browser)
+        HomePage(browser).footer
         .click_website()
     )
 
@@ -52,7 +50,7 @@ def test_website_link(browser):
 
 def test_footer_rest_api_link(browser):
     rest_api_page = (
-        Footer(browser)
+        HomePage(browser).footer
         .click_rest_api()
     )
 

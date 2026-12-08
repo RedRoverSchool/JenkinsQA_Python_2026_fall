@@ -1,13 +1,13 @@
 from selenium.webdriver.common.by import By
 from selenium.webdriver.support import expected_conditions as EC
-
+from pages.components.base_component import BaseComponent
 from pages.base_page import BasePage
 from pages.rest_api_page import RestApiPage
 from pages.about_page import AboutPage
 from pages.jenkins_site_page import JenkinsSitePage
 
 
-class Footer(BasePage):
+class FooterComponent(BaseComponent):
     FOOTER = (By.TAG_NAME, "footer")
     REST_API_LINK = (By.XPATH, "//footer//a[@href='api/']")
     JENKINS_VERSION_LINK = (By.XPATH, "//button[contains(@class,'jenkins_ver')]")

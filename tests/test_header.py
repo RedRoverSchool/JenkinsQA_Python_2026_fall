@@ -65,3 +65,11 @@ def test_click_logo_redirects_to_dashboard_from_job_page(browser, created_pipeli
     assert dashboard_page.is_jobs_overview_displayed()
     assert dashboard_page.is_build_queue_displayed()
     assert dashboard_page.is_build_executor_displayed()
+
+def test_theme_and_appearance_items_in_user_menu(browser):
+    page = HomePage(browser)
+
+    menu_items = page.header.open_user_menu().get_user_menu_items()
+
+    assert "Theme" in menu_items
+    assert "Appearance" in menu_items
