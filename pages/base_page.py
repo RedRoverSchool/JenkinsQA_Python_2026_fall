@@ -13,6 +13,7 @@ from common.project_utils import get_url
 if TYPE_CHECKING:
     from pages.home_page import HomePage
     from pages.components.header import HeaderComponent
+    from pages.components.footer import FooterComponent
 
 
 class BasePage(BaseModel):
@@ -27,6 +28,11 @@ class BasePage(BaseModel):
     def header(self) -> HeaderComponent:
         from pages.components.header import HeaderComponent
         return HeaderComponent(self.driver)
+
+    @cached_property
+    def footer(self) -> FooterComponent:
+        from pages.components.footer import FooterComponent
+        return FooterComponent(self.driver)
 
     def refresh_page(self):
         self.driver.refresh()
