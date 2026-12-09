@@ -103,3 +103,47 @@ class BasePage(BaseModel):
         self.wait5.until(EC.url_contains("login"))
         from pages.login_page import LoginPage
         return LoginPage(self.driver)
+
+    def wait_for_element_visible(self, locator):
+        return self.wait10.until(EC.visibility_of_element_located(locator))
+
+    def click_clear_and_send_keys_in_field_area(self, locator, text):
+        element = self.wait_for_element_visible(locator)
+        element.click()
+        element.clear()
+        element.send_keys(text)
+        return self
+
+    def click_btn(self, locator):
+        btn = self.wait10.until(EC.element_to_be_clickable(locator))
+        btn.click()
+        return self
+
+    def wait_for_text_in_element(self, locator: tuple, text: str):
+        self.wait10.until(EC.text_to_be_present_in_element(locator, text))
+        return self
+
+    def get_element_text(self, locator: tuple):
+        element = self.wait_for_element_visible(locator)
+        return element.text.strip()
+
+    def clear_field(self, locator):
+        textarea = self.wait10.until(EC.element_to_be_clickable(locator))
+        textarea.click()
+        textarea.send_keys(Keys.CONTROL, "a")
+        textarea.send_keys(Keys.BACKSPACE)
+        self.wait10.until(lambda driver: textarea.get_attribute("value") == "")
+        return self
+
+    def enter_text(self, locator: tuple, text: str) -> "BasePage":
+        element = self.wait10.until(EC.visibility_of_element_located(locator))
+        element.click()
+        element.clear()
+        element.send_keys(text)
+        return self
+
+    def hover_and_click_btn(self, locator):
+        btn = self.wait10.until(EC.element_to_be_clickable(locator))
+        ActionChains(self.driver).move_to_element(btn).click().perform()
+        return self
+
