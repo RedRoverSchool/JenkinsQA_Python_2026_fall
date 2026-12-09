@@ -224,3 +224,90 @@ def test_verify_discard_old_items_option_functionality(browser):
     assert days_to_keep_displayed
     assert num_to_keep_displayed
 
+@pytest.mark.dependency(
+    name="organization_folder_orphaned_item_strategy_settings_saved",
+    depends=["organization_folder_scan_trigger_settings_saved"]
+)
+def test_verify_orphaned_item_strategy_settings_can_be_saved(browser):
+    configuration_page = (
+        HomePage(browser)
+        .header.goto_home_page()
+        .click_job(DISPLAY_NAME)
+        .click_configure(FolderConfigurationPage)
+        .go_to_orphaned_item_strategy()
+    )
+
+    if not configuration_page.is_discard_old_items_selected():
+        configuration_page.toggle_discard_old_items()
+
+    configuration_page.set_days_to_keep("7")
+    configuration_page.set_num_to_keep("10")
+    configuration_page.click_save_organization_folder()
+
+    configuration_page = (
+        HomePage(browser)
+        .header.goto_home_page()
+        .click_job(DISPLAY_NAME)
+        .click_configure(FolderConfigurationPage)
+        .go_to_orphaned_item_strategy()
+    )
+
+    discard_old_items_selected = (
+        configuration_page.is_discard_old_items_selected()
+    )
+    days_to_keep = configuration_page.get_days_to_keep()
+    num_to_keep = configuration_page.get_num_to_keep()
+
+    assert discard_old_items_selected
+    assert days_to_keep == "7"
+    assert num_to_keep == "10"
+
+@pytest.mark.dependency(
+    name="organization_folder_orphaned_item_strategy_settings_applied",
+    depends=["organization_folder_scan_trigger_settings_saved"]
+)
+def test_verify_orphaned_item_strategy_settings_can_be_applied(browser):
+    configuration_page = (
+        HomePage(browser)
+        .header.goto_home_page()
+        .click_job(DISPLAY_NAME)
+        .click_configure(FolderConfigurationPage)
+        .go_to_orphaned_item_strategy()
+    )
+
+    if not configuration_page.is_discard_old_items_selected():
+        configuration_page.toggle_discard_old_items()
+
+    configuration_page.set_days_to_keep("14")
+    configuration_page.set_num_to_keep("20")
+    configuration_page.click_apply()
+
+    configuration_page_remains_open = (
+        configuration_page.is_orphaned_item_strategy_displayed()
+    )
+
+    HomePage(browser).header.goto_home_page()
+
+    configuration_page = (
+        HomePage(browser)
+        .header.goto_home_page()
+        .click_job(DISPLAY_NAME)
+        .click_configure(FolderConfigurationPage)
+        .go_to_orphaned_item_strategy()
+    )
+
+    discard_old_items_selected = (
+        configuration_page.is_discard_old_items_selected()
+    )
+    days_to_keep_displayed = configuration_page.is_days_to_keep_field_displayed()
+    num_to_keep_displayed = configuration_page.is_num_to_keep_field_displayed()
+    days_to_keep = configuration_page.get_days_to_keep()
+    num_to_keep = configuration_page.get_num_to_keep()
+
+    assert configuration_page_remains_open
+    assert discard_old_items_selected
+    assert days_to_keep_displayed
+    assert num_to_keep_displayed
+    assert days_to_keep == "14"
+    assert num_to_keep == "20"
+
