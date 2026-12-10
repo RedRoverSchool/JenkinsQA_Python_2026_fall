@@ -11,7 +11,6 @@ from common.base_model import BaseModel
 from common.project_utils import get_url
 
 if TYPE_CHECKING:
-    from pages.home_page import HomePage
     from pages.components.header import HeaderComponent
     from pages.components.footer import FooterComponent
 
