@@ -1,19 +1,21 @@
-from selenium.webdriver.common.by import By
+from __future__ import annotations
 
-from pages import multiconfiguration_configuration_page
-from pages.base_page import BasePage
+from selenium.webdriver.common.by import By
 from selenium.webdriver.support import expected_conditions as EC
-from pages.multiconfiguration_configuration_page import MulticonfigurationConfigurationPage
+
+from pages import multiconfiguration_configuration_page as configuration_page
+from pages.base_page import BasePage
+
 
 class MulticonfigurationProjectPage(BasePage):
 
-    def get_description(self) -> MulticonfigurationConfigurationPage:
+    def get_description(self) -> str:
         return self.driver.find_element(By.ID, "description-content").text
 
-    def get_configure(self) -> MulticonfigurationConfigurationPage:
+    def get_configure(self) -> configuration_page.MulticonfigurationConfigurationPage:
         self.driver.find_element(By.XPATH, "//a[contains(@href,'/configure')]").click()
 
-        return MulticonfigurationConfigurationPage(self.driver)
+        return configuration_page.MulticonfigurationConfigurationPage(self.driver)
 
     def get_warning_message_text(self) -> str:
         return self.driver.find_element(By.ID, "enable-project").text

@@ -1,15 +1,10 @@
-from __future__ import annotations
-from typing import TYPE_CHECKING
-
+from selenium.common.exceptions import StaleElementReferenceException
 from selenium.webdriver import ActionChains
 from selenium.webdriver.common.by import By
-from selenium.webdriver.remote.webelement import WebElement
 from selenium.webdriver.support import expected_conditions as EC
-from selenium.common.exceptions import StaleElementReferenceException
-from pages.components.base_component import BaseComponent
 
-if TYPE_CHECKING:
-    from pages.home_page import HomePage
+from pages.components.base_component import BaseComponent
+from pages.home_page import HomePage
 
 
 class HeaderComponent(BaseComponent):
@@ -42,7 +37,6 @@ class HeaderComponent(BaseComponent):
         ).text.strip()
 
     def goto_home_page(self) -> HomePage:
-        from pages.home_page import HomePage
         self.driver.find_element(*self.JENKINS_LOGO).click()
         return HomePage(self.driver)
 

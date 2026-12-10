@@ -1,12 +1,10 @@
 from __future__ import annotations
-from typing import TYPE_CHECKING
+
 from selenium.webdriver.common.by import By
-from pages.base_page import BasePage
 from selenium.webdriver.support import expected_conditions as EC
 
-
-if TYPE_CHECKING:
-    from pages.multiconfiguration_project_page import MulticonfigurationProjectPage
+from pages import multiconfiguration_project_page as project_page
+from pages.base_page import BasePage
 
 
 class MulticonfigurationConfigurationPage(BasePage):
@@ -34,10 +32,9 @@ class MulticonfigurationConfigurationPage(BasePage):
         self.driver.find_element(By.NAME, "description").send_keys(description)
         return MulticonfigurationConfigurationPage(self.driver)
 
-    def click_save(self) -> MulticonfigurationProjectPage:
-        from pages.multiconfiguration_project_page import MulticonfigurationProjectPage
+    def click_save(self) -> project_page.MulticonfigurationProjectPage:
         self.driver.find_element(By.NAME, "Submit").click()
-        return MulticonfigurationProjectPage(self.driver)
+        return project_page.MulticonfigurationProjectPage(self.driver)
 
     def click_preview(self) -> MulticonfigurationConfigurationPage:
         self.driver.find_element(By.XPATH, "//a[text()='Preview']").click()
