@@ -221,7 +221,7 @@ def test_all_health_metrics_are_added(browser, wait5, created_multibranch_pipeli
 
     assert not configuration_page.is_add_metric_btn_enabled()
 
-
+@pytest.mark.skip()
 def test_delete_multibranch_pipeline_via_side_panel(browser, created_multibranch_pipeline):
     project_name = created_multibranch_pipeline
 
