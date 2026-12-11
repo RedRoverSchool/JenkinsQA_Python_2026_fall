@@ -154,6 +154,37 @@ class MulticonfigurationConfigurationPage(BasePage):
         }
         return self.driver.find_element(*trigger_field_options[trigger_name]).is_displayed()
 
+    def click_option_checkbox(self, option_name: str) -> MulticonfigurationConfigurationPage:
+        option = self.driver.find_element(By.XPATH,
+                 f"//section[contains(@class,'jenkins-section')]"
+                 f"[.//div[contains(@class,'jenkins-section__title') and contains(.,'Advanced Project Options')]]"
+                 f"//span[contains(@class,'jenkins-checkbox')]/label[contains(.,'{option_name}')]")
+        self.driver.execute_script(
+            "arguments[0].scrollIntoView({block: 'center'});", option)
+        option.click()
+        return self
+
+    def is_conditional_field_displayed(self, input_name: str) -> bool:
+        conditional_field = self.driver.find_element(By.XPATH, f"//input[@name='{input_name}']")
+        return conditional_field.is_displayed()
+
+    def is_conditional_field_available_for_input(self, input_name: str) -> bool:
+        value = '5'
+        conditional_field = self.wait5.until(
+            EC.visibility_of_element_located(
+                (By.XPATH, f"//input[@name='{input_name}']")))
+        conditional_field.click()
+        conditional_field.clear()
+        conditional_field.send_keys(value)
+        return conditional_field.get_attribute('value') == value
+        trigger_field_options = {
+            "Trigger builds remotely (e.g., from scripts)": (By.NAME, "authToken"),
+            "Build after other projects are built": (By.NAME, "_.upstreamProjects"),
+            "Build periodically": (By.NAME, "_.spec"),
+            "Poll SCM": (By.NAME, "_.scmpoll_spec"),
+        }
+        return self.driver.find_element(*trigger_field_options[trigger_name]).is_displayed()
+
     def enter_authentication_token(self) -> MulticonfigurationConfigurationPage:
         self.driver.find_element(By.NAME, "authToken").send_keys("test_token")
         return self
