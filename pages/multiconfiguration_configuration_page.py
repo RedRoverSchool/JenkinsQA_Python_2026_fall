@@ -146,8 +146,13 @@ class MulticonfigurationConfigurationPage(BasePage):
         return self
 
     def is_trigger_field_displayed(self, trigger_name: str) -> bool:
-        locator = self.TRIGGER_OPTIONS[trigger_name]
-        return self.driver.find_element(*locator).is_displayed()
+        trigger_field_options = {
+            "Trigger builds remotely (e.g., from scripts)": (By.NAME, "authToken"),
+            "Build after other projects are built": (By.NAME, "_.upstreamProjects"),
+            "Build periodically": (By.NAME, "_.spec"),
+            "Poll SCM": (By.NAME, "_.scmpoll_spec"),
+        }
+        return self.driver.find_element(*trigger_field_options[trigger_name]).is_displayed()
 
     def click_option_checkbox(self, option_name: str) -> MulticonfigurationConfigurationPage:
         option = self.driver.find_element(By.XPATH,
