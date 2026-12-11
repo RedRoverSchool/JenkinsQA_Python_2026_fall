@@ -15,7 +15,7 @@ def test_create_folder_from_dashboard(browser):
         .click_new_item()
         .set_item_name(folder_name)
         .select_folder_and_click_ok()
-        .goto_home_page()
+        .header.goto_home_page()
         .get_first_project_name()
     )
 

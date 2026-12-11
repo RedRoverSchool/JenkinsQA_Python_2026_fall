@@ -109,3 +109,83 @@ class FolderConfigurationPage(BasePage):
     def get_scan_interval(self) -> str:
         return self.driver.find_element(*self.SCAN_INTERVAL).get_attribute("value")
 
+    def go_to_orphaned_item_strategy(self) -> Self:
+        section_locator = (
+            By.XPATH,
+            "//button[contains(@class, 'task-link')][.//span[normalize-space()='Orphaned Item Strategy']]"
+        )
+        self.click_btn(section_locator)
+
+        return self
+
+    def is_orphaned_item_strategy_displayed(self) -> bool:
+        section_locator = (
+            By.XPATH,
+            "//div[contains(@class, 'jenkins-section__title') "
+            "and normalize-space()='Orphaned Item Strategy']"
+        )
+
+        return self.wait5.until(
+            EC.visibility_of_element_located(section_locator)
+        ).is_displayed()
+
+    def select_abort_builds(self) -> Self:
+        abort_builds_checkbox = (By.NAME, "_.abortBuilds")
+        checkbox = self.driver.find_element(*abort_builds_checkbox)
+
+        if not checkbox.is_selected():
+            self.driver.execute_script("arguments[0].click();", checkbox)
+
+        return self
+
+    def is_abort_builds_selected(self) -> bool:
+        abort_builds_checkbox = (By.NAME, "_.abortBuilds")
+
+        return self.driver.find_element(*abort_builds_checkbox).is_selected()
+
+    def is_discard_old_items_selected(self) -> bool:
+        discard_old_items_checkbox = (By.NAME, "_.pruneDeadBranches")
+        return self.driver.find_element(*discard_old_items_checkbox).is_selected()
+
+    def toggle_discard_old_items(self) -> Self:
+        discard_old_items_checkbox = (By.NAME, "_.pruneDeadBranches")
+        checkbox = self.driver.find_element(*discard_old_items_checkbox)
+
+        self.driver.execute_script("arguments[0].click();", checkbox)
+
+        return self
+
+    def is_days_to_keep_field_displayed(self) -> bool:
+        days_to_keep_field = (By.NAME, "_.daysToKeepStr")
+        return self.driver.find_element(*days_to_keep_field).is_displayed()
+
+    def is_num_to_keep_field_displayed(self) -> bool:
+        num_to_keep_field = (By.NAME, "_.numToKeepStr")
+        return self.driver.find_element(*num_to_keep_field).is_displayed()
+
+    def set_days_to_keep(self, value: str) -> Self:
+        days_to_keep_field = (By.NAME, "_.daysToKeepStr")
+        field = self.driver.find_element(*days_to_keep_field)
+        field.clear()
+        field.send_keys(value)
+
+        return self
+
+    def set_num_to_keep(self, value: str) -> Self:
+        num_to_keep_field = (By.NAME, "_.numToKeepStr")
+        field = self.driver.find_element(*num_to_keep_field)
+        field.clear()
+        field.send_keys(value)
+
+        return self
+
+    def get_days_to_keep(self) -> str:
+        days_to_keep_field = (By.NAME, "_.daysToKeepStr")
+
+        return self.driver.find_element(*days_to_keep_field).get_attribute("value")
+
+    def get_num_to_keep(self) -> str:
+        num_to_keep_field = (By.NAME, "_.numToKeepStr")
+
+        return self.driver.find_element(*num_to_keep_field).get_attribute("value")
+

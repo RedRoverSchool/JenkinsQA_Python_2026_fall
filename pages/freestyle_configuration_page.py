@@ -1,14 +1,12 @@
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, Self
+from typing import Self
 
 from selenium.webdriver.common.by import By
 from selenium.webdriver.support import expected_conditions as EC
 
+from pages import freestyle_project_page as project_page
 from pages.base_page import BasePage
-
-if TYPE_CHECKING:
-    from pages.freestyle_project_page import FreestyleProjectPage
 
 
 class FreestyleConfigurationPage(BasePage):
@@ -209,15 +207,13 @@ class FreestyleConfigurationPage(BasePage):
             EC.visibility_of_element_located(self.GIT_ERROR_MESSAGE)
         ).is_displayed()
 
-    def click_save(self) -> FreestyleProjectPage:
-        from pages.freestyle_project_page import FreestyleProjectPage
-
+    def click_save(self) -> project_page.FreestyleProjectPage:
         self.driver.find_element(By.NAME, "Submit").click()
         self.wait10.until(
             EC.presence_of_element_located((By.ID, "description-link"))
         )
 
-        return FreestyleProjectPage(self.driver)
+        return project_page.FreestyleProjectPage(self.driver)
 
     def is_enable_disable_selected(self) -> bool:
         return self.wait10.until(

@@ -1,13 +1,14 @@
 from __future__ import annotations
+
 from enum import Enum
+from typing import Self
+
 from selenium.webdriver import Keys
-from typing import TYPE_CHECKING, Self
 from selenium.webdriver.common.by import By
-from pages.base_page import BasePage
 from selenium.webdriver.support import expected_conditions as EC
 
-if TYPE_CHECKING:
-    from pages.pipeline_page import PipelinePage
+from pages import pipeline_page
+from pages.base_page import BasePage
 
 
 class PipelineConfigurationPage(BasePage):
@@ -29,15 +30,13 @@ class PipelineConfigurationPage(BasePage):
     REMOTE_TRIGGER_HELP = (By.CSS_SELECTOR, "a[helpURL='/help/project-config/triggerRemotely.html']")
 
 
-    def click_save(self) -> PipelinePage:
-        from pages.pipeline_page import PipelinePage
-
+    def click_save(self) -> pipeline_page.PipelinePage:
         self.driver.find_element(By.NAME, "Submit").click()
 
         # wait new page
         self.wait2.until(EC.element_to_be_clickable((By.CSS_SELECTOR, "a[href$=configure]")))
 
-        return PipelinePage(self.driver)
+        return pipeline_page.PipelinePage(self.driver)
 
     class ClickOnLeftSideSection(Enum):
         GENERAL = "General"

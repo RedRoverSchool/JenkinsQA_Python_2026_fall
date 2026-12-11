@@ -29,7 +29,7 @@ def test_cancel_sign_out_by_closing_menu(browser):
     )
 
     assert not home_page.is_user_action_menu_displayed()
-    assert home_page.is_logo_displayed()
+    assert home_page.header.is_logo_displayed()
 
 
 def test_check_access_to_protected_page_after_canceling_logout(browser):
@@ -40,4 +40,4 @@ def test_check_access_to_protected_page_after_canceling_logout(browser):
         .goto_homepage_by_url()
     )
 
-    assert home_page.is_logo_displayed()
+    assert home_page.header.is_logo_displayed()

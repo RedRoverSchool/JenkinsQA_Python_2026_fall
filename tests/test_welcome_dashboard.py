@@ -24,7 +24,7 @@ def test_new_job_via_create_job_link(browser):
         .click_create_job()
         .set_item_name(JOB_NAME)
         .select_pipeline_and_click_ok()
-        .goto_home_page()
+        .header.goto_home_page()
         .get_first_project_name()
     )
 

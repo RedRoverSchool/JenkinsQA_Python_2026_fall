@@ -22,6 +22,10 @@ class NewItemPage(BasePage):
     ERROR = (By.CSS_SELECTOR, "[class = 'error']")
     ORGANIZATION_FOLDER = (By.XPATH, "//label[.//input[@value='jenkins.branch.OrganizationFolder']]" )
 
+    def __init__(self, driver):
+        super().__init__(driver)
+        self.wait10.until(EC.visibility_of_element_located(self.NEW_ITEM_NAME_INPUT))
+
     def set_item_name(self, name: str) -> Self:
         self.wait10.until(EC.visibility_of_element_located((By.ID, "name"))).send_keys(name)
 
@@ -67,6 +71,8 @@ class NewItemPage(BasePage):
         self.driver.find_element(By.CLASS_NAME, "hudson_matrix_MatrixProject").click()
         self.wait5.until(EC.element_to_be_clickable((By.ID, "ok-button")))
         self.driver.find_element(By.ID, "ok-button").click()
+
+        self.wait5.until(EC.presence_of_element_located((By.ID, "side-panel")))
 
         return MulticonfigurationConfigurationPage(self.driver)
 

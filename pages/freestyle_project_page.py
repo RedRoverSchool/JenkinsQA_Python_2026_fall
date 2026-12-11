@@ -4,17 +4,17 @@ from selenium.webdriver.common.by import By
 from selenium.webdriver.remote.webelement import WebElement
 from selenium.webdriver.support import expected_conditions as EC
 
+from pages import freestyle_configuration_page as configuration_page
 from pages.base_page import BasePage
-from pages.freestyle_configuration_page import FreestyleConfigurationPage
 
 
 class FreestyleProjectPage(BasePage):
     DESCRIPTION = (By.ID, "description")
 
-    def click_configuration(self) -> FreestyleConfigurationPage:
+    def click_configuration(self) -> configuration_page.FreestyleConfigurationPage:
         self.driver.find_element(By.XPATH, "//a[contains(., 'Configure')]").click()
 
-        return FreestyleConfigurationPage(self.driver)
+        return configuration_page.FreestyleConfigurationPage(self.driver)
 
     def get_description(self) -> str:
         return self.wait10.until(

@@ -1,14 +1,10 @@
-from __future__ import annotations
-from typing import TYPE_CHECKING
-
 from selenium.webdriver.common.by import By
 from selenium.webdriver.support import expected_conditions as EC
 
+from pages.base_configuration_page import BaseConfigurationPage
 from pages.base_page import BasePage
+from pages.rename_page import RenamePage
 
-if TYPE_CHECKING:
-    from pages.rename_page import RenamePage
-    from pages.base_configuration_page import BaseConfigurationPage
 
 class BaseProjectPage(BasePage):
     HEADLINE_NAME = (By.XPATH, "//h1[contains(@class,'job-index-headline')]")
@@ -23,12 +19,10 @@ class BaseProjectPage(BasePage):
         self.driver.find_element(*self.CONFIGURE_LINK).click()
         if config_page_class:
             return config_page_class(self.driver)
-        from pages.base_configuration_page import BaseConfigurationPage
         return BaseConfigurationPage(self.driver)
 
     def click_rename(self) -> RenamePage:
         self.driver.find_element(*self.RENAME_LINK).click()
-        from pages.rename_page import RenamePage
         return RenamePage(self.driver)
 
     def click_delete(self):

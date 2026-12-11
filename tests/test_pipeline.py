@@ -12,7 +12,7 @@ def test_create(browser):
         .click_new_item()
         .set_item_name(NAME_PIPELINE)
         .select_pipeline_and_click_ok()
-        .goto_home_page()
+        .header.goto_home_page()
         .get_first_project_name()
     )
 
