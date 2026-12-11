@@ -4,7 +4,7 @@ from selenium.webdriver.common.by import By
 from pages.home_page import HomePage
 
 
-def test_update_name_and_description_to_folder(browser, wait10):
+def test_update_name_and_description_to_folder(browser):
 
     folder_name = f"Automation_folder_{random.randint(0, 999999)}"
     folder_description = 'Initial description'
