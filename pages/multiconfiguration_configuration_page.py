@@ -9,25 +9,6 @@ from pages.base_page import BasePage
 
 class MulticonfigurationConfigurationPage(BasePage):
 
-    DAYS_TO_KEEP_FIELD = (By.NAME, "_.daysToKeepStr")
-    GITHUB_PROJECT_URL_FIELD = (By.NAME, "_.projectUrlStr")
-    ADD_PARAMETER_BUTTON = (By.CSS_SELECTOR, '[suffix="parameterDefinitions"]')
-    THROTTLE_BUILDS_FIELD = (By.XPATH, "//input[@name='_.count']")
-    DISCARD_OLD_BUILDS_HELP_TEXT = (By.XPATH, "//div[@class='help-area tr' and contains(.,'This determines when')]")
-    THIS_PROJECT_IS_PARAMETERISED_HELP_TEXT = (By.XPATH, "//div[@class='help-area tr' and contains(.,'Parameters allow')]")
-    THROTTLE_BUILDS_HELP_TEXT = (By.XPATH, "//div[@class='help-area tr' and contains(.,'Enforces a minimum time')]")
-    EXECUTE_BUILDS_HELP_TEXT = (By.XPATH, "//div[@class='help-area tr' and contains(.,'When this option is checked')]")
-    BUILD_REMOTELY_FIELD = (By.NAME, "authToken")
-    BUILD_AFTER_PROJECTS_FIELD = (By.NAME, "_.upstreamProjects")
-    BUILD_PERIODICALLY_FIELD = (By.NAME, "_.spec")
-    POLL_SCM_FIELD = (By.NAME, "_.scmpoll_spec")
-    TRIGGER_OPTIONS = {
-        "Trigger builds remotely (e.g., from scripts)": BUILD_REMOTELY_FIELD,
-        "Build after other projects are built": BUILD_AFTER_PROJECTS_FIELD,
-        "Build periodically": BUILD_PERIODICALLY_FIELD,
-        "Poll SCM": POLL_SCM_FIELD,
-    }
-
     def enter_description(self, description) -> MulticonfigurationConfigurationPage:
         self.driver.find_element(By.NAME, "description").send_keys(description)
         return MulticonfigurationConfigurationPage(self.driver)
@@ -64,8 +45,14 @@ class MulticonfigurationConfigurationPage(BasePage):
         self.driver.find_element(By.XPATH, f"//label[contains(translate(., 'z', 's'), '{normalized_option}')]").click()
         return self
 
-    def is_element_displayed(self, locator) -> bool:
-        return self.driver.find_element(*locator).is_displayed()
+    def is_option_displayed(self, option_name: str) -> bool:
+        configuration_options = {
+            "Discard old builds": (By.NAME, "_.daysToKeepStr"),
+            "GitHub project": (By.NAME, "_.projectUrlStr"),
+            "This project is parameterised": (By.CSS_SELECTOR, '[suffix="parameterDefinitions"]'),
+            "Throttle builds": (By.XPATH, "//input[@name='_.count']")
+        }
+        return self.driver.find_element(*configuration_options[option_name]).is_displayed()
 
     def click_help_icon_option(self, option_name: str) -> MulticonfigurationConfigurationPage:
         normalized_option = option_name.replace("z", "s")
@@ -100,8 +87,17 @@ class MulticonfigurationConfigurationPage(BasePage):
             "//div[contains(@class,'tbody dropdownList-container')]")
         return advanced_options.is_displayed()
 
-    def is_help_description_displayed(self, locator) -> bool:
-        return self.driver.find_element(*locator).is_displayed()
+    def is_help_description_displayed(self, option_name) -> bool:
+        help_text_options = {
+            "Discard old builds": "This determines when",
+            "This project is parameterised": "Parameters allow",
+            "Throttle builds": "Enforces a minimum time",
+            "Execute concurrent builds if necessary": "When this option is checked"
+        }
+        return self.driver.find_element(
+            By.XPATH,
+            f"//div[@class='help-area tr' and contains(.,'{help_text_options[option_name]}')]",
+        ).is_displayed()
 
     def click_advanced_button_(self) -> MulticonfigurationConfigurationPage:
         advanced_button = self.driver.find_element(By.XPATH,
@@ -138,18 +134,34 @@ class MulticonfigurationConfigurationPage(BasePage):
             "Poll SCM",]
         return all(
             self.driver.find_element(
-                By.XPATH,
-                f"//label[contains(., '{trigger_name}')]"
-            ).is_displayed()
+                By.XPATH, f"//label[contains(., '{trigger_name}')]").is_displayed()
             for trigger_name in trigger_options)
 
-    def select_trigger(self, trigger_name: str) -> MulticonfigurationConfigurationPage:
-        element = self.driver.find_element(By.XPATH, f"//label[contains(., '{trigger_name}')]")
+    def check_trigger(self, trigger_name: str) -> MulticonfigurationConfigurationPage:
+        checkbox = self.driver.find_element(
+            By.XPATH, f"//div[contains(@class, 'jenkins-checkbox-help-wrapper') and .//a[contains(@aria-label, '{trigger_name}')]]//label")
         self.driver.execute_script(
-            "arguments[0].scrollIntoView({block: 'center'});", element)
-        element.click()
+            "arguments[0].scrollIntoView({block: 'center'});", checkbox)
+        checkbox.click()
         return self
 
     def is_trigger_field_displayed(self, trigger_name: str) -> bool:
-        locator = self.TRIGGER_OPTIONS[trigger_name]
-        return self.driver.find_element(*locator).is_displayed()
+        trigger_field_options = {
+            "Trigger builds remotely (e.g., from scripts)": (By.NAME, "authToken"),
+            "Build after other projects are built": (By.NAME, "_.upstreamProjects"),
+            "Build periodically": (By.NAME, "_.spec"),
+            "Poll SCM": (By.NAME, "_.scmpoll_spec"),
+        }
+        return self.driver.find_element(*trigger_field_options[trigger_name]).is_displayed()
+
+    def enter_authentication_token(self) -> MulticonfigurationConfigurationPage:
+        self.driver.find_element(By.NAME, "authToken").send_keys("test_token")
+        return self
+
+    def is_trigger_checked(self, trigger_name: str) -> bool:
+        return self.driver.find_element(By.XPATH,
+        f"//div[contains(@class, 'jenkins-checkbox-help-wrapper') "
+        f"and .//a[contains(@aria-label, '{trigger_name}')]]//input[@type='checkbox']").is_selected()
+
+
+
