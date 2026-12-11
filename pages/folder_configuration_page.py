@@ -163,3 +163,29 @@ class FolderConfigurationPage(BasePage):
         num_to_keep_field = (By.NAME, "_.numToKeepStr")
         return self.driver.find_element(*num_to_keep_field).is_displayed()
 
+    def set_days_to_keep(self, value: str) -> Self:
+        days_to_keep_field = (By.NAME, "_.daysToKeepStr")
+        field = self.driver.find_element(*days_to_keep_field)
+        field.clear()
+        field.send_keys(value)
+
+        return self
+
+    def set_num_to_keep(self, value: str) -> Self:
+        num_to_keep_field = (By.NAME, "_.numToKeepStr")
+        field = self.driver.find_element(*num_to_keep_field)
+        field.clear()
+        field.send_keys(value)
+
+        return self
+
+    def get_days_to_keep(self) -> str:
+        days_to_keep_field = (By.NAME, "_.daysToKeepStr")
+
+        return self.driver.find_element(*days_to_keep_field).get_attribute("value")
+
+    def get_num_to_keep(self) -> str:
+        num_to_keep_field = (By.NAME, "_.numToKeepStr")
+
+        return self.driver.find_element(*num_to_keep_field).get_attribute("value")
+

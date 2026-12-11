@@ -3,24 +3,9 @@ from selenium.webdriver import Keys
 from selenium.webdriver.common.by import By
 from pages import multiconfiguration_configuration_page
 from pages.home_page import HomePage
-from pages.multiconfiguration_configuration_page import (
-    MulticonfigurationConfigurationPage as MCP
-)
 
 PROJECT_NAME = "My multi-configuration project"
 PROJECT_DESCRIPTION = "This is a test description for my multi-configuration project"
-CONFIGURATION_OPTIONS = [
-    ("Discard old builds", MCP.DAYS_TO_KEEP_FIELD),
-    ("GitHub project", MCP.GITHUB_PROJECT_URL_FIELD),
-    ("This project is parameterised", MCP.ADD_PARAMETER_BUTTON),
-    ("Throttle builds", MCP.THROTTLE_BUILDS_FIELD),
-]
-HELP_TEXT_OPTIONS = [
-    ("Discard old builds", MCP.DISCARD_OLD_BUILDS_HELP_TEXT),
-    ("This project is parameterised", MCP.THIS_PROJECT_IS_PARAMETERISED_HELP_TEXT),
-    ("Throttle builds", MCP.THROTTLE_BUILDS_HELP_TEXT),
-    ("Execute concurrent builds if necessary", MCP.EXECUTE_BUILDS_HELP_TEXT)
-]
 
 @pytest.mark.dependency()
 def test_add_description_to_multiconfiguration_project(browser):
@@ -81,9 +66,14 @@ def test_verify_disabled_project_can_be_enabled(browser):
 
 @pytest.mark.dependency(depends=["test_add_description_to_multiconfiguration_project"])
 @pytest.mark.parametrize(
-        "option_name, expected_locator", CONFIGURATION_OPTIONS
-    )
-def test_verify_configuration_option_displays_additional_parameters(browser, option_name, expected_locator):
+        "option_name",
+    [
+        "Discard old builds",
+        "GitHub project",
+        "This project is parameterised",
+        "Throttle builds",
+    ],)
+def test_verify_configuration_option_displays_additional_parameters(browser, option_name):
     multiconfiguration_project = (
         HomePage(browser)
         .get_multiconfiguration_project(PROJECT_NAME)
@@ -91,14 +81,19 @@ def test_verify_configuration_option_displays_additional_parameters(browser, opt
         .select_configuration_option(option_name)
     )
 
-    assert multiconfiguration_project.is_element_displayed(expected_locator)
+    assert multiconfiguration_project.is_option_displayed(option_name)
 
 
 @pytest.mark.dependency(depends=["test_add_description_to_multiconfiguration_project"])
 @pytest.mark.parametrize(
-        "option_name, description_text", HELP_TEXT_OPTIONS
-    )
-def test_verify_help_icon_displays_description(browser, option_name, description_text):
+        "option_name",
+    [
+        "Discard old builds",
+        "This project is parameterised",
+        "Throttle builds",
+        "Execute concurrent builds if necessary"
+    ],)
+def test_verify_help_icon_displays_description(browser, option_name):
     multiconfiguration_project = (
         HomePage(browser)
         .get_multiconfiguration_project(PROJECT_NAME)
@@ -106,9 +101,9 @@ def test_verify_help_icon_displays_description(browser, option_name, description
         .click_help_icon_option(option_name)
     )
 
-    assert multiconfiguration_project.is_help_description_displayed(description_text)
+    assert multiconfiguration_project.is_help_description_displayed(option_name)
     multiconfiguration_project.click_help_icon_option(option_name)
-    assert not multiconfiguration_project.is_help_description_displayed(description_text)
+    assert not multiconfiguration_project.is_help_description_displayed(option_name)
 
 
 @pytest.mark.dependency(depends=["test_add_description_to_multiconfiguration_project"])
@@ -137,8 +132,27 @@ def test_verify_field_displayed_for_trigger_options(browser, trigger_name):
         .get_multiconfiguration_project(PROJECT_NAME)
         .get_configure()
         .get_triggers()
-        .select_trigger(trigger_name)
+        .check_trigger(trigger_name)
     )
 
     assert multiconfiguration_project.is_trigger_field_displayed(trigger_name)
-    multiconfiguration_project.select_trigger(trigger_name)
+    multiconfiguration_project.check_trigger(trigger_name)
+
+
+@pytest.mark.dependency(depends=["test_add_description_to_multiconfiguration_project"])
+def test_verify_trigger_builds_remotely_configuration_saved(browser):
+    multiconfiguration_project = (
+        HomePage(browser)
+        .get_multiconfiguration_project(PROJECT_NAME)
+        .get_configure()
+        .get_triggers()
+        .check_trigger(trigger_name="Trigger builds remotely (e.g., from scripts)")
+        .enter_authentication_token()
+        .click_save()
+        .get_configure()
+        .get_triggers()
+    )
+
+    assert multiconfiguration_project.is_trigger_checked(
+        "Trigger builds remotely (e.g., from scripts)")
+
