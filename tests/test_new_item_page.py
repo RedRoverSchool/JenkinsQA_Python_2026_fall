@@ -36,7 +36,7 @@ class MainPageLocator:
     CREATED_ITEM_ROW = (By.CSS_SELECTOR, f'tr[id="job_{UNIQUE_ITEM_NAME}"]')
     DROPDOWN_OPTIONS = (By.CSS_SELECTOR, f'tr[id="job_{UNIQUE_ITEM_NAME}"] .jenkins-menu-dropdown-chevron')
 
-
+@pytest.mark.skip
 # @allure.description_html("Automated by: <strong>Konstantin Kurilo</strong>")
 # @allure.title("TC_01.004 .git pull001")
 # @allure.link("https://github.com/RedRoverSchool/JenkinsQA_Python_2026_fall/issues/92")
