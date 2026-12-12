@@ -41,9 +41,6 @@ class HomePage(BasePage):
     DROPDOWN_RENAME = (By.XPATH, "//div[starts-with(@id,'tippy')]//a[contains(@href,'confirm-rename')]")
     DROPDOWN_DELETE = (By.XPATH, "//div[starts-with(@id,'tippy')]//button[contains(.,'Delete')]")
 
-    def __init__(self, driver):
-        super().__init__(driver)
-        self.wait10.until(EC.visibility_of_element_located(self.NEW_ITEM_LINK))
 
     def get_welcome_title(self) -> str:
         return self.wait5.until(
