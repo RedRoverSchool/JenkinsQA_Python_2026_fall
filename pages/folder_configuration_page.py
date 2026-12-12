@@ -22,8 +22,8 @@ class FolderConfigurationPage(BasePage):
         return self
 
     def is_saved_notification_displayed(self) -> bool:
-        notification = self.driver.find_element(
-            By.CSS_SELECTOR, "div[id='notification-bar'] span"
+        notification = self.wait5.until(
+            EC.visibility_of_element_located((By.CSS_SELECTOR, "div[id='notification-bar'] span"))
         )
 
         return notification.text == "Saved"

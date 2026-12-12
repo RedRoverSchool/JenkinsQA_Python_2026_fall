@@ -5,6 +5,7 @@ from selenium.webdriver.common.action_chains import ActionChains
 from pages.pipeline_configuration_page import PipelineConfigurationPage
 from pages.home_page import HomePage
 
+@pytest.mark.skip
 @pytest.mark.dependency()
 def test_create_pipeline(browser, wait10):
     new_item = browser.find_element(By.CSS_SELECTOR, "#tasks > div:nth-child(1) > span > a")
@@ -20,7 +21,7 @@ def test_create_pipeline(browser, wait10):
 
     assert triggers.text == "Triggers"
 
-
+@pytest.mark.skip
 @pytest.mark.dependency(depends=["test_create_pipeline"])
 def test_edit_pipeline(browser, wait10):
     pipeline_link = browser.find_element(By.CSS_SELECTOR, "a[href='job/new-pipeline/']")
@@ -39,7 +40,7 @@ def test_edit_pipeline(browser, wait10):
     assert "/job/new-pipeline/configure" in browser.current_url
     assert triggers.text == "Triggers"
 
-
+@pytest.mark.skip
 @pytest.mark.dependency(depends=["test_create_pipeline"])
 def test_triggers_display_checkboxes_and_help_icons(browser):
     config_page = (

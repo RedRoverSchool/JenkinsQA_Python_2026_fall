@@ -37,7 +37,14 @@ class HeaderComponent(BaseComponent):
         ).text.strip()
 
     def goto_home_page(self) -> HomePage:
-        self.driver.find_element(*self.JENKINS_LOGO).click()
+        from pages.home_page import HomePage
+        self.wait5.until(
+            EC.element_to_be_clickable(self.JENKINS_LOGO)
+        ).click()
+        self.wait10.until(
+            EC.visibility_of_element_located((By.XPATH, "//*[@id='main-panel']//*[@id='projectstatus' "
+                                                       "or contains(@class, 'empty-state-block')]"))
+        )
         return HomePage(self.driver)
 
     def open_user_menu(self):

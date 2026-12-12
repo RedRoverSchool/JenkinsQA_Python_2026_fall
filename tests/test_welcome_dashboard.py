@@ -52,7 +52,6 @@ def test_manage_jenkins(browser):
     assert groups == expected_groups
     assert options == expected_options
 
-@pytest.mark.skip(reason="failed")
 def test_expand_build_queue(browser):
     home_page = HomePage(browser)
 

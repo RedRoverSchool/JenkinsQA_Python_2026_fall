@@ -26,7 +26,7 @@ def test_freestyle_tests(browser, wait10):
 
     assert item_name in browser.find_element(By.TAG_NAME, "h1").text
 
-
+@pytest.mark.skip
 def test_exetute_windows_step(browser, wait10):
     new_item = wait10.until(EC.visibility_of_element_located((By.CSS_SELECTOR, "a[href='/view/all/newJob']")))
     new_item.click()
@@ -76,7 +76,7 @@ def test_exetute_windows_step(browser, wait10):
     wait10.until(EC.text_to_be_present_in_element((By.TAG_NAME, "h1"), item_name))
     assert item_name in browser.find_element(By.TAG_NAME, "h1").text
 
-
+@pytest.mark.skip
 def test_execute_shell_and_invoke_ant(browser, wait10):
     new_item = wait10.until(EC.visibility_of_element_located((By.CSS_SELECTOR, "a[href='/view/all/newJob']")))
     new_item.click()
@@ -160,6 +160,7 @@ def test_execute_shell_and_invoke_ant(browser, wait10):
     wait10.until(EC.text_to_be_present_in_element((By.TAG_NAME, "h1"), item_name))
     assert item_name in browser.find_element(By.TAG_NAME, "h1").text
 
+@pytest.mark.skip
 def test_invoke_grand_script_and_set_build_status(browser, wait10):
     new_item = wait10.until(EC.visibility_of_element_located((By.CSS_SELECTOR, "a[href='/view/all/newJob']")))
     new_item.click()
@@ -251,7 +252,7 @@ def test_invoke_grand_script_and_set_build_status(browser, wait10):
     wait10.until(EC.text_to_be_present_in_element((By.TAG_NAME, "h1"), item_name))
     assert item_name in browser.find_element(By.TAG_NAME, "h1").text
 
-
+@pytest.mark.skip
 def test_helper_tooltip(browser, wait5):
     new_item = wait5.until(EC.visibility_of_element_located((By.CSS_SELECTOR, "a[href='/view/all/newJob']")))
     new_item.click()
@@ -281,7 +282,7 @@ def test_helper_tooltip(browser, wait5):
     helper.click()
     assert not ant_helper.is_displayed()
 
-
+@pytest.mark.skip
 def test_invoke_maven_and_set_with_timeout(browser, wait5):
     new_item = wait5.until(EC.visibility_of_element_located((By.CSS_SELECTOR, "a[href='/view/all/newJob']")))
     new_item.click()

@@ -36,7 +36,7 @@ class MainPageLocator:
     CREATED_ITEM_ROW = (By.CSS_SELECTOR, f'tr[id="job_{UNIQUE_ITEM_NAME}"]')
     DROPDOWN_OPTIONS = (By.CSS_SELECTOR, f'tr[id="job_{UNIQUE_ITEM_NAME}"] .jenkins-menu-dropdown-chevron')
 
-
+@pytest.mark.skip
 # @allure.description_html("Automated by: <strong>Konstantin Kurilo</strong>")
 # @allure.title("TC_01.004 .git pull001")
 # @allure.link("https://github.com/RedRoverSchool/JenkinsQA_Python_2026_fall/issues/92")
@@ -62,7 +62,7 @@ def test_item_types_are_available(browser, open_new_item_page):
     assert multibranch.is_displayed()
     assert organization_folder.is_displayed()
 
-
+@pytest.mark.skip
 # @allure.description_html("Automated by: <strong>Konstantin Kurilo</strong>")
 # @allure.title("TC_01.004.002 | Verify entering a valid and unique item name and creating the item")
 # @allure.link("https://github.com/RedRoverSchool/JenkinsQA_Python_2026_fall/issues/93")

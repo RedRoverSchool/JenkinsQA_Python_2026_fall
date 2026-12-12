@@ -2,6 +2,7 @@ import pytest
 from pages.home_page import HomePage
 from pages.pipeline_configuration_page import PipelineConfigurationPage
 
+ITEM_NAME = "TestJob"
 
 def test_open_page(browser):
     new_item_page = HomePage(browser).click_new_item()
@@ -39,16 +40,15 @@ def test_validate_invalid_characters(browser):
 
 @pytest.mark.dependency()
 def test_create_with_valid_unique_name(browser):
-    item_name = "TestJob"
 
     configuration_page = (
         HomePage(browser)
         .click_new_item()
-        .set_item_name(item_name)
+        .set_item_name(ITEM_NAME)
         .select_pipeline_and_click_ok()
     )
 
-    assert configuration_page.is_configuration_page_opened(item_name)
+    assert configuration_page.is_configuration_page_opened(ITEM_NAME)
 
 
 def test_validate_existing_name(browser):
@@ -76,8 +76,9 @@ def test_validate_existing_name(browser):
 
 @pytest.mark.dependency(depends=["test_create_with_valid_unique_name"])
 def test_item_appears_on_dashboard(browser):
-    item_name = "TestJob"
+    dashboard = (PipelineConfigurationPage(browser)
+                 .header
+                 .goto_home_page()
+                 )
 
-    dashboard = PipelineConfigurationPage(browser).header.goto_home_page()
-
-    assert dashboard.is_project_displayed(item_name)
+    assert dashboard.is_project_displayed(ITEM_NAME)
