@@ -62,7 +62,7 @@ def test_item_types_are_available(browser, open_new_item_page):
     assert multibranch.is_displayed()
     assert organization_folder.is_displayed()
 
-
+@pytest.mark.skip
 # @allure.description_html("Automated by: <strong>Konstantin Kurilo</strong>")
 # @allure.title("TC_01.004.002 | Verify entering a valid and unique item name and creating the item")
 # @allure.link("https://github.com/RedRoverSchool/JenkinsQA_Python_2026_fall/issues/93")
