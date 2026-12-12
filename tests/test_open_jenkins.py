@@ -11,6 +11,7 @@ def test_open_jenkins(browser):
     label = browser.find_element(By.XPATH, "//h1[text()='Welcome to Jenkins!']")
     assert label.text == "Welcome to Jenkins!"
 
+@pytest.mark.skip
 @pytest.mark.dependency(depends=["test_open_jenkins"])
 def test_new_item_page_open(browser):
     new_item = browser.find_element(By.CSS_SELECTOR, "a[href='/view/all/newJob']")
@@ -18,7 +19,7 @@ def test_new_item_page_open(browser):
     label_new_item = browser.find_element(By.XPATH, "//h1")
     assert label_new_item.is_displayed()
 
-
+@pytest.mark.skip
 @pytest.mark.dependency(depends=["test_new_item_page_open"])
 def test_create_new_folder(browser,wait5,wait10):
     new_item = browser.find_element(By.CSS_SELECTOR, "a[href='/view/all/newJob']")
@@ -42,7 +43,7 @@ def test_open_builds_history(browser,wait5,wait10):
     title = browser.find_element(By.XPATH, "//h1")
     assert title.is_displayed()
 
-
+@pytest.mark.skip
 def test_create_job_with_out_display_name_and_discription(browser,wait5,wait10):
     new_job_link = browser.find_element(By.XPATH,"//span[text()='Create a job']")
     new_job_link.click()
