@@ -9,6 +9,10 @@ from pages.base_page import BasePage
 
 class MulticonfigurationConfigurationPage(BasePage):
 
+    def __init__(self, driver):
+        super().__init__(driver)
+        self.wait10.until(EC.visibility_of_element_located((By.NAME, "Submit")))
+
     def enter_description(self, description) -> MulticonfigurationConfigurationPage:
         self.driver.find_element(By.NAME, "description").send_keys(description)
         return MulticonfigurationConfigurationPage(self.driver)
@@ -94,10 +98,20 @@ class MulticonfigurationConfigurationPage(BasePage):
             "Throttle builds": "Enforces a minimum time",
             "Execute concurrent builds if necessary": "When this option is checked"
         }
-        return self.driver.find_element(
+        return self.wait10.until(EC.visibility_of_element_located((
             By.XPATH,
-            f"//div[@class='help-area tr' and contains(.,'{help_text_options[option_name]}')]",
-        ).is_displayed()
+            f"//div[@class='help' and contains(.,'{help_text_options[option_name]}')]"
+        ))).is_displayed()
+
+    def help_description_not_displayed(self, option_name) -> bool:
+        help_text_options = {
+            "Discard old builds": "This determines when",
+            "This project is parameterised": "Parameters allow",
+            "Throttle builds": "Enforces a minimum time",
+            "Execute concurrent builds if necessary": "When this option is checked"
+        }
+        return self.driver.find_element(
+            By.XPATH, f"//div[@class='help' and contains(.,'{help_text_options[option_name]}')]").is_displayed()
 
     def click_advanced_button_(self) -> MulticonfigurationConfigurationPage:
         advanced_button = self.driver.find_element(By.XPATH,

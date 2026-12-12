@@ -7,7 +7,6 @@ from pages.home_page import HomePage
 PROJECT_NAME = "My multi-configuration project"
 PROJECT_DESCRIPTION = "This is a test description for my multi-configuration project"
 
-@pytest.mark.skip
 @pytest.mark.dependency()
 def test_add_description_to_multiconfiguration_project(browser):
 
@@ -22,7 +21,7 @@ def test_add_description_to_multiconfiguration_project(browser):
 
     assert multiconfiguration_project.get_description() == PROJECT_DESCRIPTION
 
-@pytest.mark.skip
+
 def test_verify_description_preview_can_be_displayed_and_hidden(browser):
 
     multiconfiguration_project = (
@@ -38,7 +37,7 @@ def test_verify_description_preview_can_be_displayed_and_hidden(browser):
     multiconfiguration_project.click_hide_preview()
     assert multiconfiguration_project.is_preview_hidden()
 
-@pytest.mark.skip
+
 @pytest.mark.dependency(depends=["test_add_description_to_multiconfiguration_project"])
 def test_verify_project_can_be_disabled(browser):
 
@@ -54,7 +53,7 @@ def test_verify_project_can_be_disabled(browser):
            multiconfiguration_project.get_warning_message_text()
     assert multiconfiguration_project.is_enable_button_displayed()
 
-@pytest.mark.skip
+
 @pytest.mark.dependency(depends=["test_verify_project_can_be_disabled"])
 def test_verify_disabled_project_can_be_enabled(browser):
 
@@ -65,7 +64,7 @@ def test_verify_disabled_project_can_be_enabled(browser):
     )
     assert multiconfiguration_project.is_warning_message_not_displayed()
 
-@pytest.mark.skip
+
 @pytest.mark.dependency(depends=["test_add_description_to_multiconfiguration_project"])
 @pytest.mark.parametrize(
         "option_name",
@@ -85,7 +84,7 @@ def test_verify_configuration_option_displays_additional_parameters(browser, opt
 
     assert multiconfiguration_project.is_option_displayed(option_name)
 
-@pytest.mark.skip
+
 @pytest.mark.dependency(depends=["test_add_description_to_multiconfiguration_project"])
 @pytest.mark.parametrize(
         "option_name",
@@ -96,7 +95,7 @@ def test_verify_configuration_option_displays_additional_parameters(browser, opt
         "Execute concurrent builds if necessary"
     ],)
 
-@pytest.mark.skip
+
 def test_verify_help_icon_displays_description(browser, option_name):
     multiconfiguration_project = (
         HomePage(browser)
@@ -107,9 +106,9 @@ def test_verify_help_icon_displays_description(browser, option_name):
 
     assert multiconfiguration_project.is_help_description_displayed(option_name)
     multiconfiguration_project.click_help_icon_option(option_name)
-    assert not multiconfiguration_project.is_help_description_displayed(option_name)
+    assert not multiconfiguration_project.help_description_not_displayed(option_name)
 
-@pytest.mark.skip
+
 @pytest.mark.dependency(depends=["test_add_description_to_multiconfiguration_project"])
 def test_verify_build_triggers_section_displays_all_available_options(browser):
     multiconfiguration_project = (
@@ -121,7 +120,7 @@ def test_verify_build_triggers_section_displays_all_available_options(browser):
 
     assert multiconfiguration_project.is_triggers_displayed()
 
-@pytest.mark.skip
+
 @pytest.mark.dependency(depends=["test_verify_build_triggers_section_displays_all_available_options"])
 @pytest.mark.parametrize(
         "trigger_name",[
@@ -131,7 +130,7 @@ def test_verify_build_triggers_section_displays_all_available_options(browser):
         "Poll SCM",
         ],)
 
-@pytest.mark.skip
+
 def test_verify_field_displayed_for_trigger_options(browser, trigger_name):
     multiconfiguration_project = (
         HomePage(browser)
@@ -144,7 +143,7 @@ def test_verify_field_displayed_for_trigger_options(browser, trigger_name):
     assert multiconfiguration_project.is_trigger_field_displayed(trigger_name)
     multiconfiguration_project.check_trigger(trigger_name)
 
-@pytest.mark.skip
+
 @pytest.mark.dependency(depends=["test_add_description_to_multiconfiguration_project"])
 def test_verify_trigger_builds_remotely_configuration_saved(browser):
     multiconfiguration_project = (
