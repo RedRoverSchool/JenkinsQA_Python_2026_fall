@@ -9,6 +9,10 @@ from pages.base_page import BasePage
 
 class MulticonfigurationProjectPage(BasePage):
 
+    def __init__(self, driver):
+        super().__init__(driver)
+        self.wait10.until(EC.visibility_of_element_located((By.LINK_TEXT, "Configure")))
+
     def get_description(self) -> str:
         return self.driver.find_element(By.ID, "description-content").text
 
