@@ -2,6 +2,7 @@ from selenium.webdriver.common.by import By
 from selenium.webdriver.support import expected_conditions as EC
 
 from pages.base_page import BasePage
+from pages.folder_configuration_page import FolderConfigurationPage
 
 
 class FolderPage(BasePage):
@@ -13,3 +14,8 @@ class FolderPage(BasePage):
         from pages.new_item_page import NewItemPage
         self.wait10.until(EC.element_to_be_clickable((By.XPATH, "//a[contains(@href, 'newJob')]"))).click()
         return NewItemPage(self.driver)
+
+    def get_folder_configuration_page(self, folder_name) -> FolderConfigurationPage:
+        self.driver.find_element(By.CSS_SELECTOR, f"a[href='/job/{folder_name}/configure'").click()
+        return FolderConfigurationPage(self.driver)
+
