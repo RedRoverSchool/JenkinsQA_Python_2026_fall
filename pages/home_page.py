@@ -59,7 +59,7 @@ class HomePage(BasePage):
         return project_name in project_names
 
     def get_multiconfiguration_project(self, project_name: str) -> MulticonfigurationProjectPage:
-        self.driver.find_element(By.LINK_TEXT, project_name).click()
+        self.wait10.until(EC.visibility_of_element_located((By.LINK_TEXT, project_name))).click()
 
         return MulticonfigurationProjectPage(self.driver)
 
