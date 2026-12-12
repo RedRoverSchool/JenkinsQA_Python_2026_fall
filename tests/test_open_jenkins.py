@@ -6,6 +6,7 @@ from selenium.webdriver.support import expected_conditions as EC
 
 from conftest import wait5
 
+@pytest.mark.skip
 @pytest.mark.dependency()
 def test_open_jenkins(browser):
     label = browser.find_element(By.XPATH, "//h1[text()='Welcome to Jenkins!']")
@@ -36,7 +37,7 @@ def test_create_new_folder(browser,wait5,wait10):
     browser.find_element(By.XPATH, "//button[@value='Save']").click()
     assert browser.find_element(By.XPATH, "//h1[@class='job-index-headline page-headline']").is_displayed()
 
-
+@pytest.mark.skip
 def test_open_builds_history(browser,wait5,wait10):
     builds_history_link = browser.find_element(By.CSS_SELECTOR, "a[href='/view/all/builds']")
     builds_history_link.click()

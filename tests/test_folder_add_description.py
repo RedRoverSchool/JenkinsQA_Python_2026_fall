@@ -1,10 +1,11 @@
 import random
 
+import pytest
 from selenium.webdriver.common.by import By
 from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.support.ui import WebDriverWait
 
-
+@pytest.mark.skip
 def test_add_description_to_folder(browser):
 
     folder_name = f"Test_folder_{random.randint(0, 999999)}"

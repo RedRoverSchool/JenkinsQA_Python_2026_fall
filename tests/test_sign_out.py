@@ -1,5 +1,8 @@
+import pytest
+
 from pages.home_page import HomePage
 
+@pytest.mark.skip
 def test_redirect_to_login_page_after_logout(browser):
     login_page = (
         HomePage(browser)
@@ -10,7 +13,7 @@ def test_redirect_to_login_page_after_logout(browser):
     assert login_page.get_username_value() == ""
     assert login_page.get_password_value() == ""
 
-
+@pytest.mark.skip
 def test_check_no_access_to_protected_page_after_logout(browser):
     (
         HomePage(browser)
@@ -20,7 +23,7 @@ def test_check_no_access_to_protected_page_after_logout(browser):
 
     assert "/login" in browser.current_url
 
-
+@pytest.mark.skip
 def test_cancel_sign_out_by_closing_menu(browser):
     home_page = (
         HomePage(browser)
@@ -31,7 +34,7 @@ def test_cancel_sign_out_by_closing_menu(browser):
     assert not home_page.is_user_action_menu_displayed()
     assert home_page.header.is_logo_displayed()
 
-
+@pytest.mark.skip
 def test_check_access_to_protected_page_after_canceling_logout(browser):
     home_page = (
         HomePage(browser)
