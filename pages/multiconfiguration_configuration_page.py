@@ -103,7 +103,7 @@ class MulticonfigurationConfigurationPage(BasePage):
             f"//div[@class='help' and contains(.,'{help_text_options[option_name]}')]"
         ))).is_displayed()
 
-    def help_description_not_displayed(self, option_name) -> bool:
+    def help_description_displayed(self, option_name) -> bool:
         help_text_options = {
             "Discard old builds": "This determines when",
             "This project is parameterised": "Parameters allow",

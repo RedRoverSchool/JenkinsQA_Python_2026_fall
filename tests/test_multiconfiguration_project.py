@@ -106,7 +106,7 @@ def test_verify_help_icon_displays_description(browser, option_name):
 
     assert multiconfiguration_project.is_help_description_displayed(option_name)
     multiconfiguration_project.click_help_icon_option(option_name)
-    assert not multiconfiguration_project.help_description_not_displayed(option_name)
+    assert not multiconfiguration_project.help_description_displayed(option_name)
 
 
 @pytest.mark.dependency(depends=["test_add_description_to_multiconfiguration_project"])
