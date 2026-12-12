@@ -6,6 +6,7 @@ from pages.home_page import HomePage
 
 PIPELINE_NAME = "Pipeline_1"
 
+
 @pytest.fixture
 def created_pipeline(browser):
     (
@@ -18,17 +19,20 @@ def created_pipeline(browser):
 
     return PIPELINE_NAME
 
+
 def test_header_and_logo_visible_on_dashboard_page(browser):
     home_page = HomePage(browser)
 
     assert home_page.header.is_header_displayed()
     assert home_page.header.is_logo_displayed()
 
+
 def test_header_and_logo_visible_on_new_item_page(browser):
     new_item_page = HomePage(browser).click_new_item()
 
     assert new_item_page.header.is_header_displayed()
     assert new_item_page.header.is_logo_displayed()
+
 
 def test_header_and_logo_visible_on_project_page(browser, created_pipeline):
     project_name = created_pipeline
@@ -39,6 +43,7 @@ def test_header_and_logo_visible_on_project_page(browser, created_pipeline):
 
     assert project_page.header.is_header_displayed()
     assert project_page.header.is_logo_displayed()
+
 
 def test_header_and_logo_visible_on_configure_page(browser, created_pipeline):
     project_name = created_pipeline
@@ -66,10 +71,14 @@ def test_click_logo_redirects_to_dashboard_from_job_page(browser, created_pipeli
     assert dashboard_page.is_build_queue_displayed()
     assert dashboard_page.is_build_executor_displayed()
 
-def test_theme_and_appearance_items_in_user_menu(browser):
-    page = HomePage(browser)
 
-    menu_items = page.header.open_user_menu().get_user_menu_items()
+def test_theme_and_appearance_items_in_user_menu(browser):
+    menu_items = (
+        HomePage(browser)
+        .header
+        .open_user_menu()
+        .get_user_menu_items()
+    )
 
     assert "Theme" in menu_items
     assert "Appearance" in menu_items

@@ -5,6 +5,7 @@ from selenium.webdriver.support import expected_conditions as EC
 
 from pages.components.base_component import BaseComponent
 from pages.home_page import HomePage
+from pages.login_page import LoginPage
 
 
 class HeaderComponent(BaseComponent):
@@ -58,8 +59,30 @@ class HeaderComponent(BaseComponent):
 
         return self
 
+    def close_user_menu(self):
+        body = self.driver.find_element(By.TAG_NAME, "body")
+        ActionChains(self.driver).move_to_element_with_offset(body, 5, 5).perform()
+        self.wait5.until(
+            EC.invisibility_of_element_located(self.USER_MENU_DROPDOWN)
+        )
+        return self
+
+    def is_user_menu_displayed(self) -> bool:
+        elements = self.driver.find_elements(*self.USER_MENU_DROPDOWN)
+        return bool(elements) and elements[0].is_displayed()
+
     def get_user_menu_items(self) -> list[str]:
         items = self.wait5.until(
             EC.visibility_of_all_elements_located(self.USER_MENU_DROPDOWN_ITEMS)
         )
         return [item.text.splitlines()[0].strip() for item in items]
+
+    def click_sign_out(self) -> LoginPage:
+        self.wait5.until(
+            EC.element_to_be_clickable((By.XPATH, '//a[@href="/logout"]'))
+        ).click()
+        self.wait5.until(
+            EC.url_contains("login")
+        )
+        from pages.login_page import LoginPage
+        return LoginPage(self.driver)
