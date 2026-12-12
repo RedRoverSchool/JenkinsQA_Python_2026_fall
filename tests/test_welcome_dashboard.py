@@ -73,3 +73,10 @@ def test_collapse_build_queue(browser):
 
     assert not home_page.is_build_queue_expanded()
     assert not home_page.is_build_queue_content_displayed()
+
+def test_open_build_history(browser):
+    build_history_page = (HomePage(browser)
+                 .click_build_history()
+                 .page_loading())
+    assert build_history_page.is_build_history_title_displayed()
+
