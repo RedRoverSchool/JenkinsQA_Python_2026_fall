@@ -11,20 +11,12 @@ from pages.pipeline_configuration_page import PipelineConfigurationPage
 from pages.multibranch_configuration_page import MultibranchConfigurationPage
 from pages.error_page import ErrorPage
 
+
 class NewItemPage(BasePage):
-    MULTIBRANCH = (By.XPATH, "//*[contains(@class, 'multibranch')]")
-    OK_BUTTON = (By.ID, "ok-button")
-    SIDE_PANEL = (By.ID, "side-panel")
-    ITEMS_TYPE_LIST = (By.ID, "items")
-    PIPELINE_ITEM = (By.CLASS_NAME, "org_jenkinsci_plugins_workflow_job_WorkflowJob",)
-    NEW_FOLDER = (By.CLASS_NAME, "com_cloudbees_hudson_plugins_folder_Folder")
-    NEW_ITEM_NAME_INPUT = (By.ID, "name")
-    ERROR = (By.CSS_SELECTOR, "[class = 'error']")
-    ORGANIZATION_FOLDER = (By.XPATH, "//label[.//input[@value='jenkins.branch.OrganizationFolder']]" )
 
     def __init__(self, driver):
         super().__init__(driver)
-        self.wait10.until(EC.visibility_of_element_located(self.NEW_ITEM_NAME_INPUT))
+        self.wait10.until(EC.visibility_of_element_located((By.ID, "name")))
 
     def set_item_name(self, name: str) -> Self:
         self.wait10.until(EC.visibility_of_element_located((By.ID, "name"))).send_keys(name)
@@ -35,7 +27,7 @@ class NewItemPage(BasePage):
         return self.wait10.until(EC.visibility_of_element_located((By.ID, "name"))).get_attribute("value")
 
     def clear_item_name(self) -> Self:
-        self.driver.find_element(*self.NEW_ITEM_NAME_INPUT).clear()
+        self.driver.find_element(By.ID, "name").clear()
 
         return self
 
@@ -63,7 +55,8 @@ class NewItemPage(BasePage):
         return FolderConfigurationPage(self.driver)
 
     def select_folder(self) -> Self:
-        self.wait5.until(EC.element_to_be_clickable(self.NEW_FOLDER)).click()
+        self.wait5.until(EC.element_to_be_clickable((By.CLASS_NAME, "com_cloudbees_hudson_plugins_folder_Folder")))\
+            .click()
 
         return self
 
@@ -76,7 +69,6 @@ class NewItemPage(BasePage):
 
         return MulticonfigurationConfigurationPage(self.driver)
 
-
     def select_pipeline_and_click_ok(self) -> PipelineConfigurationPage:
         self.driver.find_element(By.CLASS_NAME, "org_jenkinsci_plugins_workflow_job_WorkflowJob").click()
         self.wait2.until(EC.element_to_be_clickable((By.ID, "ok-button"))).click()
@@ -88,20 +80,20 @@ class NewItemPage(BasePage):
 
     def select_multibranch_and_click_ok(self) -> MultibranchConfigurationPage:
         multibranch_option = self.wait5.until(
-            EC.element_to_be_clickable(self.MULTIBRANCH)
+            EC.element_to_be_clickable((By.XPATH, "//*[contains(@class, 'multibranch')]"))
         )
         self.driver.execute_script("arguments[0].scrollIntoView({block: 'center'});", multibranch_option)
         multibranch_option.click()
-        self.driver.find_element(*self.OK_BUTTON).click()
+        self.driver.find_element(By.ID, "ok-button").click()
         self.wait5.until(
-            EC.visibility_of_element_located(self.SIDE_PANEL)
+            EC.visibility_of_element_located((By.ID, "side-panel"))
         )
 
         return MultibranchConfigurationPage(self.driver)
 
     def select_organization_folder_and_click_ok(self):
         organization_folder = self.wait5.until(
-            EC.element_to_be_clickable(self.ORGANIZATION_FOLDER)
+            EC.element_to_be_clickable((By.XPATH, "//label[.//input[@value='jenkins.branch.OrganizationFolder']]"))
         )
         self.driver.execute_script(
             "arguments[0].scrollIntoView({block: 'center'});",
@@ -110,7 +102,7 @@ class NewItemPage(BasePage):
         organization_folder.click()
 
         self.wait5.until(
-            EC.element_to_be_clickable(self.OK_BUTTON)
+            EC.element_to_be_clickable((By.ID, "ok-button"))
         ).click()
 
         self.wait10.until(
@@ -120,9 +112,9 @@ class NewItemPage(BasePage):
         from pages.base_configuration_page import BaseConfigurationPage
         return BaseConfigurationPage(self.driver)
 
-    def select_multibranch(self) :
+    def select_multibranch(self):
         multibranch_option = self.wait5.until(
-            EC.element_to_be_clickable(self.MULTIBRANCH)
+            EC.element_to_be_clickable((By.XPATH, "//*[contains(@class, 'multibranch')]"))
         )
         self.driver.execute_script("arguments[0].scrollIntoView({block: 'center'});", multibranch_option)
         multibranch_option.click()
@@ -162,16 +154,16 @@ class NewItemPage(BasePage):
 
     def is_item_name_valid(self) -> bool:
         def validation_result(driver):
-            if driver.find_element(*self.NEW_ITEM_NAME_INPUT).get_attribute("data-valid") == "true":
+            if driver.find_element(By.ID, "name").get_attribute("data-valid") == "true":
                 return "valid"
 
-            if driver.find_element(*self.ERROR).is_displayed():
+            if driver.find_element(By.CSS_SELECTOR, "[class = 'error']").is_displayed():
                 return "invalid"
 
         return self.wait10.until(validation_result) == "valid"
 
     def is_ok_button_enabled(self) -> bool:
-        return self.driver.find_element(*self.OK_BUTTON).is_enabled()
+        return self.driver.find_element(By.ID, "ok-button").is_enabled()
 
     def is_ok_button_disabled(self) -> bool:
 
@@ -198,14 +190,14 @@ class NewItemPage(BasePage):
         return alert_message
 
     def click_ok_expecting_error(self) -> ErrorPage:
-        self.wait5.until(EC.element_to_be_clickable(self.OK_BUTTON)).click()
+        self.wait5.until(EC.element_to_be_clickable((By.ID, "ok-button"))).click()
         self.wait5.until_not(EC.url_contains("newJob"))
 
         return ErrorPage(self.driver)
 
     def click_ok_expecting_success(self) -> FreestyleConfigurationPage:
 
-        self.wait5.until(EC.element_to_be_clickable(self.OK_BUTTON)).click()
+        self.wait5.until(EC.element_to_be_clickable((By.ID, "ok-button"))).click()
         self.wait10.until(EC.visibility_of_element_located((By.NAME, "description")))
 
         return FreestyleConfigurationPage(self.driver)
@@ -222,15 +214,16 @@ class NewItemPage(BasePage):
 
     def is_pipeline_displayed(self) -> bool:
         return self.wait10.until(
-            EC.visibility_of_element_located(self.PIPELINE_ITEM)).is_displayed()
+            EC.visibility_of_element_located((By.CLASS_NAME, "org_jenkinsci_plugins_workflow_job_WorkflowJob")))\
+            .is_displayed()
 
     def is_items_type_list_displayed(self) -> bool:
         return self.wait10.until(
-            EC.visibility_of_element_located(self.ITEMS_TYPE_LIST)).is_displayed()
+            EC.visibility_of_element_located((By.ID, "items"))).is_displayed()
 
     def get_pipeline_label(self) -> str:
         pipeline_item = self.wait10.until(
-            EC.visibility_of_element_located(self.PIPELINE_ITEM)
+            EC.visibility_of_element_located((By.CLASS_NAME, "org_jenkinsci_plugins_workflow_job_WorkflowJob"))
         )
         return pipeline_item.find_element(
             By.CLASS_NAME,
@@ -238,7 +231,7 @@ class NewItemPage(BasePage):
         ).text
 
     def is_item_name_enabled(self) -> bool:
-        return self.driver.find_element(*self.NEW_ITEM_NAME_INPUT).is_enabled()
+        return self.driver.find_element(By.ID, "name").is_enabled()
 
     def select_freestyle(self) -> Self:
         self.wait5.until(
