@@ -51,8 +51,9 @@ class FolderConfigurationPage(BasePage):
         ).get_attribute("value")
 
     def click_preview(self) -> Self:
-        preview_button = (By.CLASS_NAME, "textarea-show-preview")
-        self.click_btn(preview_button)
+        self.wait10.until(
+            EC.element_to_be_clickable((By.CLASS_NAME, "textarea-show-preview"))
+        ).click()
 
         return self
 
@@ -97,11 +98,11 @@ class FolderConfigurationPage(BasePage):
         return self.wait10.until(EC.visibility_of_element_located(self.ADD_METRIC_BTN)).is_enabled()
 
     def go_to_scan_organization_folder_triggers(self) -> Self:
-        scan_triggers_button = (
-            By.XPATH,
-            "//button[contains(., 'Scan Organization Folder Triggers')]"
-        )
-        self.click_btn(scan_triggers_button)
+        self.wait10.until(
+            EC.element_to_be_clickable(
+                (By.XPATH, "//button[contains(., 'Scan Organization Folder Triggers')]")
+            )
+        ).click()
 
         return self
 
@@ -132,11 +133,14 @@ class FolderConfigurationPage(BasePage):
         return self.driver.find_element(*scan_interval).get_attribute("value")
 
     def go_to_orphaned_item_strategy(self) -> Self:
-        section_locator = (
-            By.XPATH,
-            "//button[contains(@class, 'task-link')][.//span[normalize-space()='Orphaned Item Strategy']]"
-        )
-        self.click_btn(section_locator)
+        self.wait10.until(
+            EC.element_to_be_clickable(
+                (
+                    By.XPATH,
+                    "//button[contains(@class, 'task-link')][.//span[normalize-space()='Orphaned Item Strategy']]"
+                )
+            )
+        ).click()
 
         return self
 
