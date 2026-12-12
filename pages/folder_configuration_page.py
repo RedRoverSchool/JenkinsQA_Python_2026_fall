@@ -22,11 +22,12 @@ class FolderConfigurationPage(BasePage):
         return self
 
     def is_saved_notification_displayed(self) -> bool:
-        notification = self.wait5.until(
-            EC.visibility_of_element_located((By.CSS_SELECTOR, "div[id='notification-bar'] span"))
+        return self.wait5.until(
+            EC.text_to_be_present_in_element(
+                (By.CSS_SELECTOR, "div[id='notification-bar'] span"),
+                "Saved"
+            )
         )
-
-        return notification.text == "Saved"
 
     def click_submit(self) -> 'FolderPage':
         from pages.folder_page import FolderPage
