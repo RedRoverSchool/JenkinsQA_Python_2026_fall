@@ -1,11 +1,9 @@
-import random
-
 from pages.home_page import HomePage
 
 
 def test_update_name_and_description_to_folder(browser):
 
-    folder_name = f"Automation_folder_{random.randint(0, 999999)}"
+    folder_name = "Automation_folder_123"
     folder_description = 'Initial description'
 
     project_name = (
