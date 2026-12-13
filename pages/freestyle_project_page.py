@@ -9,8 +9,6 @@ from pages.base_page import BasePage
 
 
 class FreestyleProjectPage(BasePage):
-    DESCRIPTION = (By.ID, "description")
-
     def click_configuration(self) -> configuration_page.FreestyleConfigurationPage:
         self.driver.find_element(By.XPATH, "//a[contains(., 'Configure')]").click()
 
@@ -18,7 +16,7 @@ class FreestyleProjectPage(BasePage):
 
     def get_description(self) -> str:
         return self.wait10.until(
-            EC.visibility_of_element_located(self.DESCRIPTION)
+            EC.visibility_of_element_located((By.ID, "description"))
         ).text
 
     def is_project_disabled(self) -> bool:
