@@ -516,12 +516,14 @@ class FreestyleConfigurationPage(BasePage):
         return self
 
     def click_apply(self) -> FreestyleConfigurationPage:
+        description_field = (By.NAME, "description")
+
         self.wait10.until(
             EC.element_to_be_clickable((By.CSS_SELECTOR, "button[name='Apply']"))
         ).click()
 
         self.wait10.until(
-            EC.visibility_of_element_located((By.NAME, "description"))
+            EC.visibility_of_element_located(description_field)
         )
 
         return self
