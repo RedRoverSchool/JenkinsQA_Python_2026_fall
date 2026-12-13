@@ -19,3 +19,11 @@ class FolderPage(BasePage):
         self.driver.find_element(By.CSS_SELECTOR, f"a[href='/job/{folder_name}/configure'").click()
         return FolderConfigurationPage(self.driver)
 
+    def get_folder_name_displayed_in_the_breadcrumbs(self) -> str:
+        return self.driver.find_element(By.CLASS_NAME, "jenkins-breadcrumbs__list").text
+
+    def get_folder_name_displayed_above_description(self) -> str:
+        return self.driver.find_element(By.XPATH, "//div[@id='main-panel']/text()").text
+
+
+
