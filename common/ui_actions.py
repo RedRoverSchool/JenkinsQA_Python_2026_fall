@@ -14,32 +14,26 @@ class UIActions:
         self.driver = driver
         self.wait = wait
 
-    def wait_for_element_visible(self, locator):
-        return self.wait.until(EC.visibility_of_element_located(locator))
-
-    def wait_for_element_clickable(self, locator):
-        return self.wait.until(EC.element_to_be_clickable(locator))
-
     def wait_for_text_in_element(self, locator: tuple, text: str) -> "UIActions":
         self.wait.until(EC.text_to_be_present_in_element(locator, text))
         return self
 
     def click_btn(self, locator) -> "UIActions":
-        self.wait_for_element_clickable(locator).click()
+        self.wait.until(EC.element_to_be_clickable(locator)).click()
         return self
 
     def enter_text(self, locator, text) -> "UIActions":
-        element = self.wait_for_element_visible(locator)
+        element = self.wait.until(EC.visibility_of_element_located(locator))
         element.click()
         element.clear()
         element.send_keys(text)
         return self
 
     def get_element_text(self, locator: tuple) -> str:
-        return self.wait_for_element_visible(locator).text.strip()
+        return self.wait.until(EC.visibility_of_element_located(locator)).text.strip()
 
     def clear_field(self, locator) -> "UIActions":
-        textarea = self.wait_for_element_clickable(locator)
+        textarea = self.wait.until(EC.element_to_be_clickable(locator)).click()
         textarea.click()
         textarea.send_keys(Keys.CONTROL, "a")
         textarea.send_keys(Keys.BACKSPACE)
@@ -47,7 +41,6 @@ class UIActions:
         return self
 
     def hover_and_click_btn(self, locator) -> "UIActions":
-        btn = self.wait_for_element_clickable(locator)
+        btn = self.wait.until(EC.element_to_be_clickable(locator)).click()
         ActionChains(self.driver).move_to_element(btn).click().perform()
         return self
-
