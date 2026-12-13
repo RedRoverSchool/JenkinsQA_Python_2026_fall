@@ -1,6 +1,5 @@
 import random
 
-from selenium.webdriver.common.by import By
 from pages.home_page import HomePage
 
 
@@ -24,13 +23,12 @@ def test_update_name_and_description_to_folder(browser):
         .click_submit()
     )
 
-    assert project_name.get_foler_name_displayed_above_description() == f"Folder name: {folder_name}"
+    assert project_name.get_folder_name_displayed_above_description() == f"Folder name: {folder_name}", "Initial folder name not displayed above description"
 
-    assert project_name.get_configuration_description == "Initial description + updated"
+    assert project_name.get_configuration_description() == "Initial description + updated", "Description is not updated"
 
-    updated_name_view = browser.find_element(By.CLASS_NAME, "job-index-headline")
-    assert updated_name_view.text.strip() == f"Updated {folder_name}"
+    assert project_name.get_folder_name_displayed_in_headline() == f"Updated {folder_name}", "Updated folder name is not displayed in headline"
 
-    assert f"Updated {folder_name}" in project_name.get_folder_name_displayed_in_the_breadcrumbs()
+    assert project_name.get_folder_name_displayed_in_the_breadcrumbs() == f"Updated {folder_name}", "Updated folder name not displayed in breadcrumbs"
 
 

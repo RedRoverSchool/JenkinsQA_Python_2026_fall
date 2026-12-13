@@ -23,7 +23,14 @@ class FolderPage(BasePage):
         return self.driver.find_element(By.CLASS_NAME, "jenkins-breadcrumbs__list").text
 
     def get_folder_name_displayed_above_description(self) -> str:
-        return self.driver.find_element(By.XPATH, "//div[@id='main-panel']/text()").text
+        text = self.driver.find_element(By.ID, "main-panel").text
+        for line in text.splitlines():
+            if line.startswith("Folder name:"):
+                return line.strip()
+        return ""
+
+    def get_folder_name_displayed_in_headline(self):
+        return self.driver.find_element(By.CLASS_NAME, "job-index-headline").text
 
 
 
