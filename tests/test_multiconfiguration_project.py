@@ -64,6 +64,7 @@ def test_verify_disabled_project_can_be_enabled(browser):
     )
     assert multiconfiguration_project.is_warning_message_not_displayed()
 
+
 @pytest.mark.dependency(depends=["test_add_description_to_multiconfiguration_project"])
 @pytest.mark.parametrize(
         "option_name",
@@ -93,6 +94,8 @@ def test_verify_configuration_option_displays_additional_parameters(browser, opt
         "Throttle builds",
         "Execute concurrent builds if necessary"
     ],)
+
+
 def test_verify_help_icon_displays_description(browser, option_name):
     multiconfiguration_project = (
         HomePage(browser)
@@ -103,7 +106,7 @@ def test_verify_help_icon_displays_description(browser, option_name):
 
     assert multiconfiguration_project.is_help_description_displayed(option_name)
     multiconfiguration_project.click_help_icon_option(option_name)
-    assert not multiconfiguration_project.is_help_description_displayed(option_name)
+    assert not multiconfiguration_project.help_description_displayed(option_name)
 
 
 @pytest.mark.dependency(depends=["test_add_description_to_multiconfiguration_project"])
@@ -126,6 +129,8 @@ def test_verify_build_triggers_section_displays_all_available_options(browser):
         "Build periodically",
         "Poll SCM",
         ],)
+
+
 def test_verify_field_displayed_for_trigger_options(browser, trigger_name):
     multiconfiguration_project = (
         HomePage(browser)

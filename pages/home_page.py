@@ -13,9 +13,9 @@ from pages.pipeline_page import PipelinePage
 from pages.rename_page import RenamePage
 from pages.base_project_page import BaseProjectPage
 from pages.pipeline_configuration_page import PipelineConfigurationPage
+from pages.build_history_page import BuildHistoryPage
 
 class HomePage(BasePage):
-    WELCOME_TITLE = (By.XPATH, "//div[@class='empty-state-block']/h1")
     NEW_ITEM_LINK = (By.XPATH, "//a[@href='/view/all/newJob']")
     MANAGE_JENKINS_LINK = (By.XPATH, "//a[contains(@id,'ManageJenkinsAction')]")
     FIRST_PROJECT_NAME = (By.CSS_SELECTOR, ".jenkins-table__link >span:first-child")
@@ -29,7 +29,6 @@ class HomePage(BasePage):
     MAIN_PANEL = (By.ID, "main-panel")
     EMPTY_STATE_BLOCK = (By.CLASS_NAME, "empty-state-block")
     CREATE_JOB_LINK = (By.XPATH, "//a[@href='newJob']")
-    SETUP_AGENT_LINK = (By.XPATH, "//a[@href='computer/new']")
     CONFIGURE_CLOUD_LINK = (By.XPATH, "//a[@href='cloud/']")
     LEARN_MORE_LINK = (By.XPATH, "//a[contains(@href,'jenkins.io')]")
 
@@ -42,9 +41,10 @@ class HomePage(BasePage):
     DROPDOWN_RENAME = (By.XPATH, "//div[starts-with(@id,'tippy')]//a[contains(@href,'confirm-rename')]")
     DROPDOWN_DELETE = (By.XPATH, "//div[starts-with(@id,'tippy')]//button[contains(.,'Delete')]")
 
+
     def get_welcome_title(self) -> str:
         return self.wait5.until(
-            EC.visibility_of_element_located(self.WELCOME_TITLE)
+            EC.visibility_of_element_located((By.XPATH, "//div[@class='empty-state-block']/h1"))
         ).text
 
     def get_first_project_name(self) -> str:
@@ -59,7 +59,7 @@ class HomePage(BasePage):
         return project_name in project_names
 
     def get_multiconfiguration_project(self, project_name: str) -> MulticonfigurationProjectPage:
-        self.driver.find_element(By.LINK_TEXT, project_name).click()
+        self.wait10.until(EC.visibility_of_element_located((By.LINK_TEXT, project_name))).click()
 
         return MulticonfigurationProjectPage(self.driver)
 
@@ -113,7 +113,7 @@ class HomePage(BasePage):
 
     def is_setup_agent_displayed(self) -> bool:
         return self.wait5.until(
-            EC.visibility_of_element_located(self.SETUP_AGENT_LINK)
+            EC.visibility_of_element_located((By.XPATH, "//a[@href='computer/new']"))
         ).is_displayed()
 
     def is_configure_cloud_displayed(self) -> bool:
@@ -257,3 +257,9 @@ class HomePage(BasePage):
         self.wait10.until(EC.url_contains("/configure"))
 
         return FolderConfigurationPage(self.driver)
+
+    def click_build_history(self):
+        self.wait5.until(
+            EC.element_to_be_clickable((By.XPATH,"//a[@href='/view/all/builds']"))
+        ).click()
+        return BuildHistoryPage(self.driver)
