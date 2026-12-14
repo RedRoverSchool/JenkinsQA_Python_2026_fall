@@ -95,10 +95,6 @@ def test_name_is_invalid(browser, symbols):
     assert not item_name_valid
 
 
-@pytest.mark.dependency(
-    depends=["test_create_folder_from_dashboard"]
-)
-
 @pytest.mark.dependency(depends=["test_create_folder_from_dashboard"])
 def test_rename_folder(browser):
     new_name = (
