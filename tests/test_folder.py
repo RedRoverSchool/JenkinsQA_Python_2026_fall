@@ -6,20 +6,21 @@ from pages.home_page import HomePage
 FOLDER_NAME = "TestFolder_01"
 FOLDER_NEW_NAME = "Edited Test_Folder"
 
-@pytest.mark.dependency()
+@pytest.mark.dependency(
+    name="test_create_folder_from_dashboard"
+)
 def test_create_folder_from_dashboard(browser):
-    folder_name = "TestFolder_01"
 
     project_name = (
         HomePage(browser)
         .click_new_item()
-        .set_item_name(folder_name)
+        .set_item_name(FOLDER_NAME)
         .select_folder_and_click_ok()
         .header.goto_home_page()
         .get_first_project_name()
     )
 
-    assert folder_name in project_name
+    assert FOLDER_NAME in project_name
 
 
 def test_create_nested_folder(browser):
@@ -45,24 +46,24 @@ def test_create_nested_folder(browser):
 
 def test_create_folder_with_empty_name(browser):
     ok_button_enabled = (
-    HomePage(browser)
-    .click_new_item()
-    .select_folder()
-    .is_ok_button_enabled()
-    )
+        HomePage(browser)
+        .click_new_item()
+        .select_folder()
+        .is_ok_button_enabled()
+        )
 
     assert not ok_button_enabled
 
 
 def test_create_folder_with_empty_name_error(browser):
     new_item_page = (
-    HomePage(browser)
-    .click_new_item()
-    .set_item_name(FOLDER_NAME)
-    .select_folder()
-    .clear_item_name()
-    .set_item_name(Keys.TAB)
-    )
+        HomePage(browser)
+        .click_new_item()
+        .set_item_name(FOLDER_NAME)
+        .select_folder()
+        .clear_item_name()
+        .set_item_name(Keys.TAB)
+        )
 
     error_message = new_item_page.get_error_name_message()
 
@@ -73,11 +74,11 @@ def test_create_folder_with_empty_name_error(browser):
 @pytest.mark.parametrize("symbols", ['A', 'ф', '1', 'te st', ' test ', ',', '"', "'"])
 def test_folder_name_is_valid(browser, symbols):
     item_name_valid = (
-    HomePage(browser)
-    .click_new_item()
-    .set_item_name(symbols)
-    .is_item_name_valid()
-    )
+        HomePage(browser)
+        .click_new_item()
+        .set_item_name(symbols)
+        .is_item_name_valid()
+        )
 
     assert item_name_valid
 
