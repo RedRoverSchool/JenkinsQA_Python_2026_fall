@@ -36,7 +36,7 @@ class HomePage(BasePage):
     def is_project_present(self, project_name) -> bool:
         if "Welcome to Jenkins!" in self.driver.find_element(*self.MAIN_PANEL).text:
             return False
-        project_names = [el.text for el in self.driver.find_elements((By.XPATH, "//table[@id='projectstatus']//a[contains(@class,'jenkins-table__link')]"))]
+        project_names = [el.text for el in self.driver.find_elements(By.XPATH, "//table[@id='projectstatus']//a[contains(@class,'jenkins-table__link')]")]
         return project_name in project_names
 
     def get_multiconfiguration_project(self, project_name: str) -> MulticonfigurationProjectPage:

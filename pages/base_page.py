@@ -16,6 +16,7 @@ if TYPE_CHECKING:
 class BasePage(BaseModel):
     USER_MENU_DROPDOWN = (By.CSS_SELECTOR, "[data-tippy-root] .jenkins-dropdown")
     DELETE_MODAL = (By.CSS_SELECTOR, "dialog[open], .jenkins-modal")
+    BODY = (By.TAG_NAME, "body")
 
     @cached_property
     def header(self) -> HeaderComponent:
