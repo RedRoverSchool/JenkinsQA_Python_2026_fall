@@ -8,8 +8,6 @@ from selenium.webdriver.support.ui import Select
 from pages.base_page import BasePage
 
 class FolderConfigurationPage(BasePage):
-    HEALTH_BTN = (By.XPATH, "(//button[contains(., 'Health metrics')])[2]")
-    ADD_METRIC_BTN = (By.XPATH, "//button[@suffix='healthMetrics']")
 
     def set_display_name(self, display_name: str) -> Self:
         self.driver.find_element(By.NAME, "_.displayNameOrNull").send_keys(display_name)
@@ -86,16 +84,25 @@ class FolderConfigurationPage(BasePage):
 
         return self
 
-    def go_to_health_metrics(self):
-        self.hover_and_click_btn(self.HEALTH_BTN)
-        self.wait10.until(EC.visibility_of_element_located(self.ADD_METRIC_BTN))
+    def go_to_health_metrics(self) -> Self:
+        btn = self.wait10.until(EC.element_to_be_clickable((By.XPATH, "(//button[contains(., 'Health metrics')])[2]")))
+        ActionChains(self.driver).move_to_element(btn).click().perform()
+        self.wait10.until(
+            EC.visibility_of_element_located((By.XPATH, "//button[@suffix='healthMetrics']")))
+
         return self
 
     def is_add_metric_btn_displayed(self):
-        return self.wait10.until(EC.visibility_of_element_located(self.ADD_METRIC_BTN)).is_displayed()
+
+        return self.wait10.until(
+            EC.visibility_of_element_located((By.XPATH, "//button[@suffix='healthMetrics']")))\
+            .is_displayed()
 
     def is_add_metric_btn_enable(self):
-        return self.wait10.until(EC.visibility_of_element_located(self.ADD_METRIC_BTN)).is_enabled()
+
+        return self.wait10.until(
+            EC.visibility_of_element_located((By.XPATH, "//button[@suffix='healthMetrics']")))\
+            .is_enabled()
 
     def go_to_scan_organization_folder_triggers(self) -> Self:
         self.wait10.until(

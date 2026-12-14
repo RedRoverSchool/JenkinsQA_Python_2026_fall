@@ -1,18 +1,6 @@
-import pytest
-import time
-from selenium.webdriver.common.by import By
-from selenium.webdriver.support import expected_conditions as EC
-from selenium.webdriver.common.keys import Keys
-from selenium.webdriver.common.action_chains import ActionChains
 from pages.home_page import HomePage
 
 TEST_TEXT = 'random_name'
-NEW_ITEM = (By.XPATH, "//*[@id='tasks']/div[1]/span/a")
-ITEM_NAME_FLD = (By.XPATH, "//*[@id='name']")
-FOLDER_BTN = (By.XPATH, "//*[@id='items']/div[4]/label")
-OK_BTN = (By.XPATH, "//*[@id='ok-button']")
-HEALTH_BTN = (By.XPATH, "(//button[contains(., 'Health metrics')])[2]")
-ADD_METRIC_BTN = (By.XPATH, "//button[contains(., 'Add metric')]")
 
 
 def test_access_health_metrics_section(browser, wait10):
