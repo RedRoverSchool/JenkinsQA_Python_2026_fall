@@ -153,7 +153,7 @@ class HomePage(BasePage):
 
         return BaseProjectPage(self.driver)
 
-    def click_project_context_menu_and_click_rename(self,project_name):
+    def click_project_context_menu_and_click_rename(self, project_name):
         chevron_selector = (By.XPATH,f"//table[@id='projectstatus']//button[contains(@class, 'jenkins-menu-dropdown-chevron') "
                             f"and contains(@data-href, '{project_name}')]")
         self.wait5.until(
