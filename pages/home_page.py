@@ -18,27 +18,10 @@ from pages.build_history_page import BuildHistoryPage
 
 class HomePage(BasePage):
     NEW_ITEM_LINK = (By.XPATH, "//a[@href='/view/all/newJob']")
-    MANAGE_JENKINS_LINK = (By.XPATH, "//a[contains(@id,'ManageJenkinsAction')]")
-    FIRST_PROJECT_NAME = (By.CSS_SELECTOR, ".jenkins-table__link >span:first-child")
-    ADD_DESCRIPTION_LINK = (By.ID, "description-link")
-
     BUILD_QUEUE = (By.ID, "buildQueue")
     BUILD_QUEUE_TOGGLE = (By.XPATH, "//a[contains(@href,'buildQueue')]")
-    BUILD_QUEUE_CONTENT = (By.XPATH, "//td[text()='No builds in the queue.']")
-    BUILD_EXECUTOR = (By.ID, "executors")
-
     MAIN_PANEL = (By.ID, "main-panel")
-    EMPTY_STATE_BLOCK = (By.CLASS_NAME, "empty-state-block")
     CREATE_JOB_LINK = (By.XPATH, "//a[@href='newJob']")
-    CONFIGURE_CLOUD_LINK = (By.XPATH, "//a[@href='cloud/']")
-    LEARN_MORE_LINK = (By.XPATH, "//a[contains(@href,'jenkins.io')]")
-
-    PROJECT_TABLE = (By.ID, "projectstatus")
-    PROJECT_LINKS = (By.XPATH, "//table[@id='projectstatus']//a[contains(@class,'jenkins-table__link')]")
-
-    DROPDOWN_RENAME = (By.XPATH, "//div[starts-with(@id,'tippy')]//a[contains(@href,'confirm-rename')]")
-    DROPDOWN_DELETE = (By.XPATH, "//div[starts-with(@id,'tippy')]//button[contains(.,'Delete')]")
-
 
     def get_welcome_title(self) -> str:
         return self.wait5.until(
@@ -47,13 +30,13 @@ class HomePage(BasePage):
 
     def get_first_project_name(self) -> str:
         return self.wait5.until(
-            EC.visibility_of_element_located(self.FIRST_PROJECT_NAME)
+            EC.visibility_of_element_located((By.CSS_SELECTOR, ".jenkins-table__link >span:first-child"))
         ).text
 
     def is_project_present(self, project_name) -> bool:
         if "Welcome to Jenkins!" in self.driver.find_element(*self.MAIN_PANEL).text:
             return False
-        project_names = [el.text for el in self.driver.find_elements(*self.PROJECT_LINKS)]
+        project_names = [el.text for el in self.driver.find_elements((By.XPATH, "//table[@id='projectstatus']//a[contains(@class,'jenkins-table__link')]"))]
         return project_name in project_names
 
     def get_multiconfiguration_project(self, project_name: str) -> MulticonfigurationProjectPage:
@@ -82,7 +65,7 @@ class HomePage(BasePage):
 
     def click_manage_jenkins(self) -> ManageJenkinsPage:
         self.wait5.until(
-            EC.element_to_be_clickable(self.MANAGE_JENKINS_LINK)
+            EC.element_to_be_clickable((By.XPATH, "//a[contains(@id,'ManageJenkinsAction')]"))
         ).click()
 
         return ManageJenkinsPage(self.driver)
@@ -116,17 +99,17 @@ class HomePage(BasePage):
 
     def is_configure_cloud_displayed(self) -> bool:
         return self.wait5.until(
-            EC.visibility_of_element_located(self.CONFIGURE_CLOUD_LINK)
+            EC.visibility_of_element_located((By.XPATH, "//a[@href='cloud/']"))
         ).is_displayed()
 
     def is_learn_more_displayed(self) -> bool:
         return self.wait5.until(
-            EC.visibility_of_element_located(self.LEARN_MORE_LINK)
+            EC.visibility_of_element_located((By.XPATH, "//a[contains(@href,'jenkins.io')]"))
         ).is_displayed()
 
     def is_add_description_displayed(self) -> bool:
         return self.wait5.until(
-            EC.visibility_of_element_located(self.ADD_DESCRIPTION_LINK)
+            EC.visibility_of_element_located((By.ID, "description-link"))
         ).is_displayed()
 
     def is_new_item_displayed(self) -> bool:
@@ -159,7 +142,7 @@ class HomePage(BasePage):
         ).click()
 
         self.wait5.until(
-            EC.element_to_be_clickable(self.DROPDOWN_RENAME)
+            EC.element_to_be_clickable((By.XPATH, "//div[starts-with(@id,'tippy')]//a[contains(@href,'confirm-rename')]"))
         ).click()
 
         return RenamePage(self.driver)
@@ -172,7 +155,7 @@ class HomePage(BasePage):
         ).click()
 
         self.wait5.until(
-            EC.element_to_be_clickable(self.DROPDOWN_DELETE)
+            EC.element_to_be_clickable((By.XPATH, "//div[starts-with(@id,'tippy')]//button[contains(.,'Delete')]"))
         ).click()
 
         return self
@@ -219,7 +202,7 @@ class HomePage(BasePage):
 
     def is_build_executor_displayed(self) -> bool:
         return self.wait5.until(
-            EC.visibility_of_element_located(self.BUILD_EXECUTOR)
+            EC.visibility_of_element_located((By.ID, "executors"))
         ).is_displayed()
 
     def is_jobs_overview_displayed(self) -> bool:
@@ -227,8 +210,8 @@ class HomePage(BasePage):
             EC.visibility_of_element_located(self.MAIN_PANEL)
         ).text
         if "Welcome to Jenkins!" in main_text:
-            return self.driver.find_element(*self.EMPTY_STATE_BLOCK).is_displayed()
-        return self.driver.find_element(*self.PROJECT_TABLE).is_displayed()
+            return self.driver.find_element(By.CLASS_NAME, "empty-state-block").is_displayed()
+        return self.driver.find_element(By.ID, "projectstatus").is_displayed()
 
     def open_organization_folder_configuration_via_dropdown(
             self, folder_name: str
