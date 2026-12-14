@@ -534,7 +534,9 @@ class FreestyleConfigurationPage(BasePage):
         ).get_attribute("value") or ""
 
     def get_page_text(self):
-        return self.get_element_text(self.BODY)
+        return self.wait10.until(
+            EC.visibility_of_element_located((By.TAG_NAME, "body"))
+        ).text.strip()
 
     def is_general_section_displayed(self) -> bool:
         return self.wait10.until(
