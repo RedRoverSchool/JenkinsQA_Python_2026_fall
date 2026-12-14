@@ -122,21 +122,23 @@ def test_verify_scan_organization_folder_trigger_interval_can_be_changed(browser
     depends=["organization_folder_scan_trigger_interval_changed"]
 )
 def test_verify_scan_organization_folder_trigger_settings_are_saved(browser):
-    home_page = HomePage(browser)
-    home_page.header.goto_home_page()
+    folder_page = (
+        HomePage(browser)
+        .header.goto_home_page()
+        .click_job(DISPLAY_NAME)
+        .click_configure(FolderConfigurationPage)
+        .go_to_scan_organization_folder_triggers()
+        .enable_periodically_if_not_run()
+        .select_scan_interval("5m")
+        .click_save_organization_folder()
+    )
 
-    folder_page = home_page.click_job(DISPLAY_NAME)
-    configuration_page = folder_page.click_configure(FolderConfigurationPage)
-    configuration_page.go_to_scan_organization_folder_triggers()
-
-    configuration_page.enable_periodically_if_not_run()
-    configuration_page.select_scan_interval("5m")
-    folder_page = configuration_page.click_save_organization_folder()
-
-    home_page = folder_page.header.goto_home_page()
-    folder_page = home_page.click_job(DISPLAY_NAME)
-    configuration_page = folder_page.click_configure(FolderConfigurationPage)
-    configuration_page.go_to_scan_organization_folder_triggers()
+    configuration_page = (
+        folder_page.header.goto_home_page()
+        .click_job(DISPLAY_NAME)
+        .click_configure(FolderConfigurationPage)
+        .go_to_scan_organization_folder_triggers()
+    )
 
     periodically_if_not_run_selected = (
         configuration_page.is_periodically_if_not_run_selected()
