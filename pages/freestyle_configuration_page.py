@@ -103,20 +103,21 @@ class FreestyleConfigurationPage(BasePage):
         )
 
     def enter_repository_url(self, url: str) -> Self:
-        element = self.driver.find_element(
-            By.CSS_SELECTOR, "input[name='_.url']"
+        repository_url_field = self.wait10.until(
+            EC.visibility_of_element_located(
+                (By.CSS_SELECTOR, "input[name='_.url']")
+            )
         )
 
         self.driver.execute_script(
             "arguments[0].scrollIntoView({block: 'center'});",
-            element
+            repository_url_field
         )
 
-        self.enter_text(
-            (By.CSS_SELECTOR, "input[name='_.url']"),
-            url
-        )
-        element.send_keys(Keys.TAB)
+        repository_url_field.click()
+        repository_url_field.clear()
+        repository_url_field.send_keys(url)
+        repository_url_field.send_keys(Keys.TAB)
 
         return self
 
