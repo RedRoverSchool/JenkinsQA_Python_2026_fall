@@ -8,10 +8,7 @@ from pages.base_page import BasePage
 
 
 class MulticonfigurationConfigurationPage(BasePage):
-
-    def __init__(self, driver):
-        super().__init__(driver)
-        self.wait10.until(EC.visibility_of_element_located((By.NAME, "Submit")))
+    PAGE_LOCATOR = (By.NAME, "Submit")
 
     def enter_description(self, description) -> MulticonfigurationConfigurationPage:
         self.driver.find_element(By.NAME, "description").send_keys(description)

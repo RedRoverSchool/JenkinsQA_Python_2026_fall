@@ -39,6 +39,8 @@ class HomePage(BasePage):
     DROPDOWN_RENAME = (By.XPATH, "//div[starts-with(@id,'tippy')]//a[contains(@href,'confirm-rename')]")
     DROPDOWN_DELETE = (By.XPATH, "//div[starts-with(@id,'tippy')]//button[contains(.,'Delete')]")
 
+    PAGE_LOCATOR = (By.XPATH, "//*[@id='main-panel']//*[@id='projectstatus' "
+                                                       "or contains(@class, 'empty-state-block')]")
 
     def get_welcome_title(self) -> str:
         return self.wait5.until(

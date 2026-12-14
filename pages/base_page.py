@@ -9,8 +9,8 @@ from common.base_model import BaseModel
 from common.project_utils import get_url
 
 if TYPE_CHECKING:
-    from pages.components.header import HeaderComponent
-    from pages.components.footer import FooterComponent
+    from pages.components.header_component import HeaderComponent
+    from pages.components.footer_component import FooterComponent
 
 
 class BasePage(BaseModel):
@@ -18,17 +18,24 @@ class BasePage(BaseModel):
     USER_MENU_DROPDOWN = (By.CSS_SELECTOR, "[data-tippy-root] .jenkins-dropdown")
     BODY = (By.TAG_NAME, "body")
     DELETE_MODAL = (By.CSS_SELECTOR, "dialog[open], .jenkins-modal")
-    CONFIRM_DELETE_BTN = (By.XPATH, ".//button[@data-id='ok']")
-    CANCEL_DELETE_BTN = (By.CSS_SELECTOR, "button[data-id='cancel']")
+
+    PAGE_LOCATOR = None
+
+    def __init__(self, driver):
+        super().__init__(driver)
+        if self.PAGE_LOCATOR is not None:
+            self.wait10.until(
+                EC.visibility_of_element_located(self.PAGE_LOCATOR)
+            )
 
     @cached_property
     def header(self) -> HeaderComponent:
-        from pages.components.header import HeaderComponent
+        from pages.components.header_component import HeaderComponent
         return HeaderComponent(self.driver)
 
     @cached_property
     def footer(self) -> FooterComponent:
-        from pages.components.footer import FooterComponent
+        from pages.components.footer_component import FooterComponent
         return FooterComponent(self.driver)
 
     def refresh_page(self):
@@ -37,7 +44,7 @@ class BasePage(BaseModel):
 
     def get_breadcrumbs_text(self) -> str:
         return self.wait10.until(
-            EC.visibility_of_element_located(self.BREADCRUMBS)
+            EC.visibility_of_element_located((By.CLASS_NAME, "jenkins-breadcrumbs__list"))
         ).text
 
     def confirm_delete_modal(self):
@@ -46,7 +53,7 @@ class BasePage(BaseModel):
         )
 
         self.wait5.until(
-            EC.element_to_be_clickable(self.CONFIRM_DELETE_BTN)
+            EC.element_to_be_clickable((By.XPATH, ".//button[@data-id='ok']"))
         ).click()
 
         self.wait5.until(
@@ -61,7 +68,7 @@ class BasePage(BaseModel):
         )
 
         self.wait5.until(
-            EC.element_to_be_clickable(self.CANCEL_DELETE_BTN)
+            EC.element_to_be_clickable((By.CSS_SELECTOR, "button[data-id='cancel']"))
         ).click()
 
         self.wait5.until(

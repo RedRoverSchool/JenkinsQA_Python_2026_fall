@@ -13,10 +13,7 @@ from pages.error_page import ErrorPage
 
 
 class NewItemPage(BasePage):
-
-    def __init__(self, driver):
-        super().__init__(driver)
-        self.wait10.until(EC.visibility_of_element_located((By.ID, "name")))
+    PAGE_LOCATOR = (By.ID, "name")
 
     def set_item_name(self, name: str) -> Self:
         self.wait10.until(EC.visibility_of_element_located((By.ID, "name"))).send_keys(name)
