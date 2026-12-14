@@ -153,14 +153,12 @@ class NewItemPage(BasePage):
         return self.wait2.until(EC.visibility_of_element_located((By.CSS_SELECTOR, "[class = 'error']"))).is_displayed()
 
     def is_item_name_valid(self) -> bool:
-        def validation_result(driver):
-            if driver.find_element(By.ID, "name").get_attribute("data-valid") == "true":
-                return "valid"
-
-            if driver.find_element(By.CSS_SELECTOR, "[class = 'error']").is_displayed():
-                return "invalid"
-
-        return self.wait10.until(validation_result) == "valid"
+        element = self.wait10.until(
+            EC.visibility_of_element_located(
+                (By.CSS_SELECTOR, "#name[data-valid='true'], [class='error']")
+            )
+        )
+        return element.get_dom_attribute("data-valid") == "true"
 
     def is_ok_button_enabled(self) -> bool:
         return self.driver.find_element(By.ID, "ok-button").is_enabled()
