@@ -13,7 +13,6 @@ class HeaderComponent(BaseComponent):
     JENKINS_LOGO = (By.CLASS_NAME, "app-jenkins-logo")
     USER_MENU = (By.ID, "root-action-UserAction")
     USER_MENU_DROPDOWN = (By.CSS_SELECTOR, "div[id^='tippy']")
-    USER_MENU_DROPDOWN_ITEMS = (By.CSS_SELECTOR, "div[id^='tippy'] .jenkins-dropdown__item")
 
     def is_header_displayed(self) -> bool:
         try:
@@ -49,10 +48,14 @@ class HeaderComponent(BaseComponent):
         return HomePage(self.driver)
 
     def open_user_menu(self):
-        user_button = self.wait5.until(
-            EC.visibility_of_element_located(self.USER_MENU)
+        user_menu = self.wait5.until(
+            EC.element_to_be_clickable(self.USER_MENU)
         )
-        ActionChains(self.driver).move_to_element(user_button).perform()
+        ActionChains(self.driver).move_to_element(user_menu).perform()
+
+        if user_menu.get_dom_attribute("aria-expanded") != "true":
+            self.driver.execute_script("arguments[0].focus();", user_menu)
+
         self.wait5.until(
             EC.visibility_of_element_located(self.USER_MENU_DROPDOWN)
         )
@@ -60,6 +63,10 @@ class HeaderComponent(BaseComponent):
         return self
 
     def close_user_menu(self):
+        user_menu = self.wait5.until(
+            EC.element_to_be_clickable(self.USER_MENU)
+        )
+        self.driver.execute_script("arguments[0].blur();", user_menu)
         body = self.driver.find_element(By.TAG_NAME, "body")
         ActionChains(self.driver).move_to_element_with_offset(body, 5, 5).perform()
         self.wait5.until(
@@ -73,7 +80,7 @@ class HeaderComponent(BaseComponent):
 
     def get_user_menu_items(self) -> list[str]:
         items = self.wait5.until(
-            EC.visibility_of_all_elements_located(self.USER_MENU_DROPDOWN_ITEMS)
+            EC.visibility_of_all_elements_located((By.CSS_SELECTOR, "div[id^='tippy'] .jenkins-dropdown__item"))
         )
         return [item.text.splitlines()[0].strip() for item in items]
 
