@@ -84,8 +84,9 @@ class FolderConfigurationPage(BasePage):
 
         return self
 
-    def go_to_health_metrics(self):
-        self.hover_and_click_btn((By.XPATH, "(//button[contains(., 'Health metrics')])[2]"))
+    def go_to_health_metrics(self) -> Self:
+        btn = self.wait10.until(EC.element_to_be_clickable((By.XPATH, "(//button[contains(., 'Health metrics')])[2]")))
+        ActionChains(self.driver).move_to_element(btn).click().perform()
         self.wait10.until(
             EC.visibility_of_element_located((By.XPATH, "//button[@suffix='healthMetrics']")))
 

@@ -1,6 +1,5 @@
 from __future__ import annotations
 from functools import cached_property
-from common.ui_actions import UIActions
 from typing import TYPE_CHECKING
 
 from selenium.webdriver.common.by import By
@@ -31,10 +30,6 @@ class BasePage(BaseModel):
     def footer(self) -> FooterComponent:
         from pages.components.footer import FooterComponent
         return FooterComponent(self.driver)
-
-    @cached_property
-    def ui(self) -> UIActions:
-        return UIActions(self.driver, self.wait10)
 
     def refresh_page(self):
         self.driver.refresh()
@@ -105,9 +100,3 @@ class BasePage(BaseModel):
     def get_element_text(self, locator: tuple):
         element = self.wait10.until(EC.visibility_of_element_located(locator))
         return element.text.strip()
-
-    def hover_and_click_btn(self, locator):
-        btn = self.wait10.until(EC.element_to_be_clickable(locator))
-        ActionChains(self.driver).move_to_element(btn).click().perform()
-        return self
-

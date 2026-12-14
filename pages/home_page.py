@@ -14,6 +14,7 @@ from pages.base_project_page import BaseProjectPage
 from pages.pipeline_configuration_page import PipelineConfigurationPage
 from pages.build_history_page import BuildHistoryPage
 
+
 class HomePage(BasePage):
     NEW_ITEM_LINK = (By.XPATH, "//a[@href='/view/all/newJob']")
     MANAGE_JENKINS_LINK = (By.XPATH, "//a[contains(@id,'ManageJenkinsAction')]")
@@ -33,10 +34,7 @@ class HomePage(BasePage):
 
     PROJECT_TABLE = (By.ID, "projectstatus")
     PROJECT_LINKS = (By.XPATH, "//table[@id='projectstatus']//a[contains(@class,'jenkins-table__link')]")
-    JOB_NAME = (By.XPATH, "//*[@id='job_random_name']/td[3]/a/span")
 
-    DROPDOWN_CHEVRON = (By.XPATH, f"//*[@id='job_random_name']/td[3]/a/button")
-    DROPDOWN_CONFIGURE = (By.XPATH, "//*[@id='tippy-4']/div/div/div/a[2]")
     DROPDOWN_RENAME = (By.XPATH, "//div[starts-with(@id,'tippy')]//a[contains(@href,'confirm-rename')]")
     DROPDOWN_DELETE = (By.XPATH, "//div[starts-with(@id,'tippy')]//button[contains(.,'Delete')]")
 
@@ -161,7 +159,7 @@ class HomePage(BasePage):
         return RenamePage(self.driver)
 
     def click_project_context_menu_and_click_delete(self,project_name):
-        chevron_selector = (By.XPATH,f"//table[@id='projectstatus']//button[contains(@class, 'jenkins-menu-dropdown-chevron') "
+        chevron_selector = (By.XPATH, f"//table[@id='projectstatus']//button[contains(@class, 'jenkins-menu-dropdown-chevron') "
                             f"and contains(@data-href, '{project_name}')]")
         self.wait5.until(
             EC.element_to_be_clickable(chevron_selector)
@@ -192,17 +190,19 @@ class HomePage(BasePage):
     def is_project_absent(self, project_name: str) -> bool:
 
         try:
-            self.wait5.until(EC.invisibility_of_element_located((By.XPATH, f"//table[@id='projectstatus']//a[normalize-space(.)={project_name}]")))
+            self.wait5.until(
+                EC.invisibility_of_element_located((By.XPATH, f"//table[@id='projectstatus']//a[normalize-space(.)={project_name}]")))
             return True
         except TimeoutException:
             return False
 
-    def open_configuration_via_dropdown(self, job_name: str) -> PipelineConfigurationPage:
-        job_element = self.wait10.until(EC.visibility_of_element_located(self.JOB_NAME))
+    def open_configuration_via_dropdown(self) -> PipelineConfigurationPage:
+        job_element = self.wait10.until(
+            EC.visibility_of_element_located((By.XPATH, "//*[@id='job_random_name']/td[3]/a/span")))
         actions = ActionChains(self.driver)
         actions.move_to_element(job_element).perform()
-        self.wait10.until(EC.element_to_be_clickable(self.DROPDOWN_CHEVRON)).click()
-        self.wait10.until(EC.element_to_be_clickable(self.DROPDOWN_CONFIGURE)).click()
+        self.wait10.until(EC.element_to_be_clickable((By.XPATH, f"//*[@id='job_random_name']/td[3]/a/button"))).click()
+        self.wait10.until(EC.element_to_be_clickable((By.XPATH, "//*[@id='tippy-4']/div/div/div/a[2]"))).click()
         self.wait10.until(EC.url_contains("configure"))
         return PipelineConfigurationPage(self.driver)
 
@@ -254,6 +254,6 @@ class HomePage(BasePage):
 
     def click_build_history(self):
         self.wait5.until(
-            EC.element_to_be_clickable((By.XPATH,"//a[@href='/view/all/builds']"))
+            EC.element_to_be_clickable((By.XPATH, "//a[@href='/view/all/builds']"))
         ).click()
         return BuildHistoryPage(self.driver)
