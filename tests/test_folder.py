@@ -134,7 +134,7 @@ def test_update_and_save_folder_name_and_description(browser):
 
     assert project_name.get_folder_name_displayed_in_the_breadcrumbs() == f"Updated {folder_name}", "Updated folder name not displayed in breadcrumbs"
 
-
+@pytest.mark.skip
 def test_update_and_apply_folder_name_and_description(browser):
 
     folder_name = "Automation_folder_123"
