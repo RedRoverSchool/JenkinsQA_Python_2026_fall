@@ -7,6 +7,7 @@ from pages.base_page import BasePage
 from pages.error_page import ErrorPage
 
 class RenamePage(BasePage):
+    PAGE_LOCATOR = (By.NAME, "newName")
 
     def submit_new_name(self, new_name):
         input_field = self.driver.find_element(By.NAME, "newName")

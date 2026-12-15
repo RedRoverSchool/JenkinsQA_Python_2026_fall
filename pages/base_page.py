@@ -9,23 +9,31 @@ from common.base_model import BaseModel
 from common.project_utils import get_url
 
 if TYPE_CHECKING:
-    from pages.components.header import HeaderComponent
-    from pages.components.footer import FooterComponent
+    from pages.components.header_component import HeaderComponent
+    from pages.components.footer_component import FooterComponent
 
 
 class BasePage(BaseModel):
     USER_MENU_DROPDOWN = (By.CSS_SELECTOR, "[data-tippy-root] .jenkins-dropdown")
     DELETE_MODAL = (By.CSS_SELECTOR, "dialog[open], .jenkins-modal")
-    BODY = (By.TAG_NAME, "body")
+
+    PAGE_LOCATOR = None
+
+    def __init__(self, driver):
+        super().__init__(driver)
+        if self.PAGE_LOCATOR is not None:
+            self.wait10.until(
+                EC.visibility_of_element_located(self.PAGE_LOCATOR)
+            )
 
     @cached_property
     def header(self) -> HeaderComponent:
-        from pages.components.header import HeaderComponent
+        from pages.components.header_component import HeaderComponent
         return HeaderComponent(self.driver)
 
     @cached_property
     def footer(self) -> FooterComponent:
-        from pages.components.footer import FooterComponent
+        from pages.components.footer_component import FooterComponent
         return FooterComponent(self.driver)
 
     def refresh_page(self):
@@ -94,3 +102,6 @@ class BasePage(BaseModel):
         from pages.login_page import LoginPage
         return LoginPage(self.driver)
 
+    def get_element_text(self, locator: tuple):
+        element = self.wait10.until(EC.visibility_of_element_located(locator))
+        return element.text.strip()
