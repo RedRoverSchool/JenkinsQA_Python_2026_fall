@@ -45,7 +45,7 @@ def test_check_no_access_to_protected_page_after_logout(browser):
         .header
         .open_user_menu()
         .click_sign_out()
-        .goto_homepage_by_url()
+        .try_open_homepage_by_url()
     )
 
     assert "/login" in browser.current_url

@@ -244,10 +244,10 @@ def test_configure_build_periodically_with_valid_schedule(browser):
         .enter_build_periodically_schedule(schedule)
     )
 
-    configuration_page.click_save()
+    project_page = configuration_page.click_save()
 
     configuration_page = (
-        HomePage(browser)
+        project_page
         .header.goto_home_page()
         .click_project(PROJECT_NAME)
         .click_configuration()
@@ -278,10 +278,10 @@ def test_configure_poll_scm_with_valid_schedule(browser):
         .enter_poll_scm_schedule(schedule)
     )
 
-    configuration_page.click_save()
+    project_page = configuration_page.click_save()
 
     configuration_page = (
-        HomePage(browser)
+        project_page
         .header.goto_home_page()
         .click_project(PROJECT_NAME)
         .click_configuration()
@@ -308,10 +308,10 @@ def test_configure_build_after_other_projects_are_built(browser):
         .enable_build_after_projects()
     )
 
-    configuration_page.click_save()
+    project_page = configuration_page.click_save()
 
     configuration_page = (
-        HomePage(browser)
+        project_page
         .header.goto_home_page()
         .click_project(PROJECT_NAME)
         .click_configuration()
@@ -393,10 +393,10 @@ def test_multiple_post_build_actions_can_be_added(browser):
         )
     )
 
-    configuration_page.click_save()
+    project_page = configuration_page.click_save()
 
     configuration_page = (
-        HomePage(browser)
+        project_page
         .header.goto_home_page()
         .click_project(PROJECT_NAME)
         .click_configuration()
