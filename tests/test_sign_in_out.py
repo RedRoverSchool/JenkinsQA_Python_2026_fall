@@ -62,7 +62,9 @@ def test_successful_login(browser):
         .login(get_user_name(), get_password())
     )
 
-    assert home_page.is_new_item_displayed(), ("Кнопка 'New Item' не отображается. Возможно, логин неверный.")
+    assert home_page.is_new_item_displayed(), (
+        "Кнопка 'New Item' не отображается. Логин не выполнен."
+    )
 
 
 def test_login_with_invalid_credentials(browser):

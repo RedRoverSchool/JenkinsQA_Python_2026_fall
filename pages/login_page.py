@@ -6,7 +6,6 @@ from pages.base_page import BasePage
 
 
 class LoginPage(BasePage):
-
     HEADING = (By.XPATH, '//*[@id="main-panel"]/div/h1')
     USERNAME_LABEL = (By.XPATH, '//*[@id="main-panel"]/div/form/div[1]/label')
     PASSWORD_LABEL = (By.XPATH, '//*[@id="main-panel"]/div/form/div[2]/label')
@@ -15,9 +14,9 @@ class LoginPage(BasePage):
     USERNAME_INPUT = (By.ID, "j_username")
     PASSWORD_INPUT = (By.ID, "j_password")
     CHECKBOX = (By.ID, "remember_me")
-    SIGN_IN_BUTTON = (By.NAME, "Submit")
     SUBMIT_BUTTON = (By.NAME, "Submit")
-    PAGE_LOCATOR = (By.ID, "j_username")
+
+    PAGE_LOCATOR = USERNAME_INPUT
 
     ERROR_MESSAGE = (
         By.XPATH,
@@ -68,7 +67,7 @@ class LoginPage(BasePage):
 
     def click_sign_in_button(self):
         self.wait10.until(
-            EC.element_to_be_clickable(self.SIGN_IN_BUTTON)
+            EC.element_to_be_clickable(self.SUBMIT_BUTTON)
         ).click()
 
     def get_username_value(self) -> str:
@@ -103,7 +102,7 @@ class LoginPage(BasePage):
         return self.get_element_text(self.CHECKBOX_LABEL)
 
     def get_sign_in_button_text(self) -> str:
-        return self.get_element_text(self.SIGN_IN_BUTTON)
+        return self.get_element_text(self.SUBMIT_BUTTON)
 
     def is_heading_displayed(self) -> bool:
         return self.wait10.until(
@@ -142,22 +141,22 @@ class LoginPage(BasePage):
 
     def is_sign_in_button_displayed(self) -> bool:
         return self.wait10.until(
-            EC.visibility_of_element_located(self.SIGN_IN_BUTTON)
+            EC.visibility_of_element_located(self.SUBMIT_BUTTON)
         ).is_displayed()
 
     def is_username_input_enabled(self) -> bool:
         return self.wait10.until(
-            EC.visibility_of_element_located(self.USERNAME_INPUT)
+            EC.element_to_be_clickable(self.USERNAME_INPUT)
         ).is_enabled()
 
     def is_password_input_enabled(self) -> bool:
         return self.wait10.until(
-            EC.visibility_of_element_located(self.PASSWORD_INPUT)
+            EC.element_to_be_clickable(self.PASSWORD_INPUT)
         ).is_enabled()
 
     def is_checkbox_enabled(self) -> bool:
         return self.wait10.until(
-            EC.visibility_of_element_located(self.CHECKBOX)
+            EC.element_to_be_clickable(self.CHECKBOX)
         ).is_enabled()
 
     def is_checkbox_selected(self) -> bool:
@@ -167,7 +166,7 @@ class LoginPage(BasePage):
 
     def is_sign_in_button_enabled(self) -> bool:
         return self.wait10.until(
-            EC.visibility_of_element_located(self.SIGN_IN_BUTTON)
+            EC.element_to_be_clickable(self.SUBMIT_BUTTON)
         ).is_enabled()
 
     def is_any_error_or_dialog_displayed(self) -> bool:
