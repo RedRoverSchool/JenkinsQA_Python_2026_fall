@@ -7,26 +7,22 @@ from pages.rename_page import RenamePage
 
 
 class BaseProjectPage(BasePage):
-    HEADLINE_NAME = (By.XPATH, "//h1[contains(@class,'job-index-headline')]")
-    CONFIGURE_LINK = (By.XPATH, "//a[contains(@href,'/configure') and contains(@class,'task-link')]")
-    RENAME_LINK = (By.XPATH, "//a[contains(@href,'/confirm-rename')]")
-    DELETE_LINK = (By.XPATH, "//a[contains(@data-url,'doDelete')]")
 
     def get_item_name(self) -> str:
-        return self.driver.find_element(*self.HEADLINE_NAME).text
+        return self.driver.find_element(By.XPATH, "//h1[contains(@class,'job-index-headline')]").text
 
     def click_configure(self, config_page_class=None):
-        self.driver.find_element(*self.CONFIGURE_LINK).click()
+        self.driver.find_element(By.XPATH, "//a[contains(@href,'/configure') and contains(@class,'task-link')]").click()
         if config_page_class:
             return config_page_class(self.driver)
         return BaseConfigurationPage(self.driver)
 
     def click_rename(self) -> RenamePage:
-        self.driver.find_element(*self.RENAME_LINK).click()
+        self.driver.find_element(By.XPATH, "//a[contains(@href,'/confirm-rename')]").click()
         return RenamePage(self.driver)
 
     def click_delete(self):
-        self.driver.find_element(*self.DELETE_LINK).click()
+        self.driver.find_element(By.XPATH, "//a[contains(@data-url,'doDelete')]").click()
         return self
 
     def get_configuration_description(self) -> str:

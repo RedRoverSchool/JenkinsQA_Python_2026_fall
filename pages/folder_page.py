@@ -23,7 +23,9 @@ class FolderPage(BasePage):
         return self.driver.find_element(By.CLASS_NAME, "jenkins-breadcrumbs__list").text
 
     def get_folder_name_displayed_above_description(self) -> str:
-        text = self.driver.find_element(By.ID, "main-panel").text
+        text = self.wait5.until(
+            EC.visibility_of_element_located((By.ID, "main-panel"))
+        ).text
         for line in text.splitlines():
             if line.startswith("Folder name:"):
                 return line.strip()

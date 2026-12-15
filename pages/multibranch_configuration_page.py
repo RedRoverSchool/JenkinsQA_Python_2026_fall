@@ -9,9 +9,9 @@ class MultibranchConfigurationPage(BaseConfigurationPage):
     ADD_METRIC_BTN = (By.XPATH, "//button[@suffix='healthMetrics']")
     METRICS_DROPDOWN_MENU = (By.CSS_SELECTOR, "div[id^='tippy'] .jenkins-dropdown")
     METRICS_DROPDOWN_ITEMS = (By.CSS_SELECTOR, "div[id^='tippy'] .jenkins-dropdown__item")
-    CHILD_NAME_INPUT = (By.XPATH, "//input[@name='_.childName']")
     RECURSIVE_CHECKBOX = (By.XPATH, "//input[@name='_.recursive']")
-    PRIMARY_BRANCH_METRIC = (By.XPATH, "//div[contains(@descriptorid,'PrimaryBranchHealthMetric')]")
+
+    PAGE_LOCATOR = (By.NAME, "Submit")
 
     def open_health_metrics_dropdown(self):
         health_metrics_btn = self.wait5.until(
@@ -70,7 +70,7 @@ class MultibranchConfigurationPage(BaseConfigurationPage):
 
     def is_child_name_input_displayed(self) -> bool:
         return self.wait5.until(
-            EC.visibility_of_element_located(self.CHILD_NAME_INPUT)
+            EC.visibility_of_element_located((By.XPATH, "//input[@name='_.childName']"))
         ).is_displayed()
 
     def is_recursive_checkbox_displayed(self) -> bool:
@@ -85,7 +85,7 @@ class MultibranchConfigurationPage(BaseConfigurationPage):
 
     def is_primary_branch_metric_displayed(self) -> bool:
         return self.wait5.until(
-            EC.visibility_of_element_located(self.PRIMARY_BRANCH_METRIC)
+            EC.visibility_of_element_located((By.XPATH, "//div[contains(@descriptorid,'PrimaryBranchHealthMetric')]"))
         ).is_displayed()
 
     def is_add_metric_btn_enabled(self) -> bool:

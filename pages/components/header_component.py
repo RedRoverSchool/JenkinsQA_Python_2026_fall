@@ -41,10 +41,7 @@ class HeaderComponent(BaseComponent):
         self.wait5.until(
             EC.element_to_be_clickable(self.JENKINS_LOGO)
         ).click()
-        self.wait10.until(
-            EC.visibility_of_element_located((By.XPATH, "//*[@id='main-panel']//*[@id='projectstatus' "
-                                                       "or contains(@class, 'empty-state-block')]"))
-        )
+
         return HomePage(self.driver)
 
     def open_user_menu(self):
