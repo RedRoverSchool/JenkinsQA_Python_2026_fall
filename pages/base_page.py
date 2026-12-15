@@ -79,26 +79,4 @@ class BasePage(BaseModel):
         self.driver.get(get_url())
         return HomePage(self.driver)
 
-    def open_user_action_menu(self):
-        user_menu_button = self.driver.find_element(By.ID, "root-action-UserAction")
-        ActionChains(self.driver).move_to_element(user_menu_button).perform()
-        self.wait5.until(EC.visibility_of_element_located(self.USER_MENU_DROPDOWN))
-        return self
-
-    def is_user_action_menu_displayed(self) -> bool:
-        elements = self.driver.find_elements(*self.USER_MENU_DROPDOWN)
-        return bool(elements) and elements[0].is_displayed()
-
-    def close_user_action_menu(self):
-        body = self.driver.find_element(By.TAG_NAME, "body")
-        ActionChains(self.driver).move_to_element_with_offset(body, 5, 5).perform()
-        self.wait5.until(EC.invisibility_of_element_located(self.USER_MENU_DROPDOWN))
-        return self
-
-    def click_sign_out_via_dropdown(self):
-        self.open_user_action_menu()
-        self.driver.find_element(By.XPATH, '//a[@href="/logout"]').click()
-        self.wait5.until(EC.url_contains("login"))
-        from pages.login_page import LoginPage
-        return LoginPage(self.driver)
 
