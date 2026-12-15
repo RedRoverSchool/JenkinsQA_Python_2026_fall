@@ -9,23 +9,31 @@ from common.base_model import BaseModel
 from common.project_utils import get_url
 
 if TYPE_CHECKING:
-    from pages.components.header import HeaderComponent
-    from pages.components.footer import FooterComponent
+    from pages.components.header_component import HeaderComponent
+    from pages.components.footer_component import FooterComponent
 
 
 class BasePage(BaseModel):
     USER_MENU_DROPDOWN = (By.CSS_SELECTOR, "[data-tippy-root] .jenkins-dropdown")
     DELETE_MODAL = (By.CSS_SELECTOR, "dialog[open], .jenkins-modal")
-    BODY = (By.TAG_NAME, "body")
+
+    PAGE_LOCATOR = None
+
+    def __init__(self, driver):
+        super().__init__(driver)
+        if self.PAGE_LOCATOR is not None:
+            self.wait10.until(
+                EC.visibility_of_element_located(self.PAGE_LOCATOR)
+            )
 
     @cached_property
     def header(self) -> HeaderComponent:
-        from pages.components.header import HeaderComponent
+        from pages.components.header_component import HeaderComponent
         return HeaderComponent(self.driver)
 
     @cached_property
     def footer(self) -> FooterComponent:
-        from pages.components.footer import FooterComponent
+        from pages.components.footer_component import FooterComponent
         return FooterComponent(self.driver)
 
     def refresh_page(self):
@@ -70,29 +78,6 @@ class BasePage(BaseModel):
         from pages.home_page import HomePage
         self.driver.get(get_url())
         return HomePage(self.driver)
-
-    def open_user_action_menu(self):
-        user_menu_button = self.driver.find_element(By.ID, "root-action-UserAction")
-        ActionChains(self.driver).move_to_element(user_menu_button).perform()
-        self.wait5.until(EC.visibility_of_element_located(self.USER_MENU_DROPDOWN))
-        return self
-
-    def is_user_action_menu_displayed(self) -> bool:
-        elements = self.driver.find_elements(*self.USER_MENU_DROPDOWN)
-        return bool(elements) and elements[0].is_displayed()
-
-    def close_user_action_menu(self):
-        body = self.driver.find_element(By.TAG_NAME, "body")
-        ActionChains(self.driver).move_to_element_with_offset(body, 5, 5).perform()
-        self.wait5.until(EC.invisibility_of_element_located(self.USER_MENU_DROPDOWN))
-        return self
-
-    def click_sign_out_via_dropdown(self):
-        self.open_user_action_menu()
-        self.driver.find_element(By.XPATH, '//a[@href="/logout"]').click()
-        self.wait5.until(EC.url_contains("login"))
-        from pages.login_page import LoginPage
-        return LoginPage(self.driver)
 
     def get_element_text(self, locator: tuple):
         element = self.wait10.until(EC.visibility_of_element_located(locator))

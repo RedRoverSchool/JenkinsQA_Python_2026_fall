@@ -1,5 +1,7 @@
 from selenium.webdriver.common.by import By
 from selenium.webdriver.support import expected_conditions as EC
+
+from common.project_utils import get_url
 from pages.base_page import BasePage
 
 
@@ -7,6 +9,12 @@ class LoginPage(BasePage):
     USERNAME_INPUT = (By.ID, "j_username")
     PASSWORD_INPUT = (By.ID, "j_password")
     SUBMIT_BUTTON = (By.NAME, "Submit")
+
+    PAGE_LOCATOR = (By.ID, "j_username")
+
+    def try_open_homepage_by_url(self):
+        self.driver.get(get_url())
+        return LoginPage(self.driver)
 
     def login(self, username: str, password: str):
         self.wait10.until(
