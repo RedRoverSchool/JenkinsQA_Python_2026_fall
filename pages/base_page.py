@@ -14,9 +14,7 @@ if TYPE_CHECKING:
 
 
 class BasePage(BaseModel):
-    BREADCRUMBS = (By.CLASS_NAME, "jenkins-breadcrumbs__list")
     USER_MENU_DROPDOWN = (By.CSS_SELECTOR, "[data-tippy-root] .jenkins-dropdown")
-    BODY = (By.TAG_NAME, "body")
     DELETE_MODAL = (By.CSS_SELECTOR, "dialog[open], .jenkins-modal")
 
     PAGE_LOCATOR = None
