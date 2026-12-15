@@ -14,7 +14,6 @@ if TYPE_CHECKING:
 
 
 class BasePage(BaseModel):
-    USER_MENU_DROPDOWN = (By.CSS_SELECTOR, "[data-tippy-root] .jenkins-dropdown")
     DELETE_MODAL = (By.CSS_SELECTOR, "dialog[open], .jenkins-modal")
 
     PAGE_LOCATOR = None
