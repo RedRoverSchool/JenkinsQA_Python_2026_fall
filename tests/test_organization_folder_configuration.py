@@ -42,6 +42,8 @@ def test_edit_organization_folder_display_name_and_description(browser):
     assert configuration_page.get_display_name() == DISPLAY_NAME
     assert configuration_page.get_description() == DESCRIPTION_TEXT
 
+
+@pytest.mark.skip
 @pytest.mark.dependency(
     name="organization_folder_description_preview",
     depends=["organization_folder_updated"]

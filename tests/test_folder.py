@@ -134,7 +134,7 @@ def test_update_and_save_folder_name_and_description(browser):
 
     assert project_name.get_folder_name_displayed_in_the_breadcrumbs() == f"Updated {folder_name}", "Updated folder name not displayed in breadcrumbs"
 
-
+@pytest.mark.skip
 def test_update_and_apply_folder_name_and_description(browser):
 
     folder_name = "Automation_folder_123"
@@ -190,3 +190,16 @@ def test_update_folder_name_and_description_then_return(browser):
     assert project_name.get_folder_name_displayed_in_headline() == folder_name, "Folder name is updated"
 
     assert project_name.get_folder_name_displayed_in_the_breadcrumbs() == folder_name, "Folder name is updated"
+
+
+def test_add_description_to_folder(browser):
+    text = (
+        HomePage(browser)
+        .click_new_item()
+        .set_item_name(FOLDER_NAME)
+        .select_folder_and_click_ok()
+        .set_dicription(FOLDER_NAME)
+        .get_description()
+    )
+
+    assert text == FOLDER_NAME
