@@ -1,12 +1,11 @@
 import pytest
 from selenium import webdriver
-from selenium.webdriver.common.by import By
-
 from common.project_utils import get_browser, get_options, get_url
+from pages.login_page import LoginPage
 
 
 @pytest.fixture(scope="function")
-def unauthenticated_browser(request):
+def unauthenticated_browser():
     get_browser()
 
     try:
@@ -28,52 +27,31 @@ def unauthenticated_browser(request):
 
 
 def test_login_page_elements(unauthenticated_browser):
-    heading = unauthenticated_browser.find_element(
-        By.XPATH, '//*[@id="main-panel"]/div/h1'
-    )
-    assert heading.is_displayed()
-    assert heading.text == 'Sign in to Jenkins'
+    login_page = LoginPage(unauthenticated_browser)
 
-    username_label = unauthenticated_browser.find_element(
-        By.XPATH, '//*[@id="main-panel"]/div/form/div[1]/label'
-    )
-    assert username_label.is_displayed()
-    assert username_label.text == 'Username'
+    assert login_page.is_heading_displayed()
+    assert login_page.get_heading_text() == 'Sign in to Jenkins'
 
-    username_field = unauthenticated_browser.find_element(
-        By.ID, 'j_username'
-    )
-    assert username_field.is_displayed()
-    assert username_field.is_enabled()
+    assert login_page.is_username_label_displayed()
+    assert login_page.get_username_label_text() == 'Username'
 
-    password_label = unauthenticated_browser.find_element(
-        By.XPATH, '//*[@id="main-panel"]/div/form/div[2]/label'
-    )
-    assert password_label.is_displayed()
-    assert password_label.text in ['Password', 'Пароль']
+    assert login_page.is_username_input_displayed()
+    assert login_page.is_username_input_enabled()
 
-    password_field = unauthenticated_browser.find_element(
-        By.ID, 'j_password'
-    )
-    assert password_field.is_displayed()
-    assert password_field.is_enabled()
+    assert login_page.is_password_label_displayed()
+    assert login_page.get_password_label_text() in ['Password', 'Пароль']
 
-    checkbox_label = unauthenticated_browser.find_element(
-        By.XPATH, '//*[@id="main-panel"]/div/form/div[3]/label'
-    )
-    assert checkbox_label.is_displayed()
-    assert checkbox_label.text == 'Keep me signed in'
+    assert login_page.is_password_input_displayed()
+    assert login_page.is_password_input_enabled()
 
-    checkbox = unauthenticated_browser.find_element(
-        By.ID, 'remember_me'
-    )
-    assert checkbox.is_displayed()
-    assert checkbox.is_enabled()
-    assert not checkbox.is_selected()
+    assert login_page.is_checkbox_label_displayed()
+    assert login_page.get_checkbox_label_text() == 'Keep me signed in'
 
-    sign_in_button = unauthenticated_browser.find_element(
-        By.NAME, 'Submit'
-    )
-    assert sign_in_button.is_displayed()
-    assert sign_in_button.text == 'Sign in'
-    assert sign_in_button.is_enabled()
+    assert login_page.is_checkbox_displayed()
+    assert login_page.is_checkbox_enabled()
+    assert not login_page.is_checkbox_selected()
+
+    assert login_page.is_sign_in_button_displayed()
+    assert login_page.get_sign_in_button_text() == 'Sign in'
+    assert login_page.is_sign_in_button_enabled()
+
