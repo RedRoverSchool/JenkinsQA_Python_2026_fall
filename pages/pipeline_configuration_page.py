@@ -1,17 +1,17 @@
 from __future__ import annotations
+
 from enum import Enum
+from typing import Self
+
 from selenium.webdriver import Keys
-from typing import TYPE_CHECKING, Self
 from selenium.webdriver.common.by import By
-from pages.base_page import BasePage
 from selenium.webdriver.support import expected_conditions as EC
 
-if TYPE_CHECKING:
-    from pages.pipeline_page import PipelinePage
+from pages import pipeline_page
+from pages.base_page import BasePage
 
 
 class PipelineConfigurationPage(BasePage):
-    DESCRIPTION_FLD = (By.XPATH, "//textarea[@name='description']")
 
     TRIGGERS_TITLE = (By.XPATH, "//div[contains(@class, 'jenkins-section__title') and normalize-space()='Triggers']")
 
@@ -28,16 +28,13 @@ class PipelineConfigurationPage(BasePage):
     SCM_TRIGGER_HELP = (By.CSS_SELECTOR, "a[helpURL='/descriptor/hudson.triggers.SCMTrigger/help']")
     REMOTE_TRIGGER_HELP = (By.CSS_SELECTOR, "a[helpURL='/help/project-config/triggerRemotely.html']")
 
-
-    def click_save(self) -> PipelinePage:
-        from pages.pipeline_page import PipelinePage
-
+    def click_save(self) -> pipeline_page.PipelinePage:
         self.driver.find_element(By.NAME, "Submit").click()
 
         # wait new page
         self.wait2.until(EC.element_to_be_clickable((By.CSS_SELECTOR, "a[href$=configure]")))
 
-        return PipelinePage(self.driver)
+        return pipeline_page.PipelinePage(self.driver)
 
     class ClickOnLeftSideSection(Enum):
         GENERAL = "General"
@@ -83,8 +80,10 @@ class PipelineConfigurationPage(BasePage):
 
         return self
 
-    def get_description_value(self):
-        desc = self.driver.find_element(*self.DESCRIPTION_FLD)
+    def get_description_value(self) -> str:
+        desc = self.wait10.until(
+            EC.visibility_of_element_located((By.XPATH, "//textarea[@name='description']"))
+        )
         return desc.get_attribute("value")
 
     def is_configuration_page_opened(self, item_name: str) -> bool:
@@ -107,3 +106,12 @@ class PipelineConfigurationPage(BasePage):
             if not (checkbox.is_displayed() and help_icon.is_displayed() and help_icon.text.strip() == "?"):
                 return False
         return True
+
+    def set_description(self, text: str) -> PipelineConfigurationPage:
+        description = self.wait10.until(
+            EC.visibility_of_element_located((By.XPATH, "//textarea[@name='description']"))
+        )
+        description.clear()
+        description.send_keys(text)
+
+        return self

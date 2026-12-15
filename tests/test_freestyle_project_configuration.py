@@ -24,7 +24,7 @@ def test_create_project_and_access_enable_disable_option(browser):
         .click_new_item()
         .set_item_name(PROJECT_NAME)
         .select_freestyle_and_click_ok()
-        .goto_home_page()
+        .header.goto_home_page()
         .click_project(PROJECT_NAME)
         .click_configuration()
     )
@@ -39,7 +39,7 @@ def test_create_project_and_access_enable_disable_option(browser):
 def test_disable_freestyle_project(browser):
     project_page = (
         HomePage(browser)
-        .goto_home_page()
+        .header.goto_home_page()
         .click_project(PROJECT_NAME)
         .click_configuration()
         .disable_project()
@@ -53,7 +53,7 @@ def test_disable_freestyle_project(browser):
 def test_save_freestyle_project_disabled_state(browser):
     project_page = (
         HomePage(browser)
-        .goto_home_page()
+        .header.goto_home_page()
         .click_project(PROJECT_NAME)
         .refresh_page()
     )
@@ -66,7 +66,7 @@ def test_save_freestyle_project_disabled_state(browser):
 def test_enable_disabled_freestyle_project(browser):
     project_page = (
         HomePage(browser)
-        .goto_home_page()
+        .header.goto_home_page()
         .click_project(PROJECT_NAME)
         .enable_project()
     )
@@ -82,7 +82,7 @@ def test_enable_disabled_freestyle_project(browser):
 def test_environment_options_are_available(browser):
     configuration_page = (
         HomePage(browser)
-        .goto_home_page()
+        .header.goto_home_page()
         .click_project(PROJECT_NAME)
         .click_configuration()
         .click_environment()
@@ -95,7 +95,7 @@ def test_environment_options_are_available(browser):
 def test_create_project_without_environment_settings(browser):
     configuration_page = (
         HomePage(browser)
-        .goto_home_page()
+        .header.goto_home_page()
         .click_project(PROJECT_NAME)
         .click_configuration()
         .click_environment()
@@ -111,7 +111,7 @@ def test_create_project_without_environment_settings(browser):
 def test_scm_types_are_displayed(browser):
     configuration_page = (
         HomePage(browser)
-        .goto_home_page()
+        .header.goto_home_page()
         .click_project(PROJECT_NAME)
         .click_configuration()
         .click_scm()
@@ -128,7 +128,7 @@ def test_scm_types_are_displayed(browser):
 def test_git_scm_fields_are_displayed_when_git_is_selected(browser):
     configuration_page = (
         HomePage(browser)
-        .goto_home_page()
+        .header.goto_home_page()
         .click_project(PROJECT_NAME)
         .click_configuration()
         .click_scm()
@@ -146,7 +146,7 @@ def test_error_message_for_invalid_git_repository_url(browser):
 
     configuration_page = (
         HomePage(browser)
-        .goto_home_page()
+        .header.goto_home_page()
         .click_project(PROJECT_NAME)
         .click_configuration()
         .click_scm()
@@ -164,7 +164,7 @@ def test_error_message_for_invalid_git_repository_url(browser):
 def test_build_triggers_options_are_available(browser):
     configuration_page = (
         HomePage(browser)
-        .goto_home_page()
+        .header.goto_home_page()
         .click_project(PROJECT_NAME)
         .click_configuration()
         .click_build_triggers()
@@ -183,7 +183,7 @@ def test_build_triggers_options_are_available(browser):
 def test_build_triggers_are_disabled_by_default(browser):
     configuration_page = (
         HomePage(browser)
-        .goto_home_page()
+        .header.goto_home_page()
         .click_project(PROJECT_NAME)
         .click_configuration()
         .click_build_triggers()
@@ -204,19 +204,14 @@ def test_configure_remote_build_trigger_with_authentication_token(browser):
 
     configuration_page = (
         HomePage(browser)
-        .goto_home_page()
+        .header.goto_home_page()
         .click_project(PROJECT_NAME)
         .click_configuration()
         .click_build_triggers()
         .enable_remote_build_trigger()
         .enter_authentication_token(token)
-    )
-
-    configuration_page.click_save()
-
-    configuration_page = (
-        HomePage(browser)
-        .goto_home_page()
+        .click_save()
+        .header.goto_home_page()
         .click_project(PROJECT_NAME)
         .click_configuration()
         .click_build_triggers()
@@ -236,7 +231,7 @@ def test_configure_build_periodically_with_valid_schedule(browser):
 
     configuration_page = (
         HomePage(browser)
-        .goto_home_page()
+        .header.goto_home_page()
         .click_project(PROJECT_NAME)
         .click_configuration()
         .click_build_triggers()
@@ -244,11 +239,11 @@ def test_configure_build_periodically_with_valid_schedule(browser):
         .enter_build_periodically_schedule(schedule)
     )
 
-    configuration_page.click_save()
+    project_page = configuration_page.click_save()
 
     configuration_page = (
-        HomePage(browser)
-        .goto_home_page()
+        project_page
+        .header.goto_home_page()
         .click_project(PROJECT_NAME)
         .click_configuration()
         .click_build_triggers()
@@ -270,7 +265,7 @@ def test_configure_poll_scm_with_valid_schedule(browser):
 
     configuration_page = (
         HomePage(browser)
-        .goto_home_page()
+        .header.goto_home_page()
         .click_project(PROJECT_NAME)
         .click_configuration()
         .click_build_triggers()
@@ -278,11 +273,11 @@ def test_configure_poll_scm_with_valid_schedule(browser):
         .enter_poll_scm_schedule(schedule)
     )
 
-    configuration_page.click_save()
+    project_page = configuration_page.click_save()
 
     configuration_page = (
-        HomePage(browser)
-        .goto_home_page()
+        project_page
+        .header.goto_home_page()
         .click_project(PROJECT_NAME)
         .click_configuration()
         .click_build_triggers()
@@ -301,18 +296,18 @@ def test_configure_poll_scm_with_valid_schedule(browser):
 def test_configure_build_after_other_projects_are_built(browser):
     configuration_page = (
         HomePage(browser)
-        .goto_home_page()
+        .header.goto_home_page()
         .click_project(PROJECT_NAME)
         .click_configuration()
         .click_build_triggers()
         .enable_build_after_projects()
     )
 
-    configuration_page.click_save()
+    project_page = configuration_page.click_save()
 
     configuration_page = (
-        HomePage(browser)
-        .goto_home_page()
+        project_page
+        .header.goto_home_page()
         .click_project(PROJECT_NAME)
         .click_configuration()
         .click_build_triggers()
@@ -344,7 +339,7 @@ def test_configure_build_after_other_projects_are_built(browser):
 def test_build_triggers_helper_tooltips(browser):
     configuration_page = (
         HomePage(browser)
-        .goto_home_page()
+        .header.goto_home_page()
         .click_project(PROJECT_NAME)
         .click_configuration()
         .click_build_triggers()
@@ -364,7 +359,7 @@ def test_build_triggers_helper_tooltips(browser):
 def test_post_build_actions_options_are_available(browser):
     configuration_page = (
         HomePage(browser)
-        .goto_home_page()
+        .header.goto_home_page()
         .click_project(PROJECT_NAME)
         .click_configuration()
         .click_post_build_actions()
@@ -384,7 +379,7 @@ def test_post_build_actions_options_are_available(browser):
 def test_multiple_post_build_actions_can_be_added(browser):
     configuration_page = (
         HomePage(browser)
-        .goto_home_page()
+        .header.goto_home_page()
         .click_project(PROJECT_NAME)
         .click_configuration()
         .click_post_build_actions()
@@ -393,11 +388,11 @@ def test_multiple_post_build_actions_can_be_added(browser):
         )
     )
 
-    configuration_page.click_save()
+    project_page = configuration_page.click_save()
 
     configuration_page = (
-        HomePage(browser)
-        .goto_home_page()
+        project_page
+        .header.goto_home_page()
         .click_project(PROJECT_NAME)
         .click_configuration()
     )
@@ -412,7 +407,7 @@ def test_multiple_post_build_actions_can_be_added(browser):
 def test_save_apply_buttons_are_available(browser):
     configuration_page = (
         HomePage(browser)
-        .goto_home_page()
+        .header.goto_home_page()
         .click_project(PROJECT_NAME)
         .click_configuration()
     )
@@ -427,7 +422,7 @@ def test_save_apply_buttons_are_available(browser):
 def test_save_project_configuration(browser):
     project_page = (
         HomePage(browser)
-        .goto_home_page()
+        .header.goto_home_page()
         .click_project(PROJECT_NAME)
         .click_configuration()
         .enter_description(SAVE_DESCRIPTION)
@@ -447,7 +442,7 @@ def test_save_project_configuration(browser):
 def test_apply_project_configuration(browser):
     configuration_page = (
         HomePage(browser)
-        .goto_home_page()
+        .header.goto_home_page()
         .click_project(PROJECT_NAME)
         .click_configuration()
         .enter_description(APPLY_DESCRIPTION)

@@ -16,7 +16,7 @@ def created_multibranch_pipeline(browser):
         .click_new_item()
         .set_item_name(PIPELINE_NAME)
         .select_multibranch_and_click_ok()
-        .goto_home_page()
+        .header.goto_home_page()
     )
     return PIPELINE_NAME
 
@@ -32,7 +32,7 @@ def test_return_to_the_dashboard_without_creating_multibranch_pipeline(browser):
         .click_new_item()
         .set_item_name(PIPELINE_NAME)
         .select_multibranch()
-        .goto_home_page()
+        .header.goto_home_page()
     )
 
     welcome_title = page.get_welcome_title()
@@ -220,7 +220,6 @@ def test_all_health_metrics_are_added(browser, wait5, created_multibranch_pipeli
     )
 
     assert not configuration_page.is_add_metric_btn_enabled()
-
 
 def test_delete_multibranch_pipeline_via_side_panel(browser, created_multibranch_pipeline):
     project_name = created_multibranch_pipeline

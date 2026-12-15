@@ -1,9 +1,9 @@
-
 from selenium.webdriver.common.by import By
 from selenium.webdriver.support import expected_conditions as EC
 
-from pages.base_page import BasePage
 from common.project_utils import get_url
+from pages.base_page import BasePage
+
 
 class LoginPage(BasePage):
 
@@ -25,16 +25,16 @@ class LoginPage(BasePage):
     )
 
     def login(self, username: str, password: str):
-        self.wait10.until(
+        self.wait5.until(
             EC.visibility_of_element_located(self.USERNAME_INPUT)
         ).send_keys(username)
 
-        self.wait10.until(
+        self.wait5.until(
             EC.visibility_of_element_located(self.PASSWORD_INPUT)
         ).send_keys(password)
 
-        self.wait10.until(
-            EC.element_to_be_clickable(self.SIGN_IN_BUTTON)
+        self.wait5.until(
+            EC.element_to_be_clickable(self.SUBMIT_BUTTON)
         ).click()
 
         self.wait10.until(lambda driver: "login" not in driver.current_url)
@@ -50,12 +50,15 @@ class LoginPage(BasePage):
         self.wait5.until(
             EC.visibility_of_element_located(self.USERNAME_INPUT)
         ).send_keys(username)
+
         self.wait5.until(
             EC.visibility_of_element_located(self.PASSWORD_INPUT)
         ).send_keys(password)
+
         self.wait5.until(
             EC.element_to_be_clickable(self.SUBMIT_BUTTON)
         ).click()
+
         return self
 
     def click_checkbox(self):

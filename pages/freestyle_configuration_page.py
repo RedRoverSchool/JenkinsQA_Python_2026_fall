@@ -1,178 +1,77 @@
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, Self
+from typing import Self
 
+from selenium.webdriver import Keys
 from selenium.webdriver.common.by import By
 from selenium.webdriver.support import expected_conditions as EC
 
+from pages import freestyle_project_page as project_page
 from pages.base_page import BasePage
-
-if TYPE_CHECKING:
-    from pages.freestyle_project_page import FreestyleProjectPage
 
 
 class FreestyleConfigurationPage(BasePage):
-    ENVIRONMENT_BUTTON = (
-        By.XPATH,
-        "//button[.//span[normalize-space()='Environment']]"
-    )
-    ENVIRONMENT_OPTIONS = [
-        (By.ID, "cb18"),
-        (By.ID, "cb19"),
-        (By.ID, "cb21"),
-        (By.ID, "cb22"),
-        (By.ID, "cb23"),
-        (By.NAME, "hudson-tasks-AntWrapper"),
-    ]
-
-    SCM_BUTTON = (
-        By.XPATH,
-        "//button[.//span[normalize-space()='Source Code Management']]"
-    )
-    SCM_OPTIONS = [
-        (By.CSS_SELECTOR, "label[for='radio-block-0']"),
-        (By.CSS_SELECTOR, "label[for='radio-block-1']"),
-    ]
-    GIT_OPTION = (By.CSS_SELECTOR, "label[for='radio-block-1']")
-    GIT_FIELDS = [
-        (By.CSS_SELECTOR, "input[name='_.url']"),
-        (By.CSS_SELECTOR, "select[name='_.credentialsId']"),
-        (By.CSS_SELECTOR, "input[name='_.name'][default='*/master']"),
-    ]
-    REPOSITORY_URL = (By.CSS_SELECTOR, "input[name='_.url']")
-    GIT_ERROR_MESSAGE = (
-        By.XPATH,
-        "//div[contains(@class, 'error') and contains(., 'Failed to connect to repository')]"
-    )
-
-    BUILD_TRIGGERS_BUTTON = (
-        By.XPATH,
-        "//div[contains(@class, 'jenkins-section__title') and normalize-space()='Triggers']"
-    )
-    BUILD_TRIGGER_OPTIONS = [
-        (By.ID, "cb13"),
-        (By.ID, "cb14"),
-        (By.ID, "cb15"),
-        (By.ID, "cb16"),
-        (By.ID, "cb17"),
-    ]
-    REMOTE_BUILD_TRIGGER = (By.ID, "cb13")
-    REMOTE_BUILD_TRIGGER_LABEL = (
-        By.XPATH,
-        "//span[contains(@class, 'jenkins-checkbox')][.//input[@id='cb13']]//label"
-    )
-    AUTH_TOKEN_FIELD = (By.NAME, "authToken")
-
-    BUILD_PERIODICALLY = (By.ID, "cb15")
-    BUILD_PERIODICALLY_SCHEDULE = (
-        By.CSS_SELECTOR,
-        "textarea[name='_.spec']"
-    )
-    POLL_SCM = (By.ID, "cb17")
-    POLL_SCM_LABEL = (
-        By.XPATH,
-        "//label[contains(., 'Poll SCM')]"
-    )
-    POLL_SCM_SCHEDULE = (
-        By.XPATH,
-        "//label[contains(., 'Poll SCM')]/following::textarea[1]"
-    )
-    BUILD_AFTER_PROJECTS = (By.ID, "cb14")
-    BUILD_AFTER_PROJECTS_LABEL = (
-        By.XPATH,
-        "//label[contains(., 'Build after other projects are built')]"
-    )
-    PROJECTS_TO_WATCH = (By.NAME, "_.upstreamProjects")
-    SUCCESS_THRESHOLD = (
-        By.CSS_SELECTOR,
-        "input[name='ReverseBuildTrigger.threshold'][value='SUCCESS']"
-    )
-    UNSTABLE_THRESHOLD = (
-        By.XPATH,
-        "//div[contains(@class, 'jenkins-radio')][.//input[@value='UNSTABLE']]/label"
-    )
-    FAILURE_THRESHOLD = (
-        By.XPATH,
-        "//div[contains(@class, 'jenkins-radio')][.//input[@value='FAILURE']]/label"
-    )
-    ABORTED_THRESHOLD = (
-        By.XPATH,
-        "//div[contains(@class, 'jenkins-radio')][.//input[@value='ABORTED']]/label"
-    )
-    BUILD_PERIODICALLY_HELP = (
-        By.CSS_SELECTOR,
-        "a[aria-label='Help for feature: Build periodically']"
-    )
-    POLL_SCM_HELP = (
-        By.CSS_SELECTOR,
-        "a[aria-label='Help for feature: Poll SCM']"
-    )
-    BUILD_AFTER_PROJECTS_HELP = (
-        By.CSS_SELECTOR,
-        "a[aria-label='Help for feature: Build after other projects are built']"
-    )
-    POST_BUILD_ACTIONS_BUTTON = (
-        By.XPATH,
-        "//button[.//span[normalize-space()='Post-build Actions']]"
-    )
-    ADD_POST_BUILD_ACTION_BUTTON = (
-        By.CSS_SELECTOR,
-        "button.hetero-list-add[suffix='publisher']"
-    )
-    POST_BUILD_ACTION_ITEMS = (
-        By.CSS_SELECTOR,
-        "button.jenkins-dropdown__item"
-    )
-    SAVE_BUTTON = (By.CSS_SELECTOR, "button[name='Submit'][value='Save']")
-    APPLY_BUTTON = (By.CSS_SELECTOR, "button[name='Apply']")
-    DESCRIPTION_FIELD = (By.NAME, "description")
-
-    GENERAL_SECTION_TITLE = (By.ID, "47-65-6e-65-72-61-6c")
-    DISCARD_OLD_BUILDS_CHECKBOX = (By.ID, "cb2")
-    GITHUB_PROJECT_CHECKBOX = (By.ID, "cb3")
-    PARAMETERIZED_CHECKBOX = (By.ID, "cb4")
-    THROTTLE_BUILDS_CHECKBOX = (By.ID, "cb5")
-    EXECUTE_CONCURRENT_BUILDS_CHECKBOX = (By.ID, "cb6")
-    STRATEGY_DROPDOWN = (By.CSS_SELECTOR, "select.jenkins-select__input.dropdownList")
-    DAYS_TO_KEEP_BUILDS_FIELD = (By.NAME, "_.daysToKeepStr")
-    MAX_BUILDS_TO_KEEP_FIELD = (By.NAME, "_.numToKeepStr")
-
     def click_environment(self) -> FreestyleConfigurationPage:
         self.wait10.until(
-            EC.element_to_be_clickable(self.ENVIRONMENT_BUTTON)
+            EC.element_to_be_clickable(
+                (By.XPATH, "//button[.//span[normalize-space()='Environment']]")
+            )
         ).click()
 
         return self
 
     def are_environment_options_displayed(self) -> bool:
+        environment_options = [
+            (By.ID, "cb18"),
+            (By.ID, "cb19"),
+            (By.ID, "cb21"),
+            (By.ID, "cb22"),
+            (By.ID, "cb23"),
+            (By.NAME, "hudson-tasks-AntWrapper"),
+        ]
+
         return all(
             self.wait10.until(
                 EC.visibility_of_element_located(locator)
             ).is_displayed()
-            for locator in self.ENVIRONMENT_OPTIONS
+            for locator in environment_options
         )
 
     def are_environment_options_unselected(self) -> bool:
+        environment_options = [
+            (By.ID, "cb18"),
+            (By.ID, "cb19"),
+            (By.ID, "cb21"),
+            (By.ID, "cb22"),
+            (By.ID, "cb23"),
+            (By.NAME, "hudson-tasks-AntWrapper"),
+        ]
+
         return all(
-            not self.wait10.until(
-                EC.visibility_of_element_located(locator)
-            ).is_selected()
-            for locator in self.ENVIRONMENT_OPTIONS
+            not self.driver.find_element(*locator).is_selected()
+            for locator in environment_options
         )
 
-    def click_scm(self) -> FreestyleConfigurationPage:
+    def click_scm(self) -> Self:
         self.wait10.until(
-            EC.element_to_be_clickable(self.SCM_BUTTON)
+            EC.element_to_be_clickable(
+                (By.XPATH, "//button[.//span[normalize-space()='Source Code Management']]")
+            )
         ).click()
 
         return self
 
     def are_scm_options_displayed(self) -> bool:
+        scm_options = [
+            (By.CSS_SELECTOR, "label[for='radio-block-0']"),
+            (By.CSS_SELECTOR, "label[for='radio-block-1']"),
+        ]
+
         return all(
             self.wait10.until(
                 EC.visibility_of_element_located(locator)
             ).is_displayed()
-            for locator in self.SCM_OPTIONS
+            for locator in scm_options
         )
 
     def is_none_scm_selected(self) -> bool:
@@ -180,44 +79,62 @@ class FreestyleConfigurationPage(BasePage):
             EC.presence_of_element_located((By.ID, "radio-block-0"))
         ).is_selected()
 
-    def select_git_scm(self) -> FreestyleConfigurationPage:
+    def select_git_scm(self) -> Self:
         self.wait10.until(
-            EC.element_to_be_clickable(self.GIT_OPTION)
+            EC.element_to_be_clickable(
+                (By.CSS_SELECTOR, "label[for='radio-block-1']")
+            )
         ).click()
 
         return self
 
     def are_git_fields_displayed(self) -> bool:
+        git_fields = [
+            (By.CSS_SELECTOR, "input[name='_.url']"),
+            (By.CSS_SELECTOR, "select[name='_.credentialsId']"),
+            (By.CSS_SELECTOR, "input[name='_.name'][default='*/master']"),
+        ]
+
         return all(
             self.wait10.until(
                 EC.visibility_of_element_located(locator)
             ).is_displayed()
-            for locator in self.GIT_FIELDS
+            for locator in git_fields
         )
 
-    def enter_repository_url(self, repository_url: str) -> FreestyleConfigurationPage:
-        url_field = self.wait10.until(
-            EC.visibility_of_element_located(self.REPOSITORY_URL)
+    def enter_repository_url(self, url: str) -> Self:
+        repository_url_field = self.wait10.until(
+            EC.visibility_of_element_located(
+                (By.CSS_SELECTOR, "input[name='_.url']")
+            )
         )
-        url_field.send_keys(repository_url)
-        url_field.send_keys("\t")
+
+        self.driver.execute_script(
+            "arguments[0].scrollIntoView({block: 'center'});",
+            repository_url_field
+        )
+
+        repository_url_field.click()
+        repository_url_field.clear()
+        repository_url_field.send_keys(url)
+        repository_url_field.send_keys(Keys.TAB)
 
         return self
 
     def is_git_error_displayed(self) -> bool:
         return self.wait10.until(
-            EC.visibility_of_element_located(self.GIT_ERROR_MESSAGE)
+            EC.visibility_of_element_located(
+                (By.CSS_SELECTOR, "div[name='userRemoteConfigs'] div[class='error']")
+            )
         ).is_displayed()
 
-    def click_save(self) -> FreestyleProjectPage:
-        from pages.freestyle_project_page import FreestyleProjectPage
-
+    def click_save(self) -> project_page.FreestyleProjectPage:
         self.driver.find_element(By.NAME, "Submit").click()
         self.wait10.until(
             EC.presence_of_element_located((By.ID, "description-link"))
         )
 
-        return FreestyleProjectPage(self.driver)
+        return project_page.FreestyleProjectPage(self.driver)
 
     def is_enable_disable_selected(self) -> bool:
         return self.wait10.until(
@@ -236,25 +153,28 @@ class FreestyleConfigurationPage(BasePage):
 
         return self
 
-    def click_build_triggers(self) -> FreestyleConfigurationPage:
+    def click_build_triggers(self) -> Self:
         self.wait10.until(
-            EC.element_to_be_clickable(self.BUILD_TRIGGERS_BUTTON)
+            EC.element_to_be_clickable(
+                (
+                    By.XPATH,
+                    "//div[@class='jenkins-section__title'][normalize-space(.)='Triggers']"
+                )
+            )
         ).click()
 
         return self
 
     def enable_remote_build_trigger(self) -> FreestyleConfigurationPage:
-        remote_trigger_label = self.wait10.until(
-            EC.presence_of_element_located(self.REMOTE_BUILD_TRIGGER_LABEL)
+        remote_trigger = self.wait10.until(
+            EC.presence_of_element_located(
+                (By.CSS_SELECTOR, "input[name='pseudoRemoteTrigger']")
+            )
         )
 
         self.driver.execute_script(
             "arguments[0].click();",
-            remote_trigger_label
-        )
-
-        remote_trigger = self.wait10.until(
-            EC.presence_of_element_located(self.REMOTE_BUILD_TRIGGER)
+            remote_trigger
         )
 
         self.wait10.until(
@@ -265,42 +185,57 @@ class FreestyleConfigurationPage(BasePage):
 
     def enter_authentication_token(self, token: str) -> FreestyleConfigurationPage:
         self.wait10.until(
-            EC.visibility_of_element_located(self.AUTH_TOKEN_FIELD)
+            EC.visibility_of_element_located((By.NAME, "authToken"))
         ).send_keys(token)
 
         return self
 
     def are_build_trigger_options_available(self) -> bool:
+        build_trigger_options = [
+            (By.ID, "cb13"),
+            (By.ID, "cb14"),
+            (By.ID, "cb15"),
+            (By.ID, "cb16"),
+            (By.ID, "cb17"),
+        ]
+
         return all(
             self.wait10.until(
                 EC.visibility_of_element_located(locator)
             ).is_enabled()
-            for locator in self.BUILD_TRIGGER_OPTIONS
+            for locator in build_trigger_options
         )
 
     def are_build_trigger_options_unselected(self) -> bool:
+        build_trigger_options = [
+            (By.ID, "cb13"),
+            (By.ID, "cb14"),
+            (By.ID, "cb15"),
+            (By.ID, "cb16"),
+            (By.ID, "cb17"),
+        ]
+
         return all(
             not self.wait10.until(
                 EC.visibility_of_element_located(locator)
             ).is_selected()
-            for locator in self.BUILD_TRIGGER_OPTIONS
+            for locator in build_trigger_options
         )
 
     def is_remote_build_trigger_selected(self) -> bool:
         return self.wait10.until(
-            EC.visibility_of_element_located(self.REMOTE_BUILD_TRIGGER)
+            EC.visibility_of_element_located((By.ID, "cb13"))
         ).is_selected()
 
     def enable_build_periodically(self) -> FreestyleConfigurationPage:
         build_periodically = self.wait10.until(
-            EC.presence_of_element_located(self.BUILD_PERIODICALLY)
+            EC.presence_of_element_located((By.ID, "cb15"))
         )
 
-        if not build_periodically.is_selected():
-            self.driver.execute_script(
-                "arguments[0].click();",
-                build_periodically
-            )
+        self.driver.execute_script(
+            "arguments[0].click();",
+            build_periodically
+        )
 
         self.wait10.until(
             EC.element_to_be_selected(build_periodically)
@@ -312,24 +247,30 @@ class FreestyleConfigurationPage(BasePage):
             self, schedule: str
     ) -> FreestyleConfigurationPage:
         self.wait10.until(
-            EC.visibility_of_element_located(self.BUILD_PERIODICALLY_SCHEDULE)
+            EC.visibility_of_element_located(
+                (By.CSS_SELECTOR, "textarea[name='_.spec']")
+            )
         ).send_keys(schedule)
 
         return self
 
     def is_build_periodically_selected(self) -> bool:
         return self.wait10.until(
-            EC.visibility_of_element_located(self.BUILD_PERIODICALLY)
+            EC.visibility_of_element_located((By.ID, "cb15"))
         ).is_selected()
 
     def get_build_periodically_schedule(self) -> str:
         return self.wait10.until(
-            EC.visibility_of_element_located(self.BUILD_PERIODICALLY_SCHEDULE)
+            EC.visibility_of_element_located(
+                (By.CSS_SELECTOR, "textarea[name='_.spec']")
+            )
         ).get_attribute("value") or ""
 
     def enable_poll_scm(self) -> FreestyleConfigurationPage:
         poll_scm_label = self.wait10.until(
-            EC.presence_of_element_located(self.POLL_SCM_LABEL)
+            EC.presence_of_element_located(
+                (By.XPATH, "//label[contains(., 'Poll SCM')]")
+            )
         )
 
         self.driver.execute_script(
@@ -338,7 +279,7 @@ class FreestyleConfigurationPage(BasePage):
         )
 
         poll_scm = self.wait10.until(
-            EC.presence_of_element_located(self.POLL_SCM)
+            EC.presence_of_element_located((By.ID, "cb17"))
         )
 
         self.wait10.until(
@@ -351,37 +292,39 @@ class FreestyleConfigurationPage(BasePage):
             self, schedule: str
     ) -> FreestyleConfigurationPage:
         self.wait10.until(
-            EC.visibility_of_element_located(self.POLL_SCM_SCHEDULE)
+            EC.visibility_of_element_located(
+                (By.CSS_SELECTOR, "textarea[name='_.scmpoll_spec']")
+            )
         ).send_keys(schedule)
 
         return self
 
     def is_poll_scm_selected(self) -> bool:
         return self.wait10.until(
-            EC.visibility_of_element_located(self.POLL_SCM)
+            EC.visibility_of_element_located((By.ID, "cb17"))
         ).is_selected()
 
     def get_poll_scm_schedule(self) -> str:
-        return (
-                self.wait10.until(
-                    EC.visibility_of_element_located(self.POLL_SCM_SCHEDULE)
-                ).get_attribute("value") or ""
-        )
+        return self.wait10.until(
+            EC.visibility_of_element_located(
+                (By.CSS_SELECTOR, "textarea[name='_.scmpoll_spec']")
+            )
+        ).get_attribute("value") or ""
 
     def enable_build_after_projects(self) -> FreestyleConfigurationPage:
         build_after_projects = self.wait10.until(
-            EC.presence_of_element_located(self.BUILD_AFTER_PROJECTS)
+            EC.presence_of_element_located(
+                (
+                    By.CSS_SELECTOR,
+                    "input[name='jenkins-triggers-ReverseBuildTrigger']"
+                )
+            )
         )
 
-        if not build_after_projects.is_selected():
-            build_after_projects_label = self.wait10.until(
-                EC.presence_of_element_located(self.BUILD_AFTER_PROJECTS_LABEL)
-            )
-
-            self.driver.execute_script(
-                "arguments[0].click();",
-                build_after_projects_label
-            )
+        self.driver.execute_script(
+            "arguments[0].click();",
+            build_after_projects
+        )
 
         self.wait10.until(
             EC.element_to_be_selected(build_after_projects)
@@ -391,19 +334,26 @@ class FreestyleConfigurationPage(BasePage):
 
     def is_build_after_projects_selected(self) -> bool:
         return self.wait10.until(
-            EC.visibility_of_element_located(self.BUILD_AFTER_PROJECTS)
+            EC.visibility_of_element_located((By.ID, "cb14"))
         ).is_selected()
 
     def are_projects_to_watch_available(self) -> bool:
         projects_to_watch = self.wait10.until(
-            EC.visibility_of_element_located(self.PROJECTS_TO_WATCH)
+            EC.visibility_of_element_located(
+                (By.NAME, "_.upstreamProjects")
+            )
         )
 
         return projects_to_watch.is_displayed() and projects_to_watch.is_enabled()
 
     def is_success_threshold_selected(self) -> bool:
         return self.wait10.until(
-            EC.presence_of_element_located(self.SUCCESS_THRESHOLD)
+            EC.presence_of_element_located(
+                (
+                    By.CSS_SELECTOR,
+                    "input[name='ReverseBuildTrigger.threshold'][value='SUCCESS']"
+                )
+            )
         ).is_selected()
 
     def are_other_thresholds_displayed(self) -> bool:
@@ -412,9 +362,18 @@ class FreestyleConfigurationPage(BasePage):
                 EC.visibility_of_element_located(locator)
             ).is_displayed()
             for locator in [
-                self.UNSTABLE_THRESHOLD,
-                self.FAILURE_THRESHOLD,
-                self.ABORTED_THRESHOLD,
+                (
+                    By.XPATH,
+                    "//div[contains(@class, 'jenkins-radio')][.//input[@value='UNSTABLE']]/label"
+                ),
+                (
+                    By.XPATH,
+                    "//div[contains(@class, 'jenkins-radio')][.//input[@value='FAILURE']]/label"
+                ),
+                (
+                    By.XPATH,
+                    "//div[contains(@class, 'jenkins-radio')][.//input[@value='ABORTED']]/label"
+                ),
             ]
         )
 
@@ -423,15 +382,24 @@ class FreestyleConfigurationPage(BasePage):
 
         help_items = [
             (
-                self.BUILD_PERIODICALLY_HELP,
+                (
+                    By.CSS_SELECTOR,
+                    "a[aria-label='Help for feature: Build periodically']"
+                ),
                 "Provides a cron -like feature to periodically execute this project."
             ),
             (
-                self.POLL_SCM_HELP,
+                (
+                    By.CSS_SELECTOR,
+                    "a[aria-label='Help for feature: Poll SCM']"
+                ),
                 "Configure Jenkins to poll changes in SCM."
             ),
             (
-                self.BUILD_AFTER_PROJECTS_HELP,
+                (
+                    By.CSS_SELECTOR,
+                    "a[aria-label='Help for feature: Build after other projects are built']"
+                ),
                 "Set up a trigger so that when some other projects finish building, a new build is scheduled for this project."
             ),
         ]
@@ -461,38 +429,55 @@ class FreestyleConfigurationPage(BasePage):
 
     def click_post_build_actions(self):
         self.wait10.until(
-            EC.element_to_be_clickable(self.POST_BUILD_ACTIONS_BUTTON)
+            EC.element_to_be_clickable(
+                (
+                    By.XPATH,
+                    "//button[.//span[normalize-space()='Post-build Actions']]"
+                )
+            )
         ).click()
 
         return self
 
     def get_available_post_build_actions(self) -> list[str]:
+        post_build_action_items = (
+            By.CSS_SELECTOR,
+            "button.jenkins-dropdown__item"
+        )
+
         self.wait10.until(
-            EC.presence_of_all_elements_located(self.POST_BUILD_ACTION_ITEMS)
+            EC.presence_of_all_elements_located(post_build_action_items)
         )
 
         return [
             item.get_attribute("textContent").strip()
-            for item in self.driver.find_elements(*self.POST_BUILD_ACTION_ITEMS)
+            for item in self.driver.find_elements(*post_build_action_items)
         ]
 
     def click_add_post_build_action(self):
-        add_button = self.driver.find_element(
-            *self.ADD_POST_BUILD_ACTION_BUTTON
+        add_post_build_action_button = self.driver.find_element(
+            By.CSS_SELECTOR,
+            "button.hetero-list-add[suffix='publisher']"
         )
         self.driver.execute_script(
             "arguments[0].scrollIntoView({block: 'start'});",
-            add_button
+            add_post_build_action_button
         )
         self.driver.execute_script("window.scrollBy(0, 250);")
 
-        add_button = self.wait10.until(
-            EC.element_to_be_clickable(self.ADD_POST_BUILD_ACTION_BUTTON)
+        add_post_build_action_button = self.wait10.until(
+            EC.element_to_be_clickable(
+                (
+                    By.CSS_SELECTOR,
+                    "button.hetero-list-add[suffix='publisher']"
+                )
+            )
         )
         self.driver.execute_script(
             "arguments[0].click();",
-            add_button
+            add_post_build_action_button
         )
+
         return self
 
     def select_post_build_action(self, action):
@@ -516,12 +501,15 @@ class FreestyleConfigurationPage(BasePage):
             self.wait10.until(
                 EC.visibility_of_element_located(locator)
             ).is_enabled()
-            for locator in [self.SAVE_BUTTON, self.APPLY_BUTTON]
+            for locator in [
+                (By.CSS_SELECTOR, "button[name='Submit'][value='Save']"),
+                (By.CSS_SELECTOR, "button[name='Apply']"),
+            ]
         )
 
     def enter_description(self, description: str) -> FreestyleConfigurationPage:
         description_field = self.wait10.until(
-            EC.visibility_of_element_located(self.DESCRIPTION_FIELD)
+            EC.visibility_of_element_located((By.NAME, "description"))
         )
         description_field.clear()
         description_field.send_keys(description)
@@ -529,27 +517,31 @@ class FreestyleConfigurationPage(BasePage):
         return self
 
     def click_apply(self) -> FreestyleConfigurationPage:
+        description_field = (By.NAME, "description")
+
         self.wait10.until(
-            EC.element_to_be_clickable(self.APPLY_BUTTON)
+            EC.element_to_be_clickable((By.CSS_SELECTOR, "button[name='Apply']"))
         ).click()
 
         self.wait10.until(
-            EC.visibility_of_element_located(self.DESCRIPTION_FIELD)
+            EC.visibility_of_element_located(description_field)
         )
 
         return self
 
     def get_description(self) -> str:
         return self.wait10.until(
-            EC.visibility_of_element_located(self.DESCRIPTION_FIELD)
+            EC.visibility_of_element_located((By.NAME, "description"))
         ).get_attribute("value") or ""
 
     def get_page_text(self):
-        return self.get_element_text(self.BODY)
+        return self.wait10.until(
+            EC.visibility_of_element_located((By.TAG_NAME, "body"))
+        ).text.strip()
 
     def is_general_section_displayed(self) -> bool:
         return self.wait10.until(
-            EC.visibility_of_element_located(self.GENERAL_SECTION_TITLE)
+            EC.visibility_of_element_located((By.ID, "47-65-6e-65-72-61-6c"))
         ).is_displayed()
 
     def are_general_blocks_displayed(self) -> bool:
@@ -558,30 +550,30 @@ class FreestyleConfigurationPage(BasePage):
                 EC.visibility_of_element_located(locator)
             ).is_displayed()
             for locator in [
-                self.DISCARD_OLD_BUILDS_CHECKBOX,
-                self.GITHUB_PROJECT_CHECKBOX,
-                self.PARAMETERIZED_CHECKBOX,
-                self.THROTTLE_BUILDS_CHECKBOX,
-                self.EXECUTE_CONCURRENT_BUILDS_CHECKBOX,
+                (By.ID, "cb2"),
+                (By.ID, "cb3"),
+                (By.ID, "cb4"),
+                (By.ID, "cb5"),
+                (By.ID, "cb6"),
             ]
         )
 
     def enable_discard_old_builds(self) -> Self:
-        checkbox = self.driver.find_element(*self.DISCARD_OLD_BUILDS_CHECKBOX)
+        checkbox = self.driver.find_element(By.ID, "cb2")
         label = checkbox.find_element(By.XPATH, "following-sibling::label")
         label.click()
         return self
 
     def get_discard_old_builds_strategy(self) -> str:
         dropdown = self.wait10.until(
-            EC.visibility_of_element_located(self.STRATEGY_DROPDOWN)
+            EC.visibility_of_element_located((By.CSS_SELECTOR, "select.jenkins-select__input.dropdownList"))
         )
         selected_option = dropdown.find_element(By.TAG_NAME, "option")
         return selected_option.text
 
     def enter_days_to_keep_builds(self, days: str) -> Self:
         field = self.wait10.until(
-            EC.visibility_of_element_located(self.DAYS_TO_KEEP_BUILDS_FIELD)
+            EC.visibility_of_element_located((By.NAME, "_.daysToKeepStr"))
         )
         field.clear()
         field.send_keys(days)
@@ -589,12 +581,12 @@ class FreestyleConfigurationPage(BasePage):
 
     def get_days_to_keep_builds(self) -> str:
         return self.wait10.until(
-            EC.visibility_of_element_located(self.DAYS_TO_KEEP_BUILDS_FIELD)
+            EC.visibility_of_element_located((By.NAME, "_.daysToKeepStr"))
         ).get_attribute("value") or ""
 
     def enter_max_builds_to_keep(self, count: str) -> Self:
         field = self.wait10.until(
-            EC.visibility_of_element_located(self.MAX_BUILDS_TO_KEEP_FIELD)
+            EC.visibility_of_element_located((By.NAME, "_.numToKeepStr"))
         )
         field.clear()
         field.send_keys(count)
@@ -602,5 +594,5 @@ class FreestyleConfigurationPage(BasePage):
 
     def get_max_builds_to_keep(self) -> str:
         return self.wait10.until(
-            EC.visibility_of_element_located(self.MAX_BUILDS_TO_KEEP_FIELD)
+            EC.visibility_of_element_located((By.NAME, "_.numToKeepStr"))
         ).get_attribute("value") or ""

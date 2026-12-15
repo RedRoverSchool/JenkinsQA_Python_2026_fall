@@ -63,6 +63,6 @@ def test_item_with_invalid_special_characters(browser):
 @pytest.mark.dependency(depends=["invalid_special_characters_checked"])
 def test_return_to_dashboard(browser):
     home_page = HomePage(browser)
-    dashboard = home_page.goto_home_page()
+    dashboard = home_page.header.goto_home_page()
 
     assert dashboard.is_project_present(PROJECT_NAME)
