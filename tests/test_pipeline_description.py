@@ -54,7 +54,7 @@ def test_edit_existing_description(browser):
     assert text_after == TEST_TEXT, f"Ожидался {TEST_TEXT}, а получен {text_after}"
 
 
-def test_enter_multiline_description_on_configure(browser, wait10):
+def test_enter_multiline_description_on_configure(browser):
     actual_result = (
         HomePage(browser)
         .click_new_item()
@@ -68,7 +68,7 @@ def test_enter_multiline_description_on_configure(browser, wait10):
     assert len(lines) == 3, f"Ожидалось 3 строки, а получено {len(lines)}"
 
 
-def test_clear_description_field(browser, wait10):
+def test_clear_description_field(browser):
     pipeline_page = (
         HomePage(browser)
         .click_new_item()
@@ -87,7 +87,7 @@ def test_clear_description_field(browser, wait10):
 @pytest.mark.dependency(
     name="test_access_description_via_drop_down_menu",
     depends=["test_access_description_via_new_item"])
-def test_access_description_via_drop_down_menu(browser, wait10):
+def test_access_description_via_drop_down_menu(browser):
     actual_text = (
         HomePage(browser)
         .open_configuration_via_dropdown()
@@ -99,7 +99,7 @@ def test_access_description_via_drop_down_menu(browser, wait10):
 
 
 @pytest.mark.dependency(depends=["test_access_description_via_drop_down_menu"])
-def test_preview_description(browser, wait10):
+def test_preview_description(browser):
     actual_text = (
         HomePage(browser)
         .click_pipeline(TEST_TEXT)

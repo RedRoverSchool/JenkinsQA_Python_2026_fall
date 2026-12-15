@@ -94,6 +94,3 @@ class BasePage(BaseModel):
         from pages.login_page import LoginPage
         return LoginPage(self.driver)
 
-    def get_element_text(self, locator: tuple):
-        element = self.wait10.until(EC.visibility_of_element_located(locator))
-        return element.text.strip()
