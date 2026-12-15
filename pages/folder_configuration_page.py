@@ -52,8 +52,9 @@ class FolderConfigurationPage(BaseConfigurationPage):
 
     def get_description_preview(self) -> str:
         description_preview = (By.CLASS_NAME, "textarea-preview")
-
-        return self.get_element_text(description_preview)
+        return self.wait10.until(
+            EC.visibility_of_element_located(description_preview)
+        ).text.strip()
 
     def click_save_organization_folder(self) -> 'FolderPage':
         from pages.folder_page import FolderPage
