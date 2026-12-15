@@ -210,12 +210,7 @@ def test_configure_remote_build_trigger_with_authentication_token(browser):
         .click_build_triggers()
         .enable_remote_build_trigger()
         .enter_authentication_token(token)
-    )
-
-    configuration_page.click_save()
-
-    configuration_page = (
-        HomePage(browser)
+        .click_save()
         .header.goto_home_page()
         .click_project(PROJECT_NAME)
         .click_configuration()

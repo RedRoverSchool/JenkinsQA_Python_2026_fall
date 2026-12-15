@@ -13,7 +13,12 @@ class BaseConfigurationPage(BasePage):
         return BaseProjectPage(self.driver)
 
     def click_apply(self) -> Self:
-        self.driver.find_element(By.XPATH, "//button[@name='Apply']").click()
+        self.wait5.until(
+            EC.element_to_be_clickable((By.XPATH, "//button[@name='Apply']"))
+        ).click()
+        self.wait5.until(
+            EC.visibility_of_element_located((By.XPATH, "//*[@id='notification-bar'][contains(., 'Saved')]"))
+        )
         return self
 
     def is_general_section_displayed(self) -> bool:
