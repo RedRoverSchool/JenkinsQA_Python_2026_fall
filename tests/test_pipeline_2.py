@@ -9,7 +9,6 @@ PROJECT_NAME = "new-pipeline"
 
 
 def test_triggers_section_accessible_while_creating_pipeline(browser):
-
     pipeline_project = (
         HomePage(browser)
         .click_new_item()
@@ -23,7 +22,6 @@ def test_triggers_section_accessible_while_creating_pipeline(browser):
 
 @pytest.mark.dependency()
 def test_create_pipeline(browser):
-
     pipeline_project = (
             HomePage(browser)
             .click_new_item()
@@ -39,7 +37,6 @@ def test_create_pipeline(browser):
 
 @pytest.mark.dependency(depends=["test_create_pipeline"])
 def test_triggers_section_accessible_while_editing_pipeline(browser):
-
     pipeline_project = (
         HomePage(browser)
         .open_configuration_via_dropdown(PROJECT_NAME)
