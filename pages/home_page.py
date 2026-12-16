@@ -22,14 +22,6 @@ class HomePage(BasePage):
     BUILD_QUEUE_TOGGLE = (By.XPATH, "//a[contains(@href,'buildQueue')]")
     MAIN_PANEL = (By.ID, "main-panel")
     CREATE_JOB_LINK = (By.XPATH, "//a[@href='newJob']")
-    CONFIGURE_CLOUD_LINK = (By.XPATH, "//a[@href='cloud/']")
-    LEARN_MORE_LINK = (By.XPATH, "//a[contains(@href,'jenkins.io')]")
-
-    PROJECT_TABLE = (By.ID, "projectstatus")
-    PROJECT_LINKS = (By.XPATH, "//table[@id='projectstatus']//a[contains(@class,'jenkins-table__link')]")
-
-    DROPDOWN_RENAME = (By.XPATH, "//div[starts-with(@id,'tippy')]//a[contains(@href,'confirm-rename')]")
-    DROPDOWN_DELETE = (By.XPATH, "//div[starts-with(@id,'tippy')]//button[contains(.,'Delete')]")
 
     PAGE_LOCATOR = (By.XPATH, "//*[@id='main-panel']//*[@id='projectstatus' "
                                                        "or contains(@class, 'empty-state-block')]")
