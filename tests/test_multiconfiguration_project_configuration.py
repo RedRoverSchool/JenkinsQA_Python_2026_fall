@@ -66,11 +66,5 @@ def test_conditional_fields_appear_when_checkbox_is_selected(browser, option_nam
     )
 
     assert not config_page.is_conditional_field_displayed(input_name), "Conditional field is displayed before click"
-
-    config_page.click_option_checkbox(option_name)
-
-    assert config_page.is_conditional_field_available_for_input(input_name), "Conditional field is not displayed and available_for_input after click"
-
-    config_page.click_option_checkbox(option_name)
-
-    assert not config_page.is_conditional_field_displayed(input_name), "Conditional field is displayed after uncheck the box"
+    assert config_page.click_option_checkbox(option_name).is_conditional_field_available_for_input(input_name), "Conditional field is not displayed and available_for_input after click"
+    assert not config_page.click_option_checkbox(option_name).is_conditional_field_displayed(input_name), "Conditional field is displayed after uncheck the box"
