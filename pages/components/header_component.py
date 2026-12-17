@@ -1,11 +1,16 @@
+import time
+from typing import Self
+
 from selenium.common.exceptions import StaleElementReferenceException
 from selenium.webdriver import ActionChains
 from selenium.webdriver.common.by import By
 from selenium.webdriver.support import expected_conditions as EC
+from selenium.webdriver.support.select import Select
 
 from pages.components.base_component import BaseComponent
 from pages.home_page import HomePage
 from pages.login_page import LoginPage
+from pages.appearance_page import AppearancePage
 
 
 class HeaderComponent(BaseComponent):
@@ -13,6 +18,11 @@ class HeaderComponent(BaseComponent):
     JENKINS_LOGO = (By.CLASS_NAME, "app-jenkins-logo")
     USER_MENU = (By.ID, "root-action-UserAction")
     USER_MENU_DROPDOWN = (By.CSS_SELECTOR, "div[id^='tippy']")
+    THEME_MAP = {
+        "Light": "none",
+        "Dark": "dark",
+        "Dark (System)": "dark-system",
+    }
 
     def is_header_displayed(self) -> bool:
         try:
@@ -44,7 +54,7 @@ class HeaderComponent(BaseComponent):
 
         return HomePage(self.driver)
 
-    def open_user_menu(self):
+    def open_user_menu(self) -> Self:
         user_menu = self.wait5.until(
             EC.element_to_be_clickable(self.USER_MENU)
         )
@@ -59,7 +69,7 @@ class HeaderComponent(BaseComponent):
 
         return self
 
-    def close_user_menu(self):
+    def close_user_menu(self) -> Self:
         user_menu = self.wait5.until(
             EC.element_to_be_clickable(self.USER_MENU)
         )
@@ -90,3 +100,28 @@ class HeaderComponent(BaseComponent):
         )
         from pages.login_page import LoginPage
         return LoginPage(self.driver)
+
+    def click_appearance(self) -> AppearancePage:
+        self.wait5.until(
+            EC.element_to_be_clickable((By.XPATH, "//a[contains(@class, 'jenkins-dropdown__item')][contains(., 'Appearance')]"))
+        ).click()
+        from pages.appearance_page import AppearancePage
+        return AppearancePage(self.driver)
+
+    def get_current_theme(self) -> str:
+        return self.wait5.until(
+            EC.presence_of_element_located((By.TAG_NAME, "html"))
+        ).get_dom_attribute("data-theme")
+
+    def select_theme(self, menu_option: str) -> Self:
+        self.wait5.until(
+            EC.element_to_be_clickable((By.XPATH, "//label[contains(@class,'theme-picker')]"))
+        ).click()
+
+        expected_theme = self.THEME_MAP[menu_option]
+        self.wait5.until(
+            EC.element_to_be_clickable((By.XPATH, f"//option[@value='{expected_theme}']"))
+        ).click()
+
+        self.wait5.until(lambda d: self.get_current_theme() == expected_theme)
+        return self
