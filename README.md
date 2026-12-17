@@ -6,6 +6,7 @@
 ## Структура проекта
 
 - `tests/` — тесты.
+- `tests/bdd/` — сценарии Gherkin и их шаги на Python (`pytest-bdd`).
 - `common/` — настройка окружения, работа с Jenkins, фильтрация и порядок тестов.
 - `conftest.py` — общие фикстуры pytest, включая `browser` для работы с Jenkins.
 - `requirements.txt` — Python-зависимости проекта.
@@ -94,6 +95,20 @@ python -m pytest tests/test_Serj_Jenkins.py -v -s
 ```powershell
 python -m pytest -k jenkins -v -s
 ```
+
+## BDD-сценарии
+
+Запускайте `FreestyleProject.feature` целиком через соответствующий модуль pytest.
+
+```powershell
+python -m pytest tests/bdd/test_freestyle_project.py -v -s
+```
+
+Фикстура `browser` очищает учебный Jenkins перед первым сценарием и при переходе
+к другому `.feature`-файлу. Внутри файла сценарии выполняются по порядку
+и используют общие данные Jenkins. Это относится и к строкам `Examples`.
+Например, `Edit job` использует задание, созданное в `Create job`.
+Для каждого сценария открывается отдельная сессия браузера с входом и выходом.
 
 ## Стиль кода
 
