@@ -13,7 +13,6 @@ from pages.base_page import BasePage
 
 class PipelineConfigurationPage(BasePage):
 
-    TRIGGERS_TITLE = (By.XPATH, "//div[contains(@class, 'jenkins-section__title') and normalize-space()='Triggers']")
 
     REVERSE_BUILD_TRIGGER_CHECKBOX = (By.CSS_SELECTOR, "input[name='jenkins-triggers-ReverseBuildTrigger']")
     TIMER_TRIGGER_CHECKBOX = (By.CSS_SELECTOR, "input[name='hudson-triggers-TimerTrigger']")
@@ -90,7 +89,8 @@ class PipelineConfigurationPage(BasePage):
         return f"/job/{item_name}/configure" in self.driver.current_url
 
     def get_triggers_title(self) -> str:
-        return self.wait10.until(EC.visibility_of_element_located(self.TRIGGERS_TITLE)).text
+        return self.wait10.until(EC.visibility_of_element_located(
+            (By.XPATH, "//div[contains(@class, 'jenkins-section__title') and normalize-space()='Triggers']"))).text
 
     def are_triggers_checkboxes_and_help_icons_displayed(self) -> bool:
         trigger_pairs = [
@@ -115,3 +115,5 @@ class PipelineConfigurationPage(BasePage):
         description.send_keys(text)
 
         return self
+
+

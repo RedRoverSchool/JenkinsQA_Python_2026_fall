@@ -188,13 +188,13 @@ class HomePage(BasePage):
         except TimeoutException:
             return False
 
-    def open_configuration_via_dropdown(self) -> PipelineConfigurationPage:
+    def open_configuration_via_dropdown(self, pipeline_name: str) -> PipelineConfigurationPage:
         job_element = self.wait10.until(
-            EC.visibility_of_element_located((By.XPATH, "//*[@id='job_random_name']/td[3]/a/span")))
+            EC.visibility_of_element_located((By.CSS_SELECTOR, f"a.jenkins-table__link[href='job/{pipeline_name}/']")))
         actions = ActionChains(self.driver)
         actions.move_to_element(job_element).perform()
-        self.wait10.until(EC.element_to_be_clickable((By.XPATH, f"//*[@id='job_random_name']/td[3]/a/button"))).click()
-        self.wait10.until(EC.element_to_be_clickable((By.XPATH, "//*[@id='tippy-4']/div/div/div/a[2]"))).click()
+        self.wait10.until(EC.element_to_be_clickable((By.CSS_SELECTOR, f"a[href='job/{pipeline_name}/'] button.jenkins-menu-dropdown-chevron"))).click()
+        self.wait10.until(EC.element_to_be_clickable((By.CSS_SELECTOR, f"a.jenkins-dropdown__item[href*='configure']"))).click()
         self.wait10.until(EC.url_contains("configure"))
         return PipelineConfigurationPage(self.driver)
 
