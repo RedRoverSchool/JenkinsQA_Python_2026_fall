@@ -69,3 +69,51 @@ def create_pipeline(browser):
         .set_item_name(PIPELINE_NAME)
         .select_pipeline_and_click_ok()
     )
+
+def test_triggers_section_accessible_while_creating_pipeline(browser):
+    pipeline_project = (
+        HomePage(browser)
+        .click_new_item()
+        .set_item_name(PIPELINE_NAME)
+        .select_pipeline_and_click_ok()
+        .click_on_left_side_section(PipelineConfigurationPage.ClickOnLeftSideSection.TRIGGERS)
+    )
+
+    assert pipeline_project.get_triggers_title() == "Triggers"
+
+
+@pytest.mark.dependency()
+def test_create_pipeline(browser):
+    pipeline_project = (
+            HomePage(browser)
+            .click_new_item()
+            .set_item_name(PIPELINE_NAME)
+            .select_pipeline_and_click_ok()
+            .click_save()
+            .header.goto_home_page()
+            .get_first_project_name()
+    )
+
+    assert PIPELINE_NAME in pipeline_project
+
+
+@pytest.mark.dependency(depends=["test_create_pipeline"])
+def test_triggers_section_accessible_while_editing_pipeline(browser):
+    pipeline_project = (
+        HomePage(browser)
+        .open_configuration_via_dropdown(PIPELINE_NAME)
+        .click_on_left_side_section(PipelineConfigurationPage.ClickOnLeftSideSection.TRIGGERS)
+    )
+
+    assert pipeline_project.get_triggers_title() == "Triggers"
+
+
+@pytest.mark.dependency(depends=["test_create_pipeline"])
+def test_triggers_display_checkboxes_and_help_icons(browser):
+    config_page = (
+        HomePage(browser)
+        .click_pipeline(PIPELINE_NAME)
+        .open_configuration_pipeline_page()
+        .click_on_left_side_section(PipelineConfigurationPage.ClickOnLeftSideSection.TRIGGERS)
+    )
+    assert config_page.are_triggers_checkboxes_and_help_icons_displayed()
