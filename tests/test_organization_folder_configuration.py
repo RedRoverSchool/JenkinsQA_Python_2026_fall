@@ -36,7 +36,7 @@ def test_edit_organization_folder_display_name_and_description(browser):
         .click_job(ORGANIZATION_FOLDER_NAME)
         .click_configure(FolderConfigurationPage)
         .set_display_name(DISPLAY_NAME)
-        .set_dicription(DESCRIPTION_TEXT)
+        .set_description(DESCRIPTION_TEXT)
     )
 
     assert configuration_page.get_display_name() == DISPLAY_NAME
@@ -52,7 +52,7 @@ def test_organization_folder_description_preview(browser):
         HomePage(browser)
         .click_job(ORGANIZATION_FOLDER_NAME)
         .click_configure(FolderConfigurationPage)
-        .set_dicription("Preview Test Description")
+        .set_description("Preview Test Description")
         .click_preview()
     )
 
