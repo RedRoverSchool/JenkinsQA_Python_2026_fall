@@ -454,3 +454,25 @@ def test_apply_project_configuration(browser):
     assert f"/job/{PROJECT_NAME}/configure" in browser.current_url
     assert saved_description == APPLY_DESCRIPTION
 
+@pytest.mark.dependency(
+    name="project_name_visible_on_dashboard",
+    depends=["project_created"]
+)
+def test_freestyle_project_name_is_visible_on_dashboard(browser):
+    dashboard_page = HomePage(browser).header.goto_home_page()
+
+    assert dashboard_page.is_project_displayed(PROJECT_NAME)
+
+@pytest.mark.dependency(
+    name="project_opens_from_dashboard",
+    depends=["project_created"]
+)
+def test_open_freestyle_project_from_dashboard(browser):
+    (
+        HomePage(browser)
+        .header.goto_home_page()
+        .click_project(PROJECT_NAME)
+    )
+
+    assert f"/job/{PROJECT_NAME}" in browser.current_url
+
