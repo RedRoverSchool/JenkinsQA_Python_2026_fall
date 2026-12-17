@@ -28,8 +28,8 @@ class FolderConfigurationPage(BaseConfigurationPage):
         self.wait10.until_not(EC.url_contains("/configure"))
         return FolderPage(self.driver)
 
-    def set_dicription(self, dicription: str) -> Self:
-        self.driver.find_element(By.NAME,"_.description").send_keys(dicription)
+    def set_description(self, description: str) -> Self:
+        self.driver.find_element(By.NAME, "_.description").send_keys(description)
 
         return self
 
