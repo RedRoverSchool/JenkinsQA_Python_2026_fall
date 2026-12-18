@@ -137,6 +137,40 @@ class HomePage(BasePage):
 
         return BaseProjectPage(self.driver)
 
+    def click_freestyle_project_dropdown(self, project_name: str) -> HomePage:
+        self.wait5.until(
+            EC.element_to_be_clickable(
+                (
+                    By.XPATH,
+                    f"//table[@id='projectstatus']//button[contains(@class, 'jenkins-menu-dropdown-chevron') "
+                    f"and contains(@data-href, '{project_name}')]"
+                )
+            )
+        ).click()
+
+        return self
+
+    def get_project_dropdown_options(self) -> list:
+        return self.wait5.until(
+            EC.visibility_of_element_located(
+                (By.CSS_SELECTOR, ".jenkins-dropdown")
+            )
+        ).text.splitlines()
+
+    def click_project_changes(self) -> HomePage:
+        self.wait5.until(
+            EC.element_to_be_clickable(
+                (By.XPATH, "//a[@class='jenkins-dropdown__item' and normalize-space()='Changes']")
+            )
+        ).click()
+
+        return self
+
+    def is_project_changes_title_displayed(self) -> bool:
+        return self.wait5.until(
+            EC.visibility_of_element_located((By.TAG_NAME, "h1"))
+        ).text.strip() == "Changes"
+
     def click_project_context_menu_and_click_rename(self, project_name):
         chevron_selector = (By.XPATH,f"//table[@id='projectstatus']//button[contains(@class, 'jenkins-menu-dropdown-chevron') "
                             f"and contains(@data-href, '{project_name}')]")
