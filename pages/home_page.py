@@ -137,7 +137,7 @@ class HomePage(BasePage):
 
         return BaseProjectPage(self.driver)
 
-    def click_freestyle_project_dropdown(self, project_name: str) -> HomePage:
+    def click_freestyle_project_dropdown(self, project_name: str) -> "HomePage":
         self.wait5.until(
             EC.element_to_be_clickable(
                 (
@@ -157,7 +157,7 @@ class HomePage(BasePage):
             )
         ).text.splitlines()
 
-    def click_project_changes(self) -> HomePage:
+    def click_project_changes(self) -> "HomePage":
         self.wait5.until(
             EC.element_to_be_clickable(
                 (By.XPATH, "//a[@class='jenkins-dropdown__item' and normalize-space()='Changes']")
