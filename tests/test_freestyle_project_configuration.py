@@ -476,3 +476,33 @@ def test_open_freestyle_project_from_dashboard(browser):
 
     assert f"/job/{PROJECT_NAME}" in browser.current_url
 
+@pytest.mark.dependency(
+    name="project_options_displayed",
+    depends=["project_created"]
+)
+def test_project_options_are_displayed(browser):
+    options = (
+        HomePage(browser)
+        .header
+        .goto_home_page()
+        .click_project_dropdown(PROJECT_NAME)
+        .get_project_dropdown_options()
+    )
+
+    assert { "Changes","Workspace", "Build Now","Configure","Delete Project","Rename"}.issubset(options)
+
+@pytest.mark.dependency(
+    name="project_changes_opened",
+    depends=["project_created"]
+)
+def test_project_changes_page_opens(browser):
+    dashboard_page = (
+        HomePage(browser)
+        .header
+        .goto_home_page()
+        .click_project_dropdown(PROJECT_NAME)
+        .click_project_changes()
+    )
+
+    assert dashboard_page.is_project_changes_title_displayed()
+
