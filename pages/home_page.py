@@ -250,7 +250,7 @@ class HomePage(BasePage):
         ).click()
         return BuildHistoryPage(self.driver)
 
-    def click_freestyle_project_dropdown(self, project_name: str) -> "HomePage":
+    def click_project_dropdown(self, project_name: str) -> "HomePage":
         self.wait5.until(
             EC.element_to_be_clickable(
                 (
