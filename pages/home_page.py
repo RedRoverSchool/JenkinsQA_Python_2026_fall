@@ -13,6 +13,7 @@ from pages.pipeline_page import PipelinePage
 from pages.rename_page import RenamePage
 from pages.base_project_page import BaseProjectPage
 from pages.pipeline_configuration_page import PipelineConfigurationPage
+from pages.freestyle_configuration_page import FreestyleConfigurationPage
 from pages.build_history_page import BuildHistoryPage
 
 
@@ -286,3 +287,39 @@ class HomePage(BasePage):
         return self.wait5.until(
             EC.visibility_of_element_located((By.TAG_NAME, "h1"))
         ).text.strip() == "Changes"
+
+    def click_project_workspace(self) -> "HomePage":
+        self.wait5.until(
+            EC.element_to_be_clickable(
+                (By.XPATH, "//a[normalize-space()='Workspace']")
+            )
+        ).click()
+
+        self.wait10.until(EC.url_contains("/ws/"))
+
+        return self
+
+    def is_project_workspace_opened(self) -> bool:
+        return self.wait10.until(
+            EC.visibility_of_element_located(
+                (By.CSS_SELECTOR, "a[data-title='Wipe Out Current Workspace']")
+            )
+        ).is_displayed()
+
+    def open_freestyle_configuration_via_dropdown(
+            self, project_name: str
+    ) -> FreestyleConfigurationPage:
+        self.click_project_dropdown(project_name)
+
+        self.wait5.until(
+            EC.element_to_be_clickable(
+                (
+                    By.XPATH,
+                    f"//a[@class='jenkins-dropdown__item' and @href='/job/{project_name}/configure']"
+                )
+            )
+        ).click()
+
+        self.wait10.until(EC.url_contains("/configure"))
+
+        return FreestyleConfigurationPage(self.driver)

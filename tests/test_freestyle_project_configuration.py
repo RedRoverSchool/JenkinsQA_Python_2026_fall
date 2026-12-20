@@ -506,3 +506,33 @@ def test_project_changes_page_opens(browser):
 
     assert dashboard_page.is_project_changes_title_displayed()
 
+@pytest.mark.dependency(
+    name="project_workspace_opened",
+    depends=["project_created"]
+)
+def test_project_workspace_opens(browser):
+    workspace_page = (
+        HomePage(browser)
+        .header
+        .goto_home_page()
+        .click_project_dropdown(PROJECT_NAME)
+        .click_project_workspace()
+    )
+
+    assert workspace_page.is_project_workspace_opened()
+
+
+@pytest.mark.dependency(
+    name="project_configure_opened",
+    depends=["project_created"]
+)
+def test_project_configure_opens(browser):
+    configuration_page = (
+        HomePage(browser)
+        .header
+        .goto_home_page()
+        .open_freestyle_configuration_via_dropdown(PROJECT_NAME)
+    )
+
+    assert configuration_page.is_general_section_displayed()
+
