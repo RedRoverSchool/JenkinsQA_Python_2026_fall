@@ -11,6 +11,12 @@ from pages.base_page import BasePage
 
 
 class FreestyleConfigurationPage(BasePage):
+    STEP_DESCRIPTOR_MAP = {
+        "Execute Windows batch command": "hudson.tasks.BatchFile",
+        "Execute shell": "hudson.tasks.Shell",
+        "Invoke Ant": "hudson.tasks.Ant",
+    }
+
     def click_environment(self) -> FreestyleConfigurationPage:
         self.wait10.until(
             EC.element_to_be_clickable(
@@ -596,3 +602,92 @@ class FreestyleConfigurationPage(BasePage):
         return self.wait10.until(
             EC.visibility_of_element_located((By.NAME, "_.numToKeepStr"))
         ).get_attribute("value") or ""
+
+    def _open_add_build_step_dropdown(self) -> None:
+        add_button = self.wait10.until(
+            EC.element_to_be_clickable((By.XPATH, "//button[contains(., 'Add build step')]"))
+        )
+        self.driver.execute_script("arguments[0].scrollIntoView({block: 'center'});", add_button)
+        add_button.click()
+
+    def add_execute_windows_batch_step(self, command: str) -> Self:
+        self._open_add_build_step_dropdown()
+
+        self.wait5.until(
+            EC.element_to_be_clickable((By.XPATH, "//button[contains(., 'Execute Windows batch command')]"))
+        ).click()
+
+        self.wait5.until(
+            EC.visibility_of_element_located((By.NAME, "command"))
+        ).send_keys(command)
+
+        return self
+
+    def open_step_advanced_settings(self, step_name: str) -> Self:
+        descriptor_id = self.STEP_DESCRIPTOR_MAP[step_name]
+        advanced_button_locator = (
+            By.XPATH,
+            f"//div[@descriptorid='{descriptor_id}']//button[contains(., 'Advanced')]",
+        )
+        advanced_button = self.wait10.until(EC.element_to_be_clickable(advanced_button_locator))
+        self.driver.execute_script(
+            "arguments[0].scrollIntoView({block: 'center', behavior: 'instant'});",
+            advanced_button,
+        )
+        advanced_button.click()
+        return self
+
+    def set_unstable_return_code(self, step_name: str, code: str) -> Self:
+        descriptor_id = self.STEP_DESCRIPTOR_MAP[step_name]
+        error_field_locator = (
+            By.XPATH,
+            f"//div[@descriptorid='{descriptor_id}']//input[@name='_.unstableReturn']",
+        )
+        error_field = self.wait10.until(EC.visibility_of_element_located(error_field_locator))
+        error_field.send_keys(code)
+        self.wait5.until(EC.presence_of_element_located((By.TAG_NAME, "body"))).click()
+        return self
+
+    def add_keep_specified_environment_rule(self, step_name: str, variables: str) -> Self:
+        descriptor_id = self.STEP_DESCRIPTOR_MAP[step_name]
+        add_env_filter_button = self.wait5.until(
+            EC.element_to_be_clickable(
+                (By.XPATH, f"//div[@descriptorid='{descriptor_id}']//button[@suffix='configuredLocalRules']")
+            )
+        )
+        self.driver.execute_script(
+            "arguments[0].scrollIntoView({block: 'center', behavior: 'instant'});",
+            add_env_filter_button,
+        )
+        add_env_filter_button.click()
+
+        keep_specified_option = (
+            By.XPATH,
+            "//button[contains(., 'Keep Specified Environment')]",
+        )
+        self.wait5.until(EC.element_to_be_clickable(keep_specified_option)).click()
+
+        variables_field = self.wait5.until(
+            EC.visibility_of_element_located(
+                (By.XPATH, f"//div[@descriptorid='{descriptor_id}']//input[@name='_.variables']")
+            )
+        )
+        variables_field.send_keys(variables)
+        return self
+
+    def add_execute_shell_step(self, command: str) -> Self:
+        self._open_add_build_step_dropdown()
+
+        self.wait5.until(
+            EC.element_to_be_clickable((By.XPATH, "//button[contains(., 'Execute shell')]"))
+        ).click()
+
+        self.wait5.until(
+            EC.element_to_be_clickable((By.CSS_SELECTOR, ".CodeMirror-scroll"))
+        ).click()
+
+        self.wait5.until(
+            EC.presence_of_element_located((By.CSS_SELECTOR, ".CodeMirror textarea"))
+        ).send_keys(command)
+
+        return self
