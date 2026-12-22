@@ -5,10 +5,10 @@ from selenium.webdriver.remote.webelement import WebElement
 from selenium.webdriver.support import expected_conditions as EC
 
 from pages import freestyle_configuration_page as configuration_page
-from pages.base_page import BasePage
+from pages.base_project_page import BaseProjectPage
 
 
-class FreestyleProjectPage(BasePage):
+class FreestyleProjectPage(BaseProjectPage):
     def click_configuration(self) -> configuration_page.FreestyleConfigurationPage:
         self.driver.find_element(By.XPATH, "//a[contains(., 'Configure')]").click()
 

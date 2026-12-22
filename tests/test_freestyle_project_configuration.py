@@ -580,3 +580,44 @@ def test_discard_old_builds_saves_days_and_max_builds(browser):
 
     assert reopened_configuration_page.get_days_to_keep_builds() == days_to_keep
     assert reopened_configuration_page.get_max_builds_to_keep() == max_builds_to_keep
+
+
+@pytest.mark.dependency(depends=["project_created"])
+def test_execute_windows_step(browser):
+    step_name = "Execute Windows batch command"
+    command_text = "Test Command"
+    exit_code = "111"
+    variables = "222"
+
+    project_page = (
+        HomePage(browser)
+        .click_project(PROJECT_NAME)
+        .click_configuration()
+        .add_execute_windows_batch_step(command_text)
+        .open_step_advanced_settings(step_name)
+        .set_unstable_return_code(step_name, exit_code)
+        .add_keep_specified_environment_rule(step_name, variables)
+        .click_save()
+    )
+
+    assert PROJECT_NAME in project_page.get_item_name()
+
+@pytest.mark.dependency(depends=["project_created"])
+def test_execute_shell_step_with_valid_settings(browser):
+    step_name = "Execute shell"
+    command_text = "test command"
+    exit_code = "33"
+    variables = "44"
+
+    project_page = (
+        HomePage(browser)
+        .click_project(PROJECT_NAME)
+        .click_configuration()
+        .add_execute_shell_step(command_text)
+        .open_step_advanced_settings(step_name)
+        .set_unstable_return_code(step_name, exit_code)
+        .add_keep_specified_environment_rule(step_name, variables)
+        .click_save()
+    )
+
+    assert PROJECT_NAME in project_page.get_item_name()
