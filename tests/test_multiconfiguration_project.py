@@ -152,13 +152,14 @@ def test_verify_trigger_builds_remotely_configuration_saved(browser):
 
 @pytest.mark.dependency(depends=["test_add_description_to_multiconfiguration_project"])
 def test_build_after_other_projects_trigger_is_saved(browser):
+    trigger_name = "Build after other projects are built"
     project_to_watch = "test_project_to_watch"
     multiconfiguration_project = (
         HomePage(browser)
         .get_multiconfiguration_project(PROJECT_NAME)
         .get_configure()
         .get_triggers()
-        .check_trigger(trigger_name="Build after other projects are built")
+        .check_trigger(trigger_name=trigger_name)
         .enter_project_to_watch(project_to_watch)
         .select_trigger_unstable_build_condition()
         .click_save()
@@ -166,25 +167,26 @@ def test_build_after_other_projects_trigger_is_saved(browser):
         .get_triggers()
     )
 
-    assert (multiconfiguration_project.is_trigger_checked("Build after other projects are built"),
+    assert (multiconfiguration_project.is_trigger_checked(trigger_name),
             multiconfiguration_project.is_unstable_build_condition_selected(),
             multiconfiguration_project.get_projects_to_watch()
             ) == (True, True, project_to_watch)
 
 @pytest.mark.dependency(depends=["test_add_description_to_multiconfiguration_project"])
 def test_github_hook_trigger_is_saved(browser):
+    trigger_name = "GitHub hook trigger for GITScm polling"
     multiconfiguration_project = (
         HomePage(browser)
         .get_multiconfiguration_project(PROJECT_NAME)
         .get_configure()
         .get_triggers()
-        .check_trigger(trigger_name="GitHub hook trigger for GITScm polling")
+        .check_trigger(trigger_name=trigger_name)
         .click_save()
         .get_configure()
         .get_triggers()
     )
 
-    assert multiconfiguration_project.is_trigger_checked("GitHub hook trigger for GITScm polling")
+    assert multiconfiguration_project.is_trigger_checked(trigger_name)
 
 @pytest.mark.dependency(depends=["test_add_description_to_multiconfiguration_project"])
 @pytest.mark.parametrize(
