@@ -52,3 +52,30 @@ class FreestyleProjectPage(BaseProjectPage):
                 (By.CSS_SELECTOR, "button[name='Submit'][value='Enable']")
             )
         )
+
+    def is_project_status_displayed(self) -> bool:
+        return self.wait5.until(
+            EC.visibility_of_element_located(
+                (By.XPATH, "//span[contains(text(),'Status')]")
+            )
+        ).is_displayed()
+
+    def is_description_field_displayed(self) -> bool:
+        self.wait5.until(
+            EC.element_to_be_clickable(
+                (By.ID, "description-link")
+            )
+        ).click()
+
+        return self.wait5.until(
+            EC.visibility_of_element_located(
+                (By.ID, "description-textarea")
+            )
+        ).is_displayed()
+
+    def is_description_save_button_displayed(self) -> bool:
+        return self.wait5.until(
+            EC.visibility_of_element_located(
+                (By.CSS_SELECTOR, "button[data-id='ok']")
+            )
+        ).is_displayed()

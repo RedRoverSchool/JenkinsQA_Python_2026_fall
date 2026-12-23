@@ -536,6 +536,35 @@ def test_project_configure_opens(browser):
 
     assert configuration_page.is_general_section_displayed()
 
+@pytest.mark.dependency(
+    name="project_status_displayed",
+    depends=["project_created"]
+)
+def test_project_status_is_displayed(browser):
+    project_page = (
+        HomePage(browser)
+        .header
+        .goto_home_page()
+        .click_project(PROJECT_NAME)
+    )
+
+    assert project_page.is_project_status_displayed()
+
+@pytest.mark.dependency(
+    name="project_description_available",
+    depends=["project_created"]
+)
+def test_project_description_is_available(browser):
+    project_page = (
+        HomePage(browser)
+        .header
+        .goto_home_page()
+        .click_project(PROJECT_NAME)
+    )
+
+    assert project_page.is_description_field_displayed()
+    assert project_page.is_description_save_button_displayed()
+
 def test_general_section_ui_elements_and_defaults(browser):
     item_name = "GeneralSectionTestItem"
 
