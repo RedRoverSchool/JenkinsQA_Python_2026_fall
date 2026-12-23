@@ -205,5 +205,31 @@ class MulticonfigurationConfigurationPage(BasePage):
         f"//div[contains(@class, 'jenkins-checkbox-help-wrapper') "
         f"and .//a[contains(@aria-label, '{trigger_name}')]]//input[@type='checkbox']").is_selected()
 
+    def enter_project_to_watch(self, project_name: str) -> MulticonfigurationConfigurationPage:
+        self.driver.find_element(By.XPATH, "//input[@name='_.upstreamProjects']").send_keys(project_name)
+        return self
 
+    def get_projects_to_watch(self) -> MulticonfigurationConfigurationPage:
+        return self.driver.find_element(By.XPATH, "//input[@name='_.upstreamProjects']").get_attribute("value")
 
+    def select_trigger_unstable_build_condition(self) -> MulticonfigurationConfigurationPage:
+        self.driver.find_element(By.XPATH, "//label[contains(.,'Trigger even if the build is unstable')]").click()
+        return self
+
+    def is_unstable_build_condition_selected(self) -> bool:
+        return self.driver.find_element(
+            By.XPATH, "//label[contains(., 'Trigger even if the build is unstable')]/preceding-sibling::input[@name='ReverseBuildTrigger.threshold']").is_selected()
+
+    def enter_trigger_schedule(self, trigger_name, schedule) -> MulticonfigurationConfigurationPage:
+        if trigger_name == "Build periodically":
+            locator = (By.XPATH, "//textarea[@name='_.spec']")
+        else: locator = (By.XPATH, "//textarea[@name='_.scmpoll_spec']")
+        self.driver.find_element(*locator).send_keys(schedule)
+        return self
+
+    def get_trigger_schedule(self, trigger_name: str) -> MulticonfigurationConfigurationPage:
+        trigger_schedule_options = {
+            "Build periodically": (By.XPATH, "//textarea[@name='_.spec']"),
+            "Poll SCM": (By.XPATH, "//textarea[@name='_.scmpoll_spec']")
+        }
+        return self.driver.find_element(*trigger_schedule_options[trigger_name]).get_attribute('value')
