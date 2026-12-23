@@ -691,3 +691,13 @@ class FreestyleConfigurationPage(BasePage):
         ).send_keys(command)
 
         return self
+
+    def get_unstable_return_error_text(self) -> str:
+        error_message_locator = (
+            By.XPATH,
+            "//input[@name='_.unstableReturn']/ancestor::div[contains(@class, 'jenkins-form-item')]"
+            "//div[@class='error']",
+        )
+        return self.wait5.until(
+            EC.visibility_of_element_located(error_message_locator)
+        ).text.strip()
