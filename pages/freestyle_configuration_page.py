@@ -701,3 +701,51 @@ class FreestyleConfigurationPage(BasePage):
         return self.wait5.until(
             EC.visibility_of_element_located(error_message_locator)
         ).text.strip()
+
+    def click_discard_old_builds_advanced(self) -> Self:
+        section = self.driver.find_element(By.CSS_SELECTOR, "div[name='strategy']")
+        advanced_button = section.find_element(By.XPATH, ".//button[contains(@class, 'advancedButton')]")
+        self.driver.execute_script("arguments[0].scrollIntoView(true);", advanced_button)
+        advanced_button.click()
+        return self
+
+    def enter_days_to_keep_artifacts(self, days: str) -> Self:
+        field = self.wait10.until(
+            EC.visibility_of_element_located((By.NAME, "_.artifactDaysToKeepStr"))
+        )
+        field.clear()
+        field.send_keys(days)
+        return self
+
+    def get_days_to_keep_artifacts(self) -> str:
+        return self.wait10.until(
+            EC.visibility_of_element_located((By.NAME, "_.artifactDaysToKeepStr"))
+        ).get_attribute("value") or ""
+
+    def enter_max_builds_to_keep_with_artifacts(self, count: str) -> Self:
+        field = self.wait10.until(
+            EC.visibility_of_element_located((By.NAME, "_.artifactNumToKeepStr"))
+        )
+        field.clear()
+        field.send_keys(count)
+        return self
+
+    def get_max_builds_to_keep_with_artifacts(self) -> str:
+        return self.wait10.until(
+            EC.visibility_of_element_located((By.NAME, "_.artifactNumToKeepStr"))
+        ).get_attribute("value") or ""
+
+    def select_remove_last_build_yes(self) -> Self:
+        radio = self.driver.find_element(
+            By.CSS_SELECTOR, "input[name='_.removeLastBuild'][value='true']"
+        )
+        label = radio.find_element(By.XPATH, "following-sibling::label")
+        label.click()
+        return self
+
+    def is_remove_last_build_yes_selected(self) -> bool:
+        return self.wait10.until(
+            EC.presence_of_element_located(
+                (By.CSS_SELECTOR, "input[name='_.removeLastBuild'][value='true']")
+            )
+        ).is_selected()
