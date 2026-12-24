@@ -650,3 +650,21 @@ def test_execute_shell_step_with_valid_settings(browser):
     )
 
     assert PROJECT_NAME in project_page.get_item_name()
+
+@pytest.mark.dependency(depends=["project_created"])
+def test_execute_shell_invalid_exit_code_validation(browser):
+    step_name = "Execute shell"
+    command_text = "test command"
+    exit_code = "333333333"
+
+    error_text = (
+        HomePage(browser)
+        .click_project(PROJECT_NAME)
+        .click_configuration()
+        .add_execute_shell_step(command_text)
+        .open_step_advanced_settings(step_name)
+        .set_unstable_return_code(step_name, exit_code)
+        .get_unstable_return_error_text()
+        )
+
+    assert "Invalid exit code value" in error_text
