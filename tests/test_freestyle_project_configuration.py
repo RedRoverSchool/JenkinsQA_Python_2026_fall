@@ -550,3 +550,34 @@ def test_discard_old_builds_saves_days_and_max_builds(browser):
 
     assert reopened_configuration_page.get_days_to_keep_builds() == days_to_keep
     assert reopened_configuration_page.get_max_builds_to_keep() == max_builds_to_keep
+
+def test_discard_old_builds_advanced_saves_artifact_settings(browser):
+    item_name = "DiscardOldBuildsAdvancedTestItem"
+    days_to_keep_artifacts = "3"
+    max_builds_with_artifacts = "7"
+
+    configuration_page = (
+        HomePage(browser)
+        .click_new_item()
+        .set_item_name(item_name)
+        .select_freestyle_and_click_ok()
+        .enable_discard_old_builds()
+        .click_discard_old_builds_advanced()
+        .enter_days_to_keep_artifacts(days_to_keep_artifacts)
+        .enter_max_builds_to_keep_with_artifacts(max_builds_with_artifacts)
+        .select_remove_last_build_yes()
+    )
+
+    configuration_page.click_save()
+
+    reopened_configuration_page = (
+        configuration_page
+        .header.goto_home_page()
+        .click_project(item_name)
+        .click_configuration()
+        .click_discard_old_builds_advanced()
+    )
+
+    assert reopened_configuration_page.get_days_to_keep_artifacts() == days_to_keep_artifacts
+    assert reopened_configuration_page.get_max_builds_to_keep_with_artifacts() == max_builds_with_artifacts
+    assert reopened_configuration_page.is_remove_last_build_yes_selected()
