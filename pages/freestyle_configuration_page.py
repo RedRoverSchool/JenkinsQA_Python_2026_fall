@@ -703,8 +703,11 @@ class FreestyleConfigurationPage(BasePage):
         ).text.strip()
 
     def click_discard_old_builds_advanced(self) -> Self:
-        section = self.driver.find_element(By.CSS_SELECTOR, "div[name='strategy']")
-        advanced_button = section.find_element(By.XPATH, ".//button[contains(@class, 'advancedButton')]")
+        advanced_button = self.wait5.until(
+            EC.element_to_be_clickable(
+                (By.XPATH, "//div[@name='strategy']//button[contains(@class, 'advancedButton')]")
+            )
+        )
         self.driver.execute_script("arguments[0].scrollIntoView(true);", advanced_button)
         advanced_button.click()
         return self

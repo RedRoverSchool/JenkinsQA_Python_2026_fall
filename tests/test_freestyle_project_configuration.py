@@ -565,6 +565,22 @@ def test_project_description_is_available(browser):
     assert project_page.is_description_field_displayed()
     assert project_page.is_description_save_button_displayed()
 
+@pytest.mark.dependency(
+    name="project_build_links_displayed",
+    depends=["project_created"]
+)
+def test_project_build_links_are_displayed(browser):
+    project_page = (
+        HomePage(browser)
+        .header
+        .goto_home_page()
+        .click_project(PROJECT_NAME)
+    )
+
+    project_page.click_build_now()
+
+    assert project_page.is_build_history_displayed()
+
 def test_general_section_ui_elements_and_defaults(browser):
     item_name = "GeneralSectionTestItem"
 
