@@ -166,10 +166,12 @@ class MulticonfigurationConfigurationPage(BasePage):
         return self.driver.find_element(*trigger_field_options[trigger_name]).is_displayed()
 
     def click_option_checkbox(self, option_name: str) -> MulticonfigurationConfigurationPage:
-        option = self.driver.find_element(By.XPATH,
+        option = self.wait5.until(
+            EC.visibility_of_element_located((
+                By.XPATH,
                  f"//section[contains(@class,'jenkins-section')]"
                  f"[.//div[contains(@class,'jenkins-section__title') and contains(.,'Advanced Project Options')]]"
-                 f"//span[contains(@class,'jenkins-checkbox')]/label[contains(.,'{option_name}')]")
+                 f"//span[contains(@class,'jenkins-checkbox')]/label[contains(.,'{option_name}')]")))
         self.driver.execute_script(
             "arguments[0].scrollIntoView({block: 'center'});", option)
         option.click()
@@ -184,17 +186,12 @@ class MulticonfigurationConfigurationPage(BasePage):
         conditional_field = self.wait5.until(
             EC.visibility_of_element_located(
                 (By.XPATH, f"//input[@name='{input_name}']")))
+        self.driver.execute_script(
+            "arguments[0].scrollIntoView({block: 'center'});", conditional_field)
         conditional_field.click()
         conditional_field.clear()
         conditional_field.send_keys(value)
         return conditional_field.get_attribute('value') == value
-        trigger_field_options = {
-            "Trigger builds remotely (e.g., from scripts)": (By.NAME, "authToken"),
-            "Build after other projects are built": (By.NAME, "_.upstreamProjects"),
-            "Build periodically": (By.NAME, "_.spec"),
-            "Poll SCM": (By.NAME, "_.scmpoll_spec"),
-        }
-        return self.driver.find_element(*trigger_field_options[trigger_name]).is_displayed()
 
     def enter_authentication_token(self) -> MulticonfigurationConfigurationPage:
         self.driver.find_element(By.NAME, "authToken").send_keys("test_token")
@@ -233,3 +230,20 @@ class MulticonfigurationConfigurationPage(BasePage):
             "Poll SCM": (By.XPATH, "//textarea[@name='_.scmpoll_spec']")
         }
         return self.driver.find_element(*trigger_schedule_options[trigger_name]).get_attribute('value')
+
+    def get_amount_of_displayed_items(self):
+        advanced_section_XPATH =  ("//section[contains(@class,'jenkins-section')]"
+                 "[.//div[contains(@class,'jenkins-section__title') and contains(.,'Advanced Project Options')]]")
+        self.wait5.until(
+            EC.visibility_of_element_located(
+                (By.XPATH, advanced_section_XPATH)))
+        return len([item for item in self.driver.find_elements(*(By.XPATH,
+                 advanced_section_XPATH + "//div[contains(@class,'jenkins-form-item')]")) if item.is_displayed()])
+
+    def is_checkbox_selected(self, checkbox_name: str) -> bool:
+        return self.driver.find_element(
+            By.XPATH,
+            f"//section[contains(@class,'jenkins-section')]"
+            f"[.//div[contains(@class,'jenkins-section__title') and contains(.,'Advanced Project Options')]]"   
+            f"//span[contains(@class,'jenkins-checkbox')][label[contains(.,'{checkbox_name}')]]"
+            f"//input[@type='checkbox']").is_selected()
