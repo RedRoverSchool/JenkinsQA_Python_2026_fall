@@ -79,3 +79,19 @@ class FreestyleProjectPage(BaseProjectPage):
                 (By.CSS_SELECTOR, "button[data-id='ok']")
             )
         ).is_displayed()
+
+    def click_build_now(self):
+        self.wait5.until(
+            EC.element_to_be_clickable(
+                (By.XPATH, "//span[contains(text(),'Build Now')]/ancestor::a")
+            )
+        ).click()
+
+        return self
+
+    def is_build_history_displayed(self) -> bool:
+        return self.wait10.until(
+            EC.visibility_of_element_located(
+                (By.CSS_SELECTOR, ".app-builds-container__item__inner__link")
+            )
+        ).is_displayed()
