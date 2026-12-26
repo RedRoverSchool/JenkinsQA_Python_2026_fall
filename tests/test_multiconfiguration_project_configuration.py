@@ -6,7 +6,9 @@ import pytest
 BASIC_PROJECT_NAME = "MatrixProject"
 
 
-
+@pytest.mark.dependency(
+    name="advanced_project_options_is_visible"
+)
 def test_advanced_project_options_is_visible(browser):
     config_page =(
         HomePage(browser)
@@ -23,6 +25,10 @@ def test_advanced_project_options_is_visible(browser):
     assert config_page.is_advanced_button_displayed(), "Advanced button not displayed"
     assert not config_page.is_advanced_options_displayed(), "Advanced project options displayed (should not)"
 
+@pytest.mark.dependency(
+    name="all_advanced_options_are_displayed",
+    depends=["advanced_project_options_is_visible"]
+)
 def test_all_options_are_displayed(browser):
     expected_options = ["Quiet period",
     "Retry Count",
@@ -34,10 +40,6 @@ def test_all_options_are_displayed(browser):
 
     config_page = (
         HomePage(browser)
-        .click_new_item()
-        .set_item_name(BASIC_PROJECT_NAME)
-        .select_multiconfiguration_and_click_ok()
-        .header.goto_home_page()
         .get_multiconfiguration_project(BASIC_PROJECT_NAME)
         .get_configure()
         .scroll_into_advanced_project_options()
@@ -46,6 +48,10 @@ def test_all_options_are_displayed(browser):
 
     assert sorted(config_page.get_each_advanced_option()) == sorted(expected_options)
 
+@pytest.mark.dependency(
+    name="conditional_fields_appear_when_checkbox_is_selected",
+    depends=["all_advanced_options_are_displayed"]
+)
 @pytest.mark.parametrize("option_name, input_name", [
     ("Quiet period", "quiet_period"),
     ("Retry Count", "scmCheckoutRetryCount"),
@@ -55,10 +61,6 @@ def test_all_options_are_displayed(browser):
 def test_conditional_fields_appear_when_checkbox_is_selected(browser, option_name, input_name):
     config_page = (
         HomePage(browser)
-        .click_new_item()
-        .set_item_name(BASIC_PROJECT_NAME)
-        .select_multiconfiguration_and_click_ok()
-        .header.goto_home_page()
         .get_multiconfiguration_project(BASIC_PROJECT_NAME)
         .get_configure()
         .scroll_into_advanced_project_options()
@@ -66,5 +68,32 @@ def test_conditional_fields_appear_when_checkbox_is_selected(browser, option_nam
     )
 
     assert not config_page.is_conditional_field_displayed(input_name), "Conditional field is displayed before click"
-    assert config_page.click_option_checkbox(option_name).is_conditional_field_available_for_input(input_name), "Conditional field is not displayed and available_for_input after click"
-    assert not config_page.click_option_checkbox(option_name).is_conditional_field_displayed(input_name), "Conditional field is displayed after uncheck the box"
+    config_page.click_option_checkbox(option_name)
+    assert config_page.is_conditional_field_available_for_input(input_name), "Conditional field is not displayed and available_for_input after click"
+    config_page.click_option_checkbox(option_name)
+    assert not config_page.is_conditional_field_displayed(input_name), "Conditional field is displayed after uncheck the box"
+
+@pytest.mark.dependency(
+    name="no_additional_fields_appear_when_checkbox_is_selected",
+    depends=["all_advanced_options_are_displayed"]
+)
+def test_no_additional_fields_appear_when_checkbox_is_selected(browser):
+    display_name_input = "_.displayNameOrNull"
+    checkbox_names = ["Block build when upstream project is building", "Block build when downstream project is building"]
+    config_page = (
+        HomePage(browser)
+        .get_multiconfiguration_project(BASIC_PROJECT_NAME)
+        .get_configure()
+        .scroll_into_advanced_project_options()
+        .click_advanced_button_()
+    )
+    assert config_page.is_conditional_field_available_for_input(display_name_input), "Display Name input is not available for input"
+    displayed_items = config_page.get_amount_of_displayed_items()
+    assert displayed_items > 0, "No items found in Advanced Project Options"
+
+    for checkbox_name in checkbox_names:
+        config_page.click_option_checkbox(checkbox_name)
+
+        assert config_page.is_checkbox_selected(checkbox_name), f"Checkbox {checkbox_name} is not selected"
+        assert config_page.is_conditional_field_available_for_input(display_name_input), "Display Name input is not available for input"
+        assert config_page.get_amount_of_displayed_items() == displayed_items, f"Amount of displayed items should be {displayed_items}"
