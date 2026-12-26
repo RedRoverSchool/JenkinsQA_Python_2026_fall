@@ -97,3 +97,31 @@ def test_no_additional_fields_appear_when_checkbox_is_selected(browser):
         assert config_page.is_checkbox_selected(checkbox_name), f"Checkbox {checkbox_name} is not selected"
         assert config_page.is_conditional_field_available_for_input(display_name_input), "Display Name input is not available for input"
         assert config_page.get_amount_of_displayed_items() == displayed_items, f"Amount of displayed items should be {displayed_items}"
+
+@pytest.mark.dependency(
+    name="help_button_opens_description",
+    depends=["all_advanced_options_are_displayed"]
+)
+@pytest.mark.parametrize("option_name", [
+    "Quiet period",
+    "Retry Count",
+    "Block build when upstream project is building",
+    "Block build when downstream project is building",
+    "Use custom workspace",
+    "Use custom child workspace",
+    "Display Name"
+])
+def test_help_button_opens_description(browser, option_name):
+    config_page = (
+        HomePage(browser)
+        .get_multiconfiguration_project(BASIC_PROJECT_NAME)
+        .get_configure()
+        .scroll_into_advanced_project_options()
+        .click_advanced_button_()
+    )
+    assert not config_page.help_description_displayed(option_name), "Help description is displayed before click"
+    config_page.click_help_icon_option(option_name)
+    assert config_page.is_help_description_displayed(option_name), "Help description is not displayed"
+    config_page.click_help_icon_option(option_name)
+    assert not config_page.help_description_displayed(option_name), "Help description is displayed after click again"
+
