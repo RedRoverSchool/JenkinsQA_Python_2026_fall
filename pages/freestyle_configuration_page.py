@@ -15,6 +15,7 @@ class FreestyleConfigurationPage(BasePage):
         "Execute Windows batch command": "hudson.tasks.BatchFile",
         "Execute shell": "hudson.tasks.Shell",
         "Invoke Ant": "hudson.tasks.Ant",
+        "Invoke Gradle script": "hudson.plugins.gradle.Gradle"
     }
 
     def click_environment(self) -> FreestyleConfigurationPage:
@@ -701,6 +702,104 @@ class FreestyleConfigurationPage(BasePage):
         return self.wait5.until(
             EC.visibility_of_element_located(error_message_locator)
         ).text.strip()
+
+    def add_invoke_ant_step(self, targets: str) -> Self:
+        self._open_add_build_step_dropdown()
+
+        self.wait5.until(
+            EC.element_to_be_clickable((By.XPATH, "//button[contains(., 'Invoke Ant')]"))
+        ).click()
+
+        self.wait5.until(
+            EC.visibility_of_element_located((By.NAME, "_.targets"))
+        ).send_keys(targets)
+
+        return self
+
+    def fill_invoke_ant_advanced_fields(self, build_file: str, properties: str, java_options: str) -> Self:
+        self.wait5.until(EC.visibility_of_element_located((By.NAME, "_.buildFile"))).send_keys(build_file)
+        self.wait5.until(EC.visibility_of_element_located((By.NAME, "_.properties"))).send_keys(properties)
+        self.wait5.until(EC.visibility_of_element_located((By.NAME, "_.antOpts"))).send_keys(java_options)
+        return self
+
+    def add_invoke_gradle_step(self, wrapper_location: str, tasks: str) -> Self:
+        self._open_add_build_step_dropdown()
+
+        self.wait5.until(
+            EC.element_to_be_clickable((By.XPATH, "//button[contains(., 'Invoke Gradle script')]"))
+        ).click()
+
+        self.wait5.until(
+            EC.element_to_be_clickable((By.XPATH, "//label[contains(., 'Use Gradle Wrapper')]"))
+        ).click()
+        self.wait5.until(
+            EC.element_to_be_clickable((By.XPATH, "//input[@name='_.makeExecutable']/following-sibling::label"))
+        ).click()
+
+        self.wait5.until(
+            EC.visibility_of_element_located((By.CSS_SELECTOR, "input[name='_.wrapperLocation']"))
+        ).send_keys(wrapper_location)
+        self.wait5.until(
+            EC.visibility_of_element_located((By.CSS_SELECTOR, "input[name='_.tasks']"))
+        ).send_keys(tasks)
+
+        return self
+
+    def fill_invoke_gradle_advanced_fields(
+            self,
+            switches: str,
+            system_properties: str,
+            project_properties: str,
+            root_build_script_dir: str,
+            build_file: str
+    ) -> Self:
+        locator_prefix = f"//div[@descriptorid='{self.STEP_DESCRIPTOR_MAP['Invoke Gradle script']}']"
+
+        self.wait5.until(
+            EC.visibility_of_element_located((By.XPATH, f"{locator_prefix}//input[@name='_.switches']"))
+        ).send_keys(switches)
+        self.wait5.until(
+            EC.visibility_of_element_located((By.XPATH, f"{locator_prefix}//textarea[@name='_.systemProperties']"))
+        ).send_keys(system_properties)
+
+        pass_system_checkbox = self.wait5.until(
+            EC.element_to_be_clickable(
+                (By.XPATH, f"{locator_prefix}//input[@name='_.passAllAsSystemProperties']/following-sibling::label")
+            )
+        )
+        self.driver.execute_script("arguments[0].scrollIntoView({block: 'center', behavior: 'instant'});",
+                                   pass_system_checkbox)
+        pass_system_checkbox.click()
+
+        self.wait5.until(
+            EC.visibility_of_element_located((By.XPATH, f"{locator_prefix}//textarea[@name='_.projectProperties']"))
+        ).send_keys(project_properties)
+
+        pass_project_checkbox = self.wait5.until(
+            EC.element_to_be_clickable(
+                (By.XPATH, f"{locator_prefix}//input[@name='_.passAllAsProjectProperties']/following-sibling::label")
+            )
+        )
+        self.driver.execute_script("arguments[0].scrollIntoView({block: 'center', behavior: 'instant'});",
+                                   pass_project_checkbox)
+        pass_project_checkbox.click()
+
+        self.wait5.until(
+            EC.visibility_of_element_located((By.XPATH, f"{locator_prefix}//input[@name='_.rootBuildScriptDir']"))
+        ).send_keys(root_build_script_dir)
+        self.wait5.until(
+            EC.visibility_of_element_located((By.XPATH, f"{locator_prefix}//input[@name='_.buildFile']"))
+        ).send_keys(build_file)
+
+        use_workspace_checkbox = self.wait5.until(
+            EC.element_to_be_clickable(
+                (By.XPATH, f"{locator_prefix}//input[@name='_.useWorkspaceAsHome']/following-sibling::label")
+            )
+        )
+        self.driver.execute_script("arguments[0].scrollIntoView({block: 'center', behavior: 'instant'});",
+                                   use_workspace_checkbox)
+        use_workspace_checkbox.click()
+        return self
 
     def click_discard_old_builds_advanced(self) -> Self:
         advanced_button = self.wait5.until(
