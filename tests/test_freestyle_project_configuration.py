@@ -581,6 +581,43 @@ def test_project_build_links_are_displayed(browser):
 
     assert project_page.is_build_history_displayed()
 
+@pytest.mark.dependency(
+    name="project_rename_page_opened",
+    depends=["project_created"]
+)
+def test_project_rename_page_opens(browser):
+    (
+        HomePage(browser)
+        .header
+        .goto_home_page()
+        .click_project(PROJECT_NAME)
+        .click_rename()
+    )
+
+    assert "confirm-rename" in browser.current_url
+
+@pytest.mark.dependency(
+    name="project_renamed",
+    depends=["project_rename_page_opened"]
+)
+def test_project_can_be_renamed(browser):
+    new_project_name = f"{PROJECT_NAME}_New"
+
+    renamed_project_page = (
+        HomePage(browser)
+        .header
+        .goto_home_page()
+        .click_project(PROJECT_NAME)
+        .click_rename()
+        .rename_to(new_project_name)
+    )
+
+    renamed_project_url = browser.current_url
+
+    renamed_project_page.click_rename().rename_to(PROJECT_NAME)
+
+    assert renamed_project_url.endswith(f"/job/{new_project_name}/")
+
 def test_general_section_ui_elements_and_defaults(browser):
     item_name = "GeneralSectionTestItem"
 
