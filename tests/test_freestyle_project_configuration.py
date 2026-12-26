@@ -751,3 +751,50 @@ def test_execute_shell_invalid_exit_code_validation(browser):
         )
 
     assert "Invalid exit code value" in error_text
+
+@pytest.mark.dependency(depends=["project_created"])
+def test_invoke_ant_step_with_advanced_options(browser):
+    step_name = "Invoke Ant"
+    targets = "Targets test"
+    build_file = "Test 1"
+    properties = "Test 2"
+    java_options = "Test 3"
+
+    project_page = (
+        HomePage(browser)
+        .click_project(PROJECT_NAME)
+        .click_configuration()
+        .add_invoke_ant_step(targets)
+        .open_step_advanced_settings(step_name)
+        .fill_invoke_ant_advanced_fields(build_file, properties, java_options)
+        .click_save()
+    )
+
+    assert PROJECT_NAME in project_page.get_item_name()
+
+@pytest.mark.dependency(depends=["project_created"])
+def test_invoke_gradle_script_step(browser):
+    step_name = "Invoke Gradle script"
+    test_value = "Test123"
+
+    project_page = (
+        HomePage(browser)
+        .click_project(PROJECT_NAME)
+        .click_configuration()
+        .add_invoke_gradle_step(
+            wrapper_location=test_value,
+            tasks=test_value,
+        )
+        .open_step_advanced_settings(step_name)
+        .fill_invoke_gradle_advanced_fields(
+            switches=test_value,
+            system_properties=test_value,
+            project_properties=test_value,
+            root_build_script_dir=test_value,
+            build_file=test_value,
+        )
+        .click_save()
+    )
+
+    assert PROJECT_NAME in project_page.get_item_name()
+
