@@ -1,3 +1,4 @@
+from pages.credentials_page import CredentialsPage
 from selenium.webdriver.common.by import By
 from selenium.webdriver.support import expected_conditions as EC
 
@@ -33,6 +34,15 @@ class FolderPage(BasePage):
 
     def get_folder_name_displayed_in_headline(self):
         return self.driver.find_element(By.CLASS_NAME, "job-index-headline").text
+
+    def click_credentials(self) -> CredentialsPage:
+        self.wait10.until(
+            EC.element_to_be_clickable(
+                (By.CSS_SELECTOR, "a[href$='/credentials']")
+            )
+        ).click()
+
+        return CredentialsPage(self.driver)
 
 
 

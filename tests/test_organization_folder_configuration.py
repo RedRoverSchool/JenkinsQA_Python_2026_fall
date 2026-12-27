@@ -311,3 +311,42 @@ def test_verify_orphaned_item_strategy_applied_values_are_saved(browser):
     assert configuration_page.get_days_to_keep() == "14"
     assert configuration_page.get_num_to_keep() == "20"
 
+@pytest.mark.dependency(
+    name="organization_folder_credentials_form_opened",
+    depends=["organization_folder_created"]
+)
+def test_organization_folder_credentials_form_opens(browser):
+    credentials_page = (
+        HomePage(browser)
+        .get_folder_page(ORGANIZATION_FOLDER_NAME)
+        .click_credentials()
+        .click_add_credentials()
+        .click_folder_global()
+        .click_username_with_password()
+        .click_next()
+    )
+
+    assert credentials_page.is_username_field_displayed()
+
+@pytest.mark.dependency(
+    name="organization_folder_credential_types_displayed",
+    depends=["organization_folder_created"]
+)
+def test_organization_folder_credential_types_displayed(browser):
+    credentials_page = (
+        HomePage(browser)
+        .get_folder_page(ORGANIZATION_FOLDER_NAME)
+        .click_credentials()
+        .click_add_credentials()
+        .click_folder_global()
+    )
+
+    assert credentials_page.get_credential_types() == [
+        "Username with password",
+        "GitHub App",
+        "SSH Username with private key",
+        "Secret file",
+        "Secret text",
+        "Certificate"
+    ]
+
