@@ -798,3 +798,67 @@ def test_invoke_gradle_script_step(browser):
 
     assert PROJECT_NAME in project_page.get_item_name()
 
+@pytest.mark.dependency(depends=["project_created"])
+def test_invoke_top_level_maven_targets_step(browser):
+    step_name = "Invoke top-level Maven targets"
+    test_value = "Test123"
+
+    project_page = (
+        HomePage(browser)
+        .click_project(PROJECT_NAME)
+        .click_configuration()
+        .add_invoke_maven_step(goals=test_value)
+        .open_step_advanced_settings(step_name)
+        .fill_invoke_maven_advanced_fields(
+            pom=test_value,
+            properties=test_value,
+            jvm_options=test_value,
+            settings_file_type="Settings file in filesystem",
+            settings_file_path=test_value,
+            global_settings_type="Global settings file on filesystem",
+            global_settings_path=test_value,
+        )
+        .click_save()
+    )
+
+    assert PROJECT_NAME in project_page.get_item_name()
+
+@pytest.mark.dependency(depends=["project_created"])
+def test_run_with_timeout_step(browser):
+    project_page = (
+        HomePage(browser)
+        .click_project(PROJECT_NAME)
+        .click_configuration()
+        .add_run_with_timeout_step(
+            strategy_name="Deadline",
+            deadline_time="00:01:10",
+            tolerance_minutes="12",
+            nested_step_name="Invoke Ant",
+            nested_targets="Test123",
+            timeout_action_name="Abort the build",
+        )
+        .click_save()
+    )
+
+    assert PROJECT_NAME in project_page.get_item_name()
+
+@pytest.mark.dependency(depends=["project_created"])
+def test_set_github_build_status_step(browser):
+    step_name = 'Set build status to "pending" on GitHub commit'
+    context_mode = "Manually entered context name"
+    test_value = "Test123"
+
+    project_page = (
+        HomePage(browser)
+        .click_project(PROJECT_NAME)
+        .click_configuration()
+        .add_set_github_pending_status_step(
+            context_mode=context_mode,
+            context_name=test_value,
+        )
+        .open_step_advanced_settings(step_name)
+        .set_github_status_message_content(test_value)
+        .click_save()
+    )
+
+    assert PROJECT_NAME in project_page.get_item_name()

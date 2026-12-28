@@ -5,6 +5,7 @@ from typing import Self
 from selenium.webdriver import Keys
 from selenium.webdriver.common.by import By
 from selenium.webdriver.support import expected_conditions as EC
+from selenium.webdriver.support.select import Select
 
 from pages import freestyle_project_page as project_page
 from pages.base_page import BasePage
@@ -15,7 +16,10 @@ class FreestyleConfigurationPage(BasePage):
         "Execute Windows batch command": "hudson.tasks.BatchFile",
         "Execute shell": "hudson.tasks.Shell",
         "Invoke Ant": "hudson.tasks.Ant",
-        "Invoke Gradle script": "hudson.plugins.gradle.Gradle"
+        "Invoke Gradle script": "hudson.plugins.gradle.Gradle",
+        "Invoke top-level Maven targets": "hudson.tasks.Maven",
+        "Run with timeout": "hudson.plugins.build_timeout.BuildStepWithTimeout",
+        "Set build status to \"pending\" on GitHub commit": "com.cloudbees.jenkins.GitHubSetCommitStatusBuilder"
     }
 
     def click_environment(self) -> FreestyleConfigurationPage:
@@ -799,6 +803,176 @@ class FreestyleConfigurationPage(BasePage):
         self.driver.execute_script("arguments[0].scrollIntoView({block: 'center', behavior: 'instant'});",
                                    use_workspace_checkbox)
         use_workspace_checkbox.click()
+        return self
+
+    def add_invoke_maven_step(self, goals: str) -> Self:
+        self._open_add_build_step_dropdown()
+
+        self.wait5.until(
+            EC.element_to_be_clickable((By.XPATH, "//button[contains(., 'Invoke top-level Maven targets')]"))
+        ).click()
+
+        locator_prefix = f"//div[@descriptorid='{self.STEP_DESCRIPTOR_MAP['Invoke top-level Maven targets']}']"
+        self.wait5.until(
+            EC.visibility_of_element_located((By.XPATH, f"{locator_prefix}//input[@name='_.targets']"))
+        ).send_keys(goals)
+        return self
+
+    def fill_invoke_maven_advanced_fields(
+            self,
+            pom: str,
+            properties: str,
+            jvm_options: str,
+            settings_file_type: str,
+            settings_file_path: str,
+            global_settings_type: str,
+            global_settings_path: str,
+    ) -> Self:
+        locator_prefix = f"//div[@descriptorid='{self.STEP_DESCRIPTOR_MAP['Invoke top-level Maven targets']}']"
+
+        self.wait5.until(
+            EC.visibility_of_element_located((By.XPATH, f"{locator_prefix}//input[@name='_.pom']"))
+        ).send_keys(pom)
+        self.wait5.until(
+            EC.visibility_of_element_located((By.XPATH, f"{locator_prefix}//textarea[@name='_.properties']"))
+        ).send_keys(properties)
+        self.wait5.until(
+            EC.visibility_of_element_located((By.XPATH, f"{locator_prefix}//input[@name='_.jvmOptions']"))
+        ).send_keys(jvm_options)
+
+        inject_variables_checkbox = self.wait5.until(
+            EC.element_to_be_clickable(
+                (By.XPATH, f"{locator_prefix}//input[@name='_.injectBuildVariables']/following-sibling::label")
+            )
+        )
+        self.driver.execute_script(
+            "arguments[0].scrollIntoView({block: 'center', behavior: 'instant'});",
+            inject_variables_checkbox,
+        )
+        inject_variables_checkbox.click()
+
+        use_private_repo_checkbox = self.wait5.until(
+            EC.element_to_be_clickable(
+                (By.XPATH, f"{locator_prefix}//input[@name='_.usePrivateRepository']/following-sibling::label")
+            )
+        )
+        use_private_repo_checkbox.click()
+
+        selects = self.wait5.until(
+            EC.visibility_of_all_elements_located((By.XPATH, f"{locator_prefix}//select"))
+        )
+        self.driver.execute_script(
+            "arguments[0].scrollIntoView({block: 'center', behavior: 'instant'});",
+            selects[0],
+        )
+        Select(selects[0]).select_by_visible_text(settings_file_type)
+
+        path_inputs = self.wait5.until(
+            EC.visibility_of_all_elements_located((By.XPATH, f"{locator_prefix}//input[@name='_.path']"))
+        )
+        path_inputs[0].send_keys(settings_file_path)
+
+        self.driver.execute_script(
+            "arguments[0].scrollIntoView({block: 'center', behavior: 'instant'});",
+            selects[1],
+        )
+        Select(selects[1]).select_by_visible_text(global_settings_type)
+
+        path_inputs = self.wait5.until(
+            EC.visibility_of_all_elements_located((By.XPATH, f"{locator_prefix}//input[@name='_.path']"))
+        )
+        path_inputs[1].send_keys(global_settings_path)
+        return self
+
+    def add_run_with_timeout_step(
+            self,
+            strategy_name: str,
+            deadline_time: str,
+            tolerance_minutes: str,
+            nested_step_name: str,
+            nested_targets: str,
+            timeout_action_name: str,
+    ) -> Self:
+        self._open_add_build_step_dropdown()
+
+        self.wait5.until(
+            EC.element_to_be_clickable((By.XPATH, "//button[contains(., 'Run with timeout')]"))
+        ).click()
+
+        locator_prefix = f"//div[@descriptorid='{self.STEP_DESCRIPTOR_MAP['Run with timeout']}']"
+        selects = self.wait5.until(
+            EC.visibility_of_all_elements_located((By.XPATH, f"{locator_prefix}//select"))
+        )
+        self.driver.execute_script(
+            "arguments[0].scrollIntoView({block: 'center', behavior: 'instant'});",
+            selects[0],
+        )
+        Select(selects[0]).select_by_visible_text(strategy_name)
+
+        deadline_input = self.wait5.until(
+            EC.visibility_of_element_located((By.XPATH, f"{locator_prefix}//input[@name='_.deadlineTime']"))
+        )
+        deadline_input.clear()
+        deadline_input.send_keys(deadline_time)
+
+        self.wait5.until(
+            EC.visibility_of_element_located(
+                (By.XPATH, f"{locator_prefix}//input[@name='_.deadlineToleranceInMinutes']")
+            )
+        ).send_keys(tolerance_minutes)
+
+        selects = self.wait5.until(
+            EC.visibility_of_all_elements_located((By.XPATH, f"{locator_prefix}//select"))
+        )
+        self.driver.execute_script(
+            "arguments[0].scrollIntoView({block: 'center', behavior: 'instant'});",
+            selects[1],
+        )
+        Select(selects[1]).select_by_visible_text(nested_step_name)
+
+        self.wait5.until(
+            EC.visibility_of_element_located((By.XPATH, f"{locator_prefix}//input[@name='_.targets']"))
+        ).send_keys(nested_targets)
+
+        add_action_button = self.wait5.until(
+            EC.element_to_be_clickable((By.XPATH, f"{locator_prefix}//button[@suffix='operationList']"))
+        )
+        self.driver.execute_script(
+            "arguments[0].scrollIntoView({block: 'center', behavior: 'instant'});",
+            add_action_button,
+        )
+        add_action_button.click()
+
+        self.wait5.until(
+            EC.element_to_be_clickable((By.XPATH, f"//button[contains(., '{timeout_action_name}')]"))
+        ).click()
+        return self
+
+    def add_set_github_pending_status_step(self, context_mode: str, context_name: str) -> Self:
+        self._open_add_build_step_dropdown()
+
+        self.wait5.until(
+            EC.element_to_be_clickable((By.XPATH, "//button[contains(., 'Set build status to \"pending\" on GitHub commit')]"))
+        ).click()
+
+        descriptor_id = self.STEP_DESCRIPTOR_MAP["Set build status to \"pending\" on GitHub commit"]
+        context_select_element = self.wait5.until(
+            EC.visibility_of_element_located((By.XPATH, f"//div[@descriptorid='{descriptor_id}']//select"))
+        )
+        Select(context_select_element).select_by_visible_text(context_mode)
+
+        self.wait5.until(
+            EC.visibility_of_element_located(
+                (By.XPATH, f"//div[@descriptorid='{descriptor_id}']//input[@name='_.context']"))
+        ).send_keys(context_name)
+        return self
+
+    def set_github_status_message_content(self, content: str) -> Self:
+        descriptor_id = self.STEP_DESCRIPTOR_MAP["Set build status to \"pending\" on GitHub commit"]
+        self.wait5.until(
+            EC.visibility_of_element_located(
+                (By.XPATH, f"//div[@descriptorid='{descriptor_id}']//input[@name='_.content']"))
+        ).send_keys(content)
         return self
 
     def click_discard_old_builds_advanced(self) -> Self:
