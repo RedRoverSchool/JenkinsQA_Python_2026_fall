@@ -350,3 +350,27 @@ def test_organization_folder_credential_types_displayed(browser):
         "Certificate"
     ]
 
+@pytest.mark.dependency(
+    name="organization_folder_credential_created",
+    depends=["organization_folder_created"]
+)
+def test_organization_folder_credential_created(browser):
+    username = "test_user"
+    password = "TestPassword123!"
+    credential_id = "test-credentials-002"
+    description = "Test credentials for Organization Folder"
+
+    credentials_page = (
+        HomePage(browser)
+        .get_folder_page(ORGANIZATION_FOLDER_NAME)
+        .click_credentials()
+        .click_add_credentials()
+        .click_folder_global()
+        .click_username_with_password()
+        .click_next()
+        .fill_credential_form(username, password, credential_id, description)
+        .click_create()
+    )
+
+    assert credentials_page.is_credential_displayed(credential_id)
+

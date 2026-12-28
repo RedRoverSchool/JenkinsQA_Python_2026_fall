@@ -60,3 +60,30 @@ class CredentialsPage(BasePage):
                 By.CSS_SELECTOR, ".jenkins-choice-list__item"
             )
         ]
+
+    def click_create(self) -> Self:
+        self.wait10.until(
+            EC.element_to_be_clickable((By.ID, "cr-dialog-submit"))
+        ).click()
+
+        return self
+
+    def is_credential_displayed(self, credential_id: str) -> bool:
+        return self.wait5.until(
+            EC.visibility_of_element_located(
+                (By.CSS_SELECTOR, f"a[href*='/credential/{credential_id}']")
+            )
+        ).is_displayed()
+
+    def fill_credential_form(
+            self, username: str, password: str, credential_id: str, description: str
+    ) -> Self:
+        self.wait10.until(
+            EC.visibility_of_element_located((By.NAME, "_.username"))
+        ).send_keys(username)
+
+        self.driver.find_element(By.NAME, "_.password").send_keys(password)
+        self.driver.find_element(By.NAME, "_.id").send_keys(credential_id)
+        self.driver.find_element(By.NAME, "_.description").send_keys(description)
+
+        return self
