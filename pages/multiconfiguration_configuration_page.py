@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from selenium.common import TimeoutException
 from selenium.webdriver.common.by import By
 from selenium.webdriver.support import expected_conditions as EC
 
@@ -110,7 +111,7 @@ class MulticonfigurationConfigurationPage(BasePage):
             f"//div[@class='help' and contains(.,'{help_text_options[option_name]}')]"
         ))).is_displayed()
 
-    def help_description_displayed(self, option_name) -> bool:
+    def is_help_description_hidden(self, option_name) -> bool:
         help_text_options = {
             "Discard old builds": "This determines when",
             "This project is parameterised": "Parameters allow",
@@ -124,11 +125,14 @@ class MulticonfigurationConfigurationPage(BasePage):
             "Use custom child workspace": "For each job on Jenkins",
             "Display Name": "If set, the optional display name"
         }
-        elements = self.driver.find_elements(
+        try:
+            self.wait5.until(EC.invisibility_of_element_located((
             By.XPATH,
             f"//div[@class='help' and contains(.,'{help_text_options[option_name]}')]"
-        )
-        return any(element.is_displayed() for element in elements)
+            )))
+            return True
+        except TimeoutException:
+            return False
 
     def click_advanced_button_(self) -> MulticonfigurationConfigurationPage:
         advanced_button = self.driver.find_element(By.XPATH,

@@ -119,9 +119,9 @@ def test_help_button_opens_description(browser, option_name):
         .scroll_into_advanced_project_options()
         .click_advanced_button_()
     )
-    assert not config_page.help_description_displayed(option_name), "Help description is displayed before click"
+    assert config_page.is_help_description_hidden(option_name), "Help description is displayed before click"
     config_page.click_help_icon_option(option_name)
-    assert config_page.is_help_description_displayed(option_name), "Help description is not displayed"
+    assert config_page.is_help_description_displayed(option_name), "Help description is hidden after click"
     config_page.click_help_icon_option(option_name)
-    assert not config_page.help_description_displayed(option_name), "Help description is displayed after click again"
+    assert config_page.is_help_description_hidden(option_name), "Help description is displayed after click again"
 
