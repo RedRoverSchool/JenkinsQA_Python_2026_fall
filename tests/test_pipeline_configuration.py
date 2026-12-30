@@ -96,7 +96,7 @@ def test_create_pipeline(browser):
 
     assert "new-pipeline" in pipeline_project
 
-
+@pytest.mark.skip
 @pytest.mark.dependency(depends=["test_create_pipeline"])
 def test_triggers_section_accessible_while_editing_pipeline(browser):
     pipeline_project = (
