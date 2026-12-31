@@ -78,4 +78,9 @@ class BasePage(BaseModel):
         self.driver.get(get_url())
         return HomePage(self.driver)
 
+    def get_delete_modal_text(self) -> str:
+        return self.wait5.until(
+            EC.visibility_of_element_located(self.DELETE_MODAL)
+        ).text
+
 
