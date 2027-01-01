@@ -862,3 +862,52 @@ def test_set_github_build_status_step(browser):
     )
 
     assert PROJECT_NAME in project_page.get_item_name()
+
+@pytest.mark.dependency(
+    name="project_delete_option_displayed",
+    depends=["project_created"]
+)
+def test_project_delete_option_is_displayed(browser):
+    is_displayed = (
+        HomePage(browser)
+        .header
+        .goto_home_page()
+        .click_project(PROJECT_NAME)
+        .is_delete_link_displayed()
+    )
+
+    assert is_displayed
+
+@pytest.mark.dependency(
+    name="project_delete_confirmation_displayed",
+    depends=["project_created"]
+)
+def test_project_delete_confirmation_message(browser):
+    message = (
+        HomePage(browser)
+        .header
+        .goto_home_page()
+        .click_project(PROJECT_NAME)
+        .click_delete()
+        .get_delete_modal_text()
+    )
+
+    assert f"Delete the Project ‘{PROJECT_NAME}’?" in message
+
+@pytest.mark.dependency(
+    name="project_deleted",
+    depends=["project_created"]
+)
+def test_project_can_be_deleted(browser):
+    home_page = (
+        HomePage(browser)
+        .header
+        .goto_home_page()
+        .click_project(PROJECT_NAME)
+        .click_delete()
+        .confirm_delete_modal()
+    )
+
+    assert home_page.is_project_absent(PROJECT_NAME)
+    assert home_page.get_welcome_title() == "Welcome to Jenkins!"
+

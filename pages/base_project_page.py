@@ -29,3 +29,8 @@ class BaseProjectPage(BasePage):
         return self.wait10.until(
             EC.visibility_of_element_located((By.ID, "view-message"))
         ).text
+
+    def is_delete_link_displayed(self) -> bool:
+        return self.driver.find_element(
+            By.XPATH, "//a[@data-title='Delete Project']"
+        ).is_displayed()
