@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from selenium.common import TimeoutException
 from selenium.webdriver.common.by import By
 from selenium.webdriver.support import expected_conditions as EC
 
@@ -57,7 +58,10 @@ class MulticonfigurationConfigurationPage(BasePage):
 
     def click_help_icon_option(self, option_name: str) -> MulticonfigurationConfigurationPage:
         normalized_option = option_name.replace("z", "s")
-        self.driver.find_element(By.XPATH, f"//a[translate(@aria-label, 'z', 's')='Help for feature: {normalized_option}']").click()
+        help_icon = self.driver.find_element(By.XPATH, f"//a[translate(@aria-label, 'z', 's')='Help for feature: {normalized_option}']")
+        self.driver.execute_script(
+            "arguments[0].scrollIntoView({block: 'center'});", help_icon)
+        help_icon.click()
         return self
 
     def is_this_project_is_parameterised_help_description_displayed(self) -> bool:
@@ -93,22 +97,42 @@ class MulticonfigurationConfigurationPage(BasePage):
             "Discard old builds": "This determines when",
             "This project is parameterised": "Parameters allow",
             "Throttle builds": "Enforces a minimum time",
-            "Execute concurrent builds if necessary": "When this option is checked"
+            "Execute concurrent builds if necessary": "When this option is checked",
+            "Quiet period": "When this option is non-zero",
+            "Retry Count": "Jenkins will try multiple times",
+            "Block build when upstream project is building": "a dependency of this project",
+            "Block build when downstream project is building": "a child of this project",
+            "Use custom workspace": "For each job on Jenkins",
+            "Use custom child workspace": "For each job on Jenkins",
+            "Display Name": "If set, the optional display name"
         }
-        return self.wait10.until(EC.visibility_of_element_located((
+        return self.wait5.until(EC.visibility_of_element_located((
             By.XPATH,
             f"//div[@class='help' and contains(.,'{help_text_options[option_name]}')]"
         ))).is_displayed()
 
-    def help_description_displayed(self, option_name) -> bool:
+    def is_help_description_hidden(self, option_name) -> bool:
         help_text_options = {
             "Discard old builds": "This determines when",
             "This project is parameterised": "Parameters allow",
             "Throttle builds": "Enforces a minimum time",
-            "Execute concurrent builds if necessary": "When this option is checked"
+            "Execute concurrent builds if necessary": "When this option is checked",
+            "Quiet period": "When this option is non-zero",
+            "Retry Count": "Jenkins will try multiple times",
+            "Block build when upstream project is building": "a dependency of this project",
+            "Block build when downstream project is building": "a child of this project",
+            "Use custom workspace": "For each job on Jenkins",
+            "Use custom child workspace": "For each job on Jenkins",
+            "Display Name": "If set, the optional display name"
         }
-        return self.driver.find_element(
-            By.XPATH, f"//div[@class='help' and contains(.,'{help_text_options[option_name]}')]").is_displayed()
+        try:
+            self.wait5.until(EC.invisibility_of_element_located((
+            By.XPATH,
+            f"//div[@class='help' and contains(.,'{help_text_options[option_name]}')]"
+            )))
+            return True
+        except TimeoutException:
+            return False
 
     def click_advanced_button_(self) -> MulticonfigurationConfigurationPage:
         advanced_button = self.driver.find_element(By.XPATH,
