@@ -125,3 +125,28 @@ def test_help_button_opens_description(browser, option_name):
     config_page.click_help_icon_option(option_name)
     assert config_page.is_help_description_hidden(option_name), "Help description is displayed after click again"
 
+@pytest.mark.dependency(
+    name="warning_for_empty_custom_workspace",
+    depends=["conditional_fields_appear_when_checkbox_is_selected"]
+)
+def test_warning_for_empty_custom_workspace(browser):
+    option_name = "Use custom workspace"
+    warning_text = "Custom workspace is empty."
+    config_page = (
+        HomePage(browser)
+        .get_multiconfiguration_project(BASIC_PROJECT_NAME)
+        .get_configure()
+        .scroll_into_advanced_project_options()
+        .click_advanced_button_()
+    )
+    assert config_page.is_warning_message_hidden(warning_text)
+    config_page.click_option_checkbox(option_name)
+    assert config_page.is_warning_message_displayed(warning_text)
+    config_page.fill_and_return_input("_.customWorkspace", '5')
+    assert config_page.is_warning_message_displayed(warning_text)
+    config_page.click_help_icon_option(option_name)
+    assert config_page.is_warning_message_hidden(warning_text)
+    config_page.click_option_checkbox(option_name)
+    assert config_page.is_warning_message_hidden(warning_text)
+
+

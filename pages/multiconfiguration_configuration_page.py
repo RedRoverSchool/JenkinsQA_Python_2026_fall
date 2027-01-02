@@ -205,8 +205,7 @@ class MulticonfigurationConfigurationPage(BasePage):
         conditional_field = self.driver.find_element(By.XPATH, f"//input[@name='{input_name}']")
         return conditional_field.is_displayed()
 
-    def is_conditional_field_available_for_input(self, input_name: str) -> bool:
-        value = '5'
+    def fill_and_return_input(self, input_name: str, input_value: str):
         conditional_field = self.wait5.until(
             EC.visibility_of_element_located(
                 (By.XPATH, f"//input[@name='{input_name}']")))
@@ -214,8 +213,12 @@ class MulticonfigurationConfigurationPage(BasePage):
             "arguments[0].scrollIntoView({block: 'center'});", conditional_field)
         conditional_field.click()
         conditional_field.clear()
-        conditional_field.send_keys(value)
-        return conditional_field.get_attribute('value') == value
+        conditional_field.send_keys(input_value)
+        return conditional_field
+
+    def is_conditional_field_available_for_input(self, input_name: str) -> bool:
+        value = '5'
+        return self.fill_and_return_input(input_name, value).get_attribute('value') == value
 
     def enter_authentication_token(self) -> MulticonfigurationConfigurationPage:
         self.driver.find_element(By.NAME, "authToken").send_keys("test_token")
@@ -271,3 +274,22 @@ class MulticonfigurationConfigurationPage(BasePage):
             f"[.//div[contains(@class,'jenkins-section__title') and contains(.,'Advanced Project Options')]]"   
             f"//span[contains(@class,'jenkins-checkbox')][label[contains(.,'{checkbox_name}')]]"
             f"//input[@type='checkbox']").is_selected()
+
+    def is_warning_message_hidden(self, before_text) -> bool:
+        try:
+            self.wait5.until(EC.invisibility_of_element_located((
+                By.XPATH,
+                   f"//div[@class='error' and normalize-space()='{before_text}']"
+            )))
+            return True
+        except TimeoutException:
+            return False
+
+    def is_warning_message_displayed(self, before_text) -> bool:
+        return self.wait5.until(EC.visibility_of_element_located((
+            By.XPATH,
+            f"//div[@class='error' and normalize-space()='{before_text}']"
+        ))).is_displayed()
+
+
+
